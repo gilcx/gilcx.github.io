@@ -555,6 +555,7 @@ code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, m
 @media (max-width: 380px) {
   .case-stats { grid-template-columns: 1fr; }
 }
+.case-section > .eyebrow { color: var(--accent); font-size: 18px; margin: 40px 0 14px; }
 .ai-visual { background: #100708; display: flex; align-items: center; padding: 0 24px; gap: 10px; }
 .ai-visual-copy { width: 52%; flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding: 25px 0; }
 .ai-visual img { width: 45%; height: 222px; object-fit: cover; object-position: center; border-radius: 5px; border: 5px solid var(--panel-line); box-shadow: 0 8px 22px #0003; }
