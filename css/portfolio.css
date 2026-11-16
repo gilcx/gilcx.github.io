@@ -111,7 +111,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visibl
 .more-work-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin: 34px 0 15px; }
 .more-work-heading h3 { font-size: 17px; letter-spacing: -.02em; }
 .more-work-heading > span { font-size: 14px; color: var(--muted); }
-.more-work { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
+.more-work { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
 .small-project { display: grid; grid-template-columns: 82px 1fr 16px; gap: 16px; align-items: center; min-width: 0; padding: 28px 22px; border-left: 1px solid var(--line); }
 .small-project:first-child { padding-left: 0; border-left: 0; }
 .small-project:last-child { padding-right: 0; }
@@ -483,3 +483,73 @@ a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visibl
 }
 .kv-overview-preview .screenshot-link, .kv-tall-shot { position: relative; }
 .kv-overview-preview .screenshot-action, .kv-tall-shot .screenshot-action { position: absolute; bottom: 0; left: 0; right: 0; }
+
+/* kari-ai: stat strip, spec/budget tables, benchmark bar charts, and code snippets. */
+code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: .88em; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+.case-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.case-stat { background: var(--surface); padding: 20px 24px; }
+.case-stat strong { display: block; font-family: var(--title); font-size: 27px; font-weight: 600; letter-spacing: -.045em; line-height: 1.1; color: var(--accent); }
+.case-stat span { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 6px; }
+.spec-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: start; margin-top: 26px; }
+.spec-table, .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.spec-table caption, .cost-table caption { text-align: left; font-family: var(--title); font-size: 17px; letter-spacing: -.02em; padding-bottom: 14px; }
+.spec-table th[scope="row"] { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); white-space: nowrap; vertical-align: top; padding: 11px 0; }
+.spec-table td { text-align: left; font-weight: 500; line-height: 1.6; padding: 11px 0; }
+.spec-table tbody tr + tr, .cost-table tbody tr + tr { border-top: 1px solid var(--line); }
+.cost-table td { padding: 10px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.cost-table thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; padding: 0 0 9px; }
+.bench-table td:not(:first-child):not(:nth-child(2)), .longctx-table td:not(:first-child) { text-align: right; font-family: var(--title); letter-spacing: -.02em; color: var(--ink); }
+.cost-table:not(.bench-table):not(.longctx-table) td:last-child { text-align: right; font-family: var(--title); letter-spacing: -.02em; color: var(--ink); }
+.cost-table .is-total td { color: var(--ink); font-weight: 600; }
+.cost-table .is-total td:last-child { color: var(--accent); font-size: 16px; }
+.table-note { font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 10px; max-width: 760px; }
+.table-scroll { overflow-x: auto; margin-top: 26px; }
+.table-scroll table { min-width: 520px; }
+.table-scroll .cost-table { margin-top: 0; }
+.chart-wrap { display: grid; gap: 20px; margin-top: 26px; }
+.bar-chart { border: 1px solid var(--line); border-radius: 4px; background: var(--surface); padding: 20px 22px 16px; }
+.bar-chart h3 { font-size: 17px; letter-spacing: -.02em; }
+.bar-chart .chart-sub { font-size: 13px; color: var(--muted); margin: 3px 0 10px; }
+.bar-row { display: grid; grid-template-columns: 195px 1fr 64px; gap: 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.bar-row:first-of-type { border-top: 0; }
+.bar-label { font-size: 13px; line-height: 1.45; color: var(--muted); min-width: 0; }
+.bar-label strong { display: block; font-weight: 500; color: var(--ink); }
+.bar-track { height: 20px; background: var(--panel); border-radius: 2px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 2px; background: var(--wine); }
+.bar-fill.is-mine { background: var(--accent); }
+.bar-value { font-family: var(--title); font-size: 14px; letter-spacing: -.02em; color: var(--ink); text-align: right; }
+.chart-legend { display: flex; gap: 22px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--wine); }
+.legend-swatch.is-mine { background: var(--accent); }
+.bios-shot { margin-top: 26px; }
+.bios-shot img { width: 100%; height: auto; }
+.bios-card { min-width: 0; }
+.bios-card img { width: 100%; height: auto; }
+.code-block { background: var(--surface-deep); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; margin: 18px 0 0; overflow-x: auto; font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.code-block .code-prompt { color: var(--accent); }
+.code-block .code-cmd { color: var(--ink); }
+.nvidia-smi-shot { margin-top: 26px; }
+.build-gallery-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; }
+.build-gallery-2 figure { min-width: 0; }
+.build-gallery-2 .screenshot-link { display: block; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #100708; }
+.build-gallery-2 img { width: 100%; height: 440px; object-fit: cover; }
+.build-gallery-2 .spans-two { grid-column: 1 / -1; }
+.build-gallery-2 .spans-two img { height: 520px; }
+.build-gallery-2 figcaption { color: var(--muted); font-size: 13px; line-height: 1.65; margin-top: 10px; }
+.print-gallery { margin-top: 30px; }
+.print-gallery img { aspect-ratio: auto; height: 460px; object-fit: contain; background: #100708; }
+@media (max-width: 760px) {
+  .case-stats { grid-template-columns: 1fr 1fr; }
+  .spec-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 22px; }
+  .bar-row { grid-template-columns: 1fr 56px; row-gap: 6px; }
+  .bar-label { grid-column: 1 / -1; }
+  .print-gallery img { height: 340px; }
+  .build-gallery-2 { grid-template-columns: 1fr; }
+  .build-gallery-2 img { height: 360px; }
+  .build-gallery-2 .spans-two img { height: 320px; }
+  .table-scroll table { min-width: 460px; }
+}
+@media (max-width: 380px) {
+  .case-stats { grid-template-columns: 1fr; }
+}

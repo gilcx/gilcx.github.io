@@ -13,7 +13,7 @@ The site was built from scratch using vanilla HTML, CSS, and JavaScript with a f
 ## Highlights
 
 - Recruiter-focused homepage with current experience, featured work, skills, and education
-- Concise Handfluence, KVWatch, GIL-NAS, Arrow Dynamix, and QGDC case studies with on-demand media and expandable technical notes
+- Concise Handfluence, KVWatch, GIL-NAS, kari-ai, Arrow Dynamix, and QGDC case studies with on-demand media and expandable technical notes
 - Responsive design for desktop, tablet, and mobile
 - Smoky charcoal, muted purple, and wine-red dark theme on the redesigned pages
 - Lightweight static architecture with no frontend framework or runtime dependencies
@@ -31,7 +31,7 @@ The site was built from scratch using vanilla HTML, CSS, and JavaScript with a f
 
 The portfolio is intentionally implemented as a lightweight static website rather than using a larger frontend framework.
 
-The homepage, Handfluence, KVWatch, GIL-NAS, Arrow Dynamix, and QGDC share the new design. They share `css/portfolio.css`, use native links and disclosure controls, and do not load JavaScript or animated backgrounds. Handfluence and Arrow Dynamix videos play only when requested. KVWatch uses compact screenshot previews with links to the full-resolution images, plus expandable architecture and validation notes. Smooth anchor scrolling respects reduced-motion preferences.
+The homepage, Handfluence, KVWatch, GIL-NAS, kari-ai, Arrow Dynamix, and QGDC share the new design. They share `css/portfolio.css`, use native links and disclosure controls, and do not load JavaScript or animated backgrounds. Handfluence and Arrow Dynamix videos play only when requested. KVWatch uses compact screenshot previews with links to the full-resolution images, plus expandable architecture and validation notes. Smooth anchor scrolling respects reduced-motion preferences.
 
 All project pages now use the shared design. The original `css/style.css` and `js/main.js` remain in the repository as unused legacy files.
 
@@ -47,7 +47,7 @@ From the repository root, run:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8765/` for the homepage. The redesigned case studies are under `/projects/handfluence.html`, `/projects/kvwatch.html`, `/projects/gil-nas.html`, `/projects/arrow-dynamix.html`, and `/projects/game-design-club.html`. No build step or dependency installation is required.
+Open `http://127.0.0.1:8765/` for the homepage. The redesigned case studies are under `/projects/handfluence.html`, `/projects/kvwatch.html`, `/projects/gil-nas.html`, `/projects/kari-ai.html`, `/projects/arrow-dynamix.html`, and `/projects/game-design-club.html`. No build step or dependency installation is required.
 
 ## Repository Structure
 
@@ -61,7 +61,9 @@ Open `http://127.0.0.1:8765/` for the homepage. The redesigned case studies are 
 │   ├── handfluence.html
 │   ├── kvwatch.html
 │   ├── gil-nas.html
-│   └── arrow-dynamix.html
+│   ├── kari-ai.html
+│   ├── arrow-dynamix.html
+│   └── game-design-club.html
 ├── js/
 │   └── main.js
 └── assets/
