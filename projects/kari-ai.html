@@ -110,6 +110,13 @@
         </div>
       </div>
       <p class="case-caption">The 3060's 12GB was the whole argument: a 3060 Ti would have been faster, but its 8GB would have capped the pool at 32GB — a dealbreaker for 128K+ context. Buying the cards one at a time also let me test the platform before the build was final.</p>
+      <p class="case-caption">The obvious alternative was a single RTX 3090: right now a used 3090 costs about C$1,800 — essentially the whole budget of this rig — and even before the AI boom they were going for C$1,000 used. One card, one slot, no BIOS surgery. So why four 3060s?</p>
+      <div class="case-columns">
+        <article><h3>The math</h3><p>A 3090 buys 24GB for the price of this entire build; this build buys 48GB — double the memory per dollar — at about 80% of the single card's throughput (102.03 tok/s greedy C1, versus the 127.1 community-reported for a lone 3090). One 3060 is slow on paper — 360GB/s of memory bandwidth versus the 3090's 936GB/s — but four of them in parallel aggregate to 1.44TB/s. The card's weakness is exactly what the 4× configuration buys back.</p></article>
+        <article><h3>VRAM is the ceiling</h3><p>Dense models keep growing, and memory is the first thing that runs out. With 48GB I can serve bigger dense models that simply won't fit in 24GB, and newer releases like Qwen 3.8 Flash Next — with the part that doesn't fit offloaded to the 64GB of DDR4. On a 3090, 24GB is a hard ceiling no amount of clever quantization moves, and it's the ceiling that decides what I can run at all.</p></article>
+        <article><h3>A platform, not a one-off</h3><p>The X99 + 5960X platform — 40 lanes, four slots — cost $182, less than the cheapest GPU in this build. The rig is a general-purpose multi-GPU platform: the GPUs are the only consumable, so when a faster card (or a used 3090) makes sense, I swap the cards, not the platform. And the build itself — bifurcation, risers, power management, benchmarking — is the part a single-card purchase never teaches.</p></article>
+      </div>
+      <p class="table-note">One honest trade-off: for anything that fits in 24GB, the 3090 is the faster machine — a single 350W card, less setup, no hidden BIOS variable. I made the call deliberately: memory over single-stream speed.</p>
     </section>
 
     <section class="case-section" aria-labelledby="assembly-title">
