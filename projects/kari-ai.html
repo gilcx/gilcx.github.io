@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/portfolio.css?v=20261116-1" />
+  <link rel="stylesheet" href="../css/portfolio.css?v=20261116-2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,7 +86,7 @@
               <tr><th scope="row">GPUs</th><td>4 × NVIDIA RTX 3060 12GB (used, mixed OEM) — 48GB aggregate</td></tr>
               <tr><th scope="row">System RAM</th><td>64GB DDR4 (8 × 8GB)</td></tr>
               <tr><th scope="row">Storage</th><td>1TB NVMe (chipset-attached) + ~1TB SATA</td></tr>
-              <tr><th scope="row">Power</th><td>EVGA SuperNOVA 1200 P2, 1200W</td></tr>
+              <tr><th scope="row">Power</th><td>Thermaltake Toughpower Grand RGB 1200W Platinum (PS-TPG-1200F1FAPE-1)</td></tr>
               <tr><th scope="row">Chassis</th><td>Open-air frame · PCIe risers · x16→x8/x8 bifurcation</td></tr>
               <tr><th scope="row">Operating system</th><td>Debian 13 (Trixie), kernel 6.12</td></tr>
               <tr><th scope="row">Inference stack</th><td>Docker · NVIDIA CUDA · vLLM · HyperQwen</td></tr>
@@ -99,7 +99,7 @@
             <tbody>
               <tr><td>4 × RTX 3060 12GB (used)</td><td>$1,210</td></tr>
               <tr><td>X99 motherboard + i7-5960X</td><td>$182</td></tr>
-              <tr><td>EVGA SuperNOVA 1200 P2</td><td>$140</td></tr>
+              <tr><td>Thermaltake Toughpower Grand RGB 1200W</td><td>$140</td></tr>
               <tr><td>1TB NVMe SSD</td><td>$120</td></tr>
               <tr><td>Open-air frame</td><td>$87</td></tr>
               <tr><td>64GB DDR4</td><td>$80</td></tr>
@@ -155,13 +155,13 @@
 
     <section class="case-section" aria-labelledby="pcie-title">
       <div class="case-section-heading"><p class="eyebrow">04 / PCIe topology &amp; BIOS</p><h2 id="pcie-title">Bifurcating 40 lanes.</h2></div>
-      <p class="case-caption">The i7-5960X exposes 40 PCIe 3.0 lanes, but the X99-A/USB 3.1 doesn't lay them out as four convenient independent GPU slots. Two cards could go directly in slots; the other two needed Gen4 x16 risers to reach open space in the frame — but a passive x16→x8/x8 splitter only enumerates two devices if the CPU root port is told to split the link, and this board hides that option in the UEFI.</p>
+      <p class="case-caption">The i7-5960X exposes 40 PCIe 3.0 lanes, and on this board they split 16 / 16 / 8. GPU 0 takes the primary x16 slot, and GPU 3 takes the other dedicated slot — PCIEX16_4, a x16-width slot wired electrically at x8. The remaining two GPUs hang from the last x16 root port (PCIEX16_3), split x8/x8 through a passive bifurcation adapter and Gen4 risers out to open space in the frame. The catch: a splitter only enumerates as two devices if the UEFI tells that root port to bifurcate — and this board hides that option outside the normal BIOS menus.</p>
       <figure class="bios-shot">
         <a class="screenshot-link" href="../assets/ai-server-efi-bifurcation.webp" target="_blank" rel="noopener" aria-label="Open the full EFI shell photo in a new tab">
           <img src="../assets/ai-server-efi-bifurcation.webp" alt="Photo of a monitor showing the UEFI setup_var.efi tool reading and writing the IntelSetup variable at offset 0x533" width="2048" height="980" loading="lazy" />
           <span class="screenshot-action">Open the full photo <span aria-hidden="true">↗</span></span>
         </a>
-        <figcaption>Bootable USB EFI shell, writing the hidden bifurcation variable before a cold boot.</figcaption>
+        <figcaption>Bootable USB EFI shell, writing the hidden bifurcation variable for the PCIEX16_3 root port before a cold boot.</figcaption>
       </figure>
       <p>Research into the X99 firmware's variable store identified a hidden <code>IntelSetup</code> option (offset <code>0x533</code>) encoding the lane split — x16, x8/x8, x8/x4/x4, and so on. I read it, wrote the x8/x8 value, and cold-booted:</p>
       <pre class="code-block"><span class="code-prompt">FS0:\&gt;</span> setup_var.efi IntelSetup:0x533
@@ -174,10 +174,10 @@ IntelSetup:0x533=0x03</pre>
           <table class="spec-table">
             <caption>Observed working topology</caption>
             <tbody>
-              <tr><th scope="row">GPU 0</th><td>x16 · Gen3 — direct slot</td></tr>
-              <tr><th scope="row">GPU 1</th><td>x8 · Gen3 — bifurcated, via riser</td></tr>
-              <tr><th scope="row">GPU 2</th><td>x8 · Gen3 — bifurcated, via riser</td></tr>
-              <tr><th scope="row">GPU 3</th><td>x8 · Gen3 — bifurcated</td></tr>
+              <tr><th scope="row">GPU 0</th><td>x16 · Gen3 — PCIEX16_1 slot, direct</td></tr>
+              <tr><th scope="row">GPU 1</th><td>x8 · Gen3 — PCIEX16_3 bifurcated, via Gen4 riser</td></tr>
+              <tr><th scope="row">GPU 2</th><td>x8 · Gen3 — PCIEX16_3 bifurcated, via Gen4 riser</td></tr>
+              <tr><th scope="row">GPU 3</th><td>x8 · Gen3 — PCIEX16_4 slot, direct (16-lane slot wired x8)</td></tr>
               <tr><th scope="row">NVMe</th><td>x4 · Gen2 — chipset-attached, outside the 40-lane CPU budget</td></tr>
             </tbody>
           </table>

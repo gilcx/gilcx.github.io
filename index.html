@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/portfolio.css?v=20261116-1" />
+  <link rel="stylesheet" href="css/portfolio.css?v=20261116-2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,6 +51,18 @@
       <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2 id="projects-title">Built to solve real problems.</h2></div><p>AI infrastructure, applied ML,<br />and a few things built from scratch.</p></div>
       <div class="featured-projects">
         <article class="project-card">
+          <a class="project-visual ai-visual" href="projects/kari-ai.html" aria-label="Explore kari-ai">
+            <div class="ai-visual-copy"><span class="visual-award">Home lab / 2026</span><span class="hand-display">48GB of<br />VRAM<span>.</span></span><span class="visual-caption">kari-ai<br />Four-GPU LLM inference server</span></div>
+            <img src="assets/ai-server-finished-front.webp" alt="The kari-ai open frame with RTX 3060 GPUs held by yellow 3D-printed supports" width="745" height="1024" />
+          </a>
+          <div class="project-copy"><div class="project-meta"><span>Multi-GPU / LLM infrastructure</span><span>Personal</span></div>
+            <h3><a href="projects/kari-ai.html">kari-ai <span aria-hidden="true">↗</span></a></h3>
+            <p>Four used RTX 3060s on a 40-lane X99 platform: 48GB of VRAM, UEFI bifurcation, 3D-printed mounts, and long-context Qwen3.8-27B serving with vLLM.</p>
+            <ul class="tags" aria-label="kari-ai technologies"><li>Debian</li><li>vLLM</li><li>HyperQwen</li><li>PCIe</li><li>3D printing</li></ul>
+            <a class="project-link" href="projects/kari-ai.html">Explore the build <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="project-card">
           <a class="project-visual kv-visual" href="projects/kvwatch.html" aria-label="Explore KVWatch">
             <div class="visual-topline"><span><span class="small-dot" aria-hidden="true"></span> GPU infrastructure</span><span>01</span></div>
             <div class="kv-thumb" aria-hidden="true">
@@ -85,22 +97,10 @@
             <a class="project-link" href="projects/kvwatch.html">Explore the system <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="project-card">
-          <a class="project-visual hand-visual" href="projects/handfluence.html" aria-label="Explore Handfluence">
-            <div class="hand-visual-copy"><span class="visual-award">1st place / 2025</span><span class="hand-display">From gesture<br />to language<span>.</span></span><span class="visual-caption">Handfluence<br />Real-time ASL recognition</span></div>
-            <img src="assets/handfluence-name-prediction.png" alt="Handfluence recognizing a signed word from live hand landmarks" width="796" height="935" />
-          </a>
-          <div class="project-copy"><div class="project-meta"><span>Applied ML / Accessibility</span><span>2025</span></div>
-            <h3><a href="projects/handfluence.html">Handfluence <span aria-hidden="true">↗</span></a></h3>
-            <p>Turning signed gestures into readable text. A real-time ASL recognition pipeline with a custom-trained LSTM and language post-processing.</p>
-            <ul class="tags" aria-label="Handfluence technologies"><li>TensorFlow</li><li>MediaPipe</li><li>OpenCV</li><li>ONNX</li></ul>
-            <a class="project-link" href="projects/handfluence.html">View the case study <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
       </div>
       <div class="more-work-heading"><h3>More things I've built</h3><span>Hardware to interactive experiences</span></div>
       <div class="more-work">
-        <a class="small-project" href="projects/kari-ai.html"><img src="assets/ai-server-finished-front.webp" alt="Four RTX 3060 GPUs held by yellow 3D-printed supports in the kari-ai open frame" loading="lazy" width="120" height="100" /><div><span class="small-category">Systems &amp; hardware</span><h4>kari-ai</h4><p>4 × RTX 3060 · 48GB VRAM · vLLM</p></div><span class="small-arrow" aria-hidden="true">↗</span></a>
+        <a class="small-project" href="projects/handfluence.html"><img src="assets/handfluence-name-prediction.png" alt="Handfluence recognizing a signed word from live hand landmarks" loading="lazy" width="120" height="100" /><div><span class="small-category">Applied ML</span><h4>Handfluence</h4><p>TensorFlow · MediaPipe · ASL</p></div><span class="small-arrow" aria-hidden="true">↗</span></a>
         <a class="small-project" href="projects/gil-nas.html"><img src="assets/project-gil-nas.png" alt="Custom four-bay GIL-NAS enclosure" loading="lazy" width="120" height="100" /><div><span class="small-category">Systems &amp; hardware</span><h4>GIL-NAS</h4><p>Raspberry Pi 5 · Docker · Grafana</p></div><span class="small-arrow" aria-hidden="true">↗</span></a>
         <a class="small-project" href="projects/arrow-dynamix.html"><img src="assets/arrow-gameplay-4.png" alt="Arrow Dynamix dungeon gameplay" loading="lazy" width="120" height="100" /><div><span class="small-category">Game development</span><h4>Arrow Dynamix</h4><p>Unity · C# · Game design</p></div><span class="small-arrow" aria-hidden="true">↗</span></a>
         <a class="small-project" href="projects/game-design-club.html"><img src="assets/qgdc-landing-page.png" alt="Queen's Game Development Club website" loading="lazy" width="120" height="100" /><div><span class="small-category">Full-stack development</span><h4>Queen's Game Dev Club</h4><p>React · Tailwind · Sanity CMS</p></div><span class="small-arrow" aria-hidden="true">↗</span></a>
