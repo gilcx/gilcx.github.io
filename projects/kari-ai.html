@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#17151c" />
+  <meta name="theme-color" content="#12101e" />
   <title>kari-ai | Christopher Gil Icaza</title>
   <meta name="description" content="kari-ai: a personal four-GPU LLM inference server built on a budget. 48GB of RTX 3060 VRAM on a used X99 platform, custom 3D-printed mounts, UEFI PCIe bifurcation, and long-context Qwen3.8-27B serving with vLLM and HyperQwen." />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/portfolio.css?v=20261116-3" />
+  <link rel="stylesheet" href="../css/portfolio.css?v=20261127-1" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -112,6 +112,13 @@
       <p class="case-caption">The 3060's 12GB was the whole argument: a 3060 Ti would have been faster, but its 8GB would have capped the pool at 32GB, a dealbreaker for 128K+ context. Buying the cards one at a time also let me test the platform before the build was final.</p>
       <p class="eyebrow">Why four 3060's?</p>
       <p class="case-caption">The obvious alternative was a single RTX 3090: right now a used 3090 costs about C$1,800, essentially the whole budget of this rig, and even before the AI boom they were going for C$1,000 used. One card, one slot, no BIOS surgery. So why four 3060s?</p>
+      <figure class="system-preview market-shot">
+        <a class="screenshot-link" href="../assets/used-3090-listings.png?v=20261127" target="_blank" rel="noopener" aria-label="Open the full 3090 listings screenshot in a new tab">
+          <img src="../assets/used-3090-listings.png?v=20261127" alt="Three used RTX 3090 listings priced at C$1,993.30, C$2,127.05, and C$2,299.00" width="803" height="708" loading="lazy" />
+          <span class="screenshot-action">Open full screenshot <span aria-hidden="true">↗</span></span>
+        </a>
+        <figcaption>Current used-market 3090 listings: C$1,993 to C$2,299 before HST. Even the cheapest card on its own costs more than this entire rig.</figcaption>
+      </figure>
       <div class="case-columns">
         <article><h3>The math</h3><p>A 3090 buys 24GB for the price of this entire build; this build buys 48GB, double the memory per dollar, at about 80% of the single card's throughput (102.03 tok/s greedy C1, versus the 127.1 community-reported for a lone 3090). One 3060 is slow on paper (360GB/s of memory bandwidth against 936GB/s on a 3090), but four in parallel aggregate to 1.44TB/s. The card's weakness is exactly what the 4× configuration buys back.</p></article>
         <article><h3>VRAM is the ceiling</h3><p>Dense models keep growing, and memory is the first thing that runs out. With 48GB I can serve bigger dense models that simply won't fit in 24GB, and newer releases like Qwen 3.8 Flash Next, with the part that doesn't fit offloaded to the 64GB of DDR4. On a 3090, 24GB is a hard ceiling no amount of clever quantization moves, and it's the ceiling that decides what I can run at all.</p></article>
@@ -192,8 +199,8 @@ IntelSetup:0x533=0x03</pre>
         </div>
         <div>
           <figure class="bios-card">
-            <a class="screenshot-link" href="../assets/ai-server-bios-first-boot.webp" target="_blank" rel="noopener" aria-label="Open the BIOS first-boot photo in a new tab">
-              <img src="../assets/ai-server-bios-first-boot.webp" alt="Photo of the ASUS UEFI BIOS utility on first boot of the X99 platform, showing the i7-5960X and memory status" width="461" height="1024" loading="lazy" />
+            <a class="screenshot-link" href="../assets/ai-server-bios-first-boot.jpg" target="_blank" rel="noopener" aria-label="Open the BIOS first-boot photo in a new tab">
+              <img src="../assets/ai-server-bios-first-boot.jpg" alt="Photo of the ASUS UEFI BIOS utility on first boot of the X99 platform, showing the i7-5960X and memory status" width="461" height="1024" loading="lazy" />
             </a>
             <figcaption>First successful boot of the platform: BIOS 3801, i7-5960X, 64GB RAM.</figcaption>
           </figure>
@@ -263,16 +270,14 @@ IntelSetup:0x533=0x03</pre>
 
     <section class="case-section" id="benchmarks" aria-labelledby="benchmarks-title">
       <div class="case-section-heading"><p class="eyebrow">07 / Benchmarks</p><h2 id="benchmarks-title">Measured on this hardware.</h2></div>
-      <p class="case-caption">HyperQwen's built-in C1/C2/C4/C8 cohorts (aggregate end-to-end output tokens per second) run at two per-GPU power caps. Raising the cap from 100W to 120W didn't move C1 (102.03 → 102.27), and C8 actually ran faster at 100W: the ceiling isn't the GPU power budget, and adding watts was not the solution. (These are throughput runs, not a controlled energy study; no joules were metered.)</p>
+      <p class="case-caption">HyperQwen's built-in C1/C2/C4/C8 cohorts (aggregate end-to-end output tokens per second), measured at a 100W per-GPU power cap. (These are throughput runs, not a controlled energy study; no joules were metered.)</p>
       <div class="table-scroll">
         <table class="cost-table bench-table">
-          <caption>kari-ai · Qwen3.8-27B W4A16 · TP4 · DFlash2</caption>
-          <thead><tr><th>Per-GPU cap</th><th>Sampling</th><th>C1</th><th>C2</th><th>C4</th><th>C8</th></tr></thead>
+          <caption>kari-ai · Qwen3.8-27B W4A16 · TP4 · DFlash2 · 100W per-GPU cap</caption>
+          <thead><tr><th>Sampling</th><th>C1</th><th>C2</th><th>C4</th><th>C8</th></tr></thead>
           <tbody>
-            <tr><td>100W</td><td>Greedy</td><td>102.03</td><td>137.98</td><td>196.17</td><td>219.83</td></tr>
-            <tr><td>100W</td><td>Default</td><td>95.38</td><td>137.92</td><td>166.59</td><td>206.31</td></tr>
-            <tr><td>120W</td><td>Greedy</td><td>102.27</td><td>141.93</td><td>189.88</td><td>203.06</td></tr>
-            <tr><td>120W</td><td>Default</td><td>94.63</td><td>147.60</td><td>186.16</td><td>195.94</td></tr>
+            <tr><td>Greedy</td><td>102.03</td><td>137.98</td><td>196.17</td><td>219.83</td></tr>
+            <tr><td>Default</td><td>95.38</td><td>137.92</td><td>166.59</td><td>206.31</td></tr>
           </tbody>
         </table>
       </div>
@@ -291,7 +296,6 @@ IntelSetup:0x533=0x03</pre>
           <p class="chart-sub">Aggregate output tok/s</p>
           <div class="bar-row"><span class="bar-label"><strong>1× RTX 3090</strong>community-reported</span><span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">274.1</span></div>
           <div class="bar-row"><span class="bar-label"><strong>kari-ai · 4× RTX 3060 (100W)</strong>measured on my build</span><span class="bar-track"><span class="bar-fill is-mine" style="width: 80.2%"></span></span><span class="bar-value">219.83</span></div>
-          <div class="bar-row"><span class="bar-label"><strong>kari-ai · 4× RTX 3060 (120W)</strong>measured on my build</span><span class="bar-track"><span class="bar-fill is-mine" style="width: 74.1%"></span></span><span class="bar-value">203.06</span></div>
           <div class="bar-row"><span class="bar-label"><strong>4× RTX 3060 Ti 8GB</strong>community-reported · 1/8 requests failed</span><span class="bar-track"><span class="bar-fill" style="width: 50.4%"></span></span><span class="bar-value">138.2</span></div>
         </div>
       </div>
