@@ -6,10 +6,10 @@
 
 export const site = {
   name: "Christopher Gil Icaza",
-  role: "AI & systems engineer",
+  role: "GPU infrastructure & systems engineer",
   tagline: "I build the systems behind useful AI.",
   summary:
-    "From multi-GPU inference to real-time computer vision, I turn complex workloads into practical, observable tools.",
+    "GPU infrastructure engineer with over a year of professional experience deploying, benchmarking and optimizing multi-GPU LLM inference on NVIDIA A100 and H100 servers — from bare-metal PCIe bring-up down to request-level observability.",
   email: "gilchristopher404@gmail.com",
   phone: "647-524-7296",
   phoneHref: "tel:+16475247296",
@@ -29,7 +29,7 @@ export const sideNav = [
 export const toolkit = [
   {
     title: "AI & GPU",
-    items: "vLLM, SGLang, PyTorch, TensorFlow, A100, NVLink",
+    items: "vLLM, SGLang, LiteLLM, CUDA, NCCL, A100 / H100, RTX 3060 / 3090, PCIe, NVLink",
   },
   {
     title: "Agents & retrieval",
@@ -37,11 +37,15 @@ export const toolkit = [
   },
   {
     title: "Systems & infra",
-    items: "Linux, Docker, Caddy, NVML/DCGM, Prometheus, Grafana",
+    items: "Linux, Docker, Caddy, Git, NVML/DCGM, Prometheus, Grafana, NVIDIA driver management",
   },
   {
-    title: "Languages & web",
-    items: "Python, C/C++, Java, JavaScript, SQL",
+    title: "Networking",
+    items: "TCP/IP, VPNs, reverse proxies, REST APIs, load balancing",
+  },
+  {
+    title: "Languages",
+    items: "Python, Bash, C/C++, JavaScript, SQL, Go",
   },
 ] as const;
 
@@ -50,9 +54,43 @@ export const currentWork = {
   title: ["Software & Systems", "Engineering Intern"],
   dates: "AI Infrastructure · Sept 2025–present",
   focus: [
-    { no: "01", title: "LLM inference", detail: "vLLM / SGLang / NVIDIA A100" },
+    { no: "01", title: "LLM inference", detail: "vLLM / SGLang / LiteLLM · A100 + H100" },
     { no: "02", title: "Agents & retrieval", detail: "LangGraph / RAG / MCP / Qdrant" },
-    { no: "03", title: "Systems observability", detail: "KV cache / GPU telemetry / Python" },
+    { no: "03", title: "Systems observability", detail: "KVWatch / GPU telemetry / request-level KV cache" },
+    { no: "04", title: "Bare-metal & interconnects", detail: "PCIe bifurcation / NCCL SHM / GPU Unlock" },
+  ],
+} as const;
+
+/** The kari-ai deep-dive, condensed for the home page. */
+export const bareMetal = {
+  eyebrow: "02 / Bare-metal depth",
+  title: "Down to the PCIe registers.",
+  intro:
+    "kari-ai pushes a decade-old consumer platform past its spec: unsupported peer access enabled, every transport benchmarked, and a bandwidth anomaly isolated to a single CPU root port.",
+  stats: [
+    {
+      value: "+70–74%",
+      label: "Tensor Core throughput gained from GPU Unlock (TF32 / FP16 / BF16)",
+    },
+    {
+      value: "481 tok/s",
+      label: "Qwen4-35B-A3B output at 8 concurrent users, warm cache",
+    },
+    {
+      value: "448K",
+      label: "max context tokens (458,752) under FP8 KV cache",
+    },
+    {
+      value: "0.95 GB/s",
+      label: "root-port peer-read anomaly, isolated to PCIe port 00:01.0",
+      tone: "crimson" as const,
+    },
+  ],
+  points: [
+    "NCCL transport bake-off: SHM outperformed P2P for TP4 all-reduce (1.80 vs 1.23 GB/s average), so production runs SHM — measured, not assumed.",
+    "Enabled CUDA peer access on four stock-driver RTX 3060s with a patched kernel module: peer writes at 5.2–6.6 GB/s, GPU-side transfer latency under 1 µs.",
+    "Traced a 72%-slow peer-read path through GPU swaps, bifurcation configs and six-pair sweeps to one CPU root port — a platform limit, not a bad card.",
+    "Production stack: TP4 + expert parallelism, MTP-3 speculative decoding, FP8 KV cache, GPU Unlock + ReBAR on stock drivers.",
   ],
 } as const;
 
@@ -100,8 +138,8 @@ export const featuredProjects: Project[] = [
     category: "Multi-GPU / LLM infrastructure",
     context: "Personal",
     description:
-      "Four used RTX 3060s on a 40-lane X99 platform: 48GB of VRAM, UEFI bifurcation, 3D-printed mounts, and long-context Qwen3.8-27B serving with vLLM.",
-    tags: ["Debian", "vLLM", "HyperQwen", "PCIe", "3D printing"],
+      "Four used RTX 3060s on a 40-lane X99 platform: 48GB of VRAM, UEFI PCIe bifurcation, and Qwen4-35B-A3B at TP4 + expert parallelism over NCCL SHM — up to 448K context.",
+    tags: ["Debian", "vLLM", "Qwen4", "NCCL", "PCIe"],
     cta: "Explore the build",
   },
   {
@@ -190,14 +228,16 @@ export const experience = [
     dates: "Sept 2025–present",
     role: "Software & Systems Engineering Intern · AI Infrastructure",
     bullets: [
-      "Benchmark and optimize LLM inference on NVIDIA A100 GPUs: multi-GPU parallelism, quantization, speculative decoding, and long-context workloads.",
-      "Build private RAG and agent workflows with LangGraph, Qdrant, and MCP, backed by vLLM and SGLang.",
-      "Engineer KVWatch to diagnose GPU memory, queue pressure, and request-level KV-cache usage across servers.",
+      "Led deployment and internal rollout of a private vLLM platform serving internal users on NVIDIA A100 GPUs; evaluated SGLang and improved inference throughput 45% through parallelism, speculative decoding, quantization and long-context optimization.",
+      "Benchmarked multi-GPU configurations and dynamic GPU pooling over composable optical infrastructure; investigated PCIe/NVLink communication, memory constraints, cold starts, time to first token, throughput and scaling bottlenecks.",
+      "Built KVWatch, a Python GPU-health and observability platform across four AI servers, with a custom vLLM scheduler plugin and live dashboards for GPU memory, queue pressure, throughput, topology and per-request KV-cache utilization.",
+      "Integrated LiteLLM as a unified inference gateway across multiple vLLM deployments: request routing, load balancing, session affinity and timeout-based failover.",
+      "Hardened Linux/Docker inference and agent services with restricted privileges, read-only filesystems, authenticated reverse proxying and LAN/VPN access controls; documented deployment and troubleshooting for internal users.",
     ],
   },
   {
     org: "Queen's University",
-    dates: "Sept 2024–Apr 2025",
+    dates: "Sept 2024–Dec 2026",
     role: "Teaching Assistant · C Programming & Discrete Mathematics",
     body: "Supported students in programming, algorithms, logic, and debugging through tutorials and one-on-one technical guidance.",
     note: "Queen's Excellence in Teaching Assistance Award · 2025",
