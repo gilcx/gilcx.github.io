@@ -115,13 +115,14 @@ export default function GameDesignClubPage() {
 
       {/* Landing page showcase */}
       <section aria-labelledby="preview-title" className="grid grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]">
-        <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
+        <figure className="flex min-w-0 flex-col bg-surface-deep p-6 max-[760px]:p-[17px]">
           <ZoomImage
             src="/assets/qgdc-landing-page.png"
             alt="Queen's Game Development Club landing page with bold typography, controller artwork, and main navigation"
             width={2003}
             height={1243}
-            imgClassName="h-auto w-full"
+            imgClassName="min-h-[260px] w-full flex-1 object-contain"
+            buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
             barLabel="Explore the landing page"
             ariaLabel="Zoom in: QGDC landing page screenshot"
           />

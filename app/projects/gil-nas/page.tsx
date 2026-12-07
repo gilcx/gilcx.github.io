@@ -132,13 +132,14 @@ export default function GilNasPage() {
         aria-labelledby="build-title"
         className="mt-7 grid scroll-mt-6 grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1fr_1.2fr]"
       >
-        <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
+        <figure className="flex min-w-0 flex-col bg-surface-deep p-6 max-[760px]:p-[17px]">
           <ZoomImage
             src="/assets/project-gil-nas.png"
             alt="GIL-NAS red and black four-bay enclosure, with dual top-mounted LCDs displaying system and storage telemetry"
             width={1816}
             height={2561}
-            imgClassName="h-[390px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
+            imgClassName="min-h-[300px] w-full flex-1 bg-surface-deep object-contain"
+            buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
             barLabel="View the complete build"
             ariaLabel="Zoom in: GIL-NAS build photo"
           />
@@ -250,7 +251,7 @@ export default function GilNasPage() {
             ).map((card) => (
               <GalleryFigure
                 key={card.src}
-                card={{ ...card, imgClassName: "h-[132px] w-full object-cover" }}
+                card={{ ...card, imgClassName: "min-h-[220px] w-full flex-1 object-cover" }}
               />
             ))}
           </div>
@@ -302,13 +303,14 @@ export default function GilNasPage() {
       {/* Monitoring */}
       <CaseSection id="monitoring" eyebrow="04 / Observability" title="Health for the whole box, at a glance." titleId="monitoring-title">
         <div className="grid grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]">
-          <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
+          <figure className="flex min-w-0 flex-col bg-surface-deep p-6 max-[760px]:p-[17px]">
             <ZoomImage
               src="/assets/project-gil-nas-grafana.png"
               alt="Grafana Pi 5 Metrics dashboard with CPU, RAM, boot SSD, mirrored storage, pooled storage, and network telemetry"
               width={2090}
               height={1342}
-              imgClassName="h-auto w-full"
+              imgClassName="min-h-[260px] w-full flex-1 object-contain"
+              buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
               barLabel="Open full dashboard"
               ariaLabel="Zoom in: GIL-NAS Grafana dashboard"
             />

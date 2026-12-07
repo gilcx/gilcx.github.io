@@ -292,13 +292,14 @@ export default function KvWatchPage() {
             </figure>
           ))}
         </div>
-        <figure className="grid gap-3 overflow-hidden rounded-[3px] border border-panel-line bg-surface-deep p-3">
+        <figure className="flex flex-col gap-3 overflow-hidden rounded-[3px] border border-panel-line bg-surface-deep p-3">
           <ZoomImage
             src="/assets/kvwatch-request-detail.png"
             alt="An expanded request drawer showing state, elapsed time, prompt and generated tokens, context usage, unique physical blocks, KV footprint, and cache managers"
             width={1914}
             height={871}
-            imgClassName="h-[270px] w-full object-contain max-[760px]:h-[240px]"
+            imgClassName="min-h-[240px] w-full flex-1 object-contain"
+            buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
             barLabel="Inspect a request"
             ariaLabel="Zoom in: request detail screenshot"
           />

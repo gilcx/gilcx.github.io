@@ -242,6 +242,60 @@ export default function ArrowDynamixPage() {
             </figcaption>
           </figure>
         </div>
+        <div className="mt-8 grid grid-cols-1 gap-6 min-[761px]:grid-cols-2">
+          <figure>
+            <ZoomImage
+              src="/assets/arrow-showcase-official-1.jpg"
+              alt="Visitors playing Arrow Dynamix at the booth beneath the team's poster"
+              width={768}
+              height={960}
+              imgClassName="h-auto max-h-[380px] w-full rounded-[3px] object-cover min-[761px]:max-h-[420px]"
+              ariaLabel="Zoom in: booth photo with visitors playing"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.65] text-muted">
+              Visitors at the booth · Photo courtesy of Queen&apos;s School of Computing.
+            </figcaption>
+          </figure>
+          <figure>
+            <ZoomImage
+              src="/assets/arrow-showcase-official-2.jpg"
+              alt="The Arrow Dynamix booth during the showcase with visitors gathered at the demo table"
+              width={768}
+              height={960}
+              imgClassName="h-auto max-h-[380px] w-full rounded-[3px] object-cover min-[761px]:max-h-[420px]"
+              ariaLabel="Zoom in: booth photo with queue at the table"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.65] text-muted">
+              The demo table during the rush · Photo courtesy of Queen&apos;s School of Computing.
+            </figcaption>
+          </figure>
+          <figure>
+            <ZoomImage
+              src="/assets/arrow-showcase-personal-2.jpg"
+              alt="Booth close-up with demo monitor, laptop build, plush companion, and a handwritten play-at-home sign"
+              width={1440}
+              height={1800}
+              imgClassName="h-auto max-h-[380px] w-full rounded-[3px] object-cover min-[761px]:max-h-[420px]"
+              ariaLabel="Zoom in: booth close-up photo"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.65] text-muted">
+              The booth up close: demo monitor, build laptop, and the &quot;play at home&quot; sign.
+            </figcaption>
+          </figure>
+          <figure>
+            <ZoomImage
+              src="/assets/arrow-showcase-personal-5.jpg"
+              alt="Team member holding the printed Arrow Dynamix poster with the full team credits"
+              width={1285}
+              height={1345}
+              imgClassName="h-auto max-h-[380px] w-full rounded-[3px] object-cover min-[761px]:max-h-[420px]"
+              ariaLabel="Zoom in: printed Arrow Dynamix poster photo"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.65] text-muted">
+              The printed poster with the full team credits.
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <CaseSection eyebrow="04 / The team" title="Built together." titleId="team-title">

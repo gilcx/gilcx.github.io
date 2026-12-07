@@ -262,8 +262,9 @@ export default function HandfluencePage() {
       <section
         id="recognition"
         aria-labelledby="recognition-title"
-        className="grid grid-cols-1 items-center gap-[25px] border-b border-line py-8 min-[761px]:grid-cols-[1.2fr_1fr] min-[761px]:gap-[50px] min-[761px]:py-[42px]"
+        className="border-b border-line py-8 min-[761px]:py-[42px]"
       >
+        <div className="grid grid-cols-1 items-center gap-[25px] min-[761px]:grid-cols-[1.2fr_1fr] min-[761px]:gap-[50px]">
         <div>
           <p className="mb-4 text-lg font-semibold uppercase tracking-[0.13em] text-accent">
             03 / Recognition &amp; handoff
@@ -310,6 +311,61 @@ export default function HandfluencePage() {
             Receiving the award · Kingston City Hall, 2025
           </figcaption>
         </figure>
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-6 min-[761px]:grid-cols-2">
+          <figure>
+            <ZoomImage
+              src="/assets/handfluence-christopher-award.jpg"
+              alt="Christopher Gil Icaza holding the Mayor's Innovation Challenge trophy and certificate beside the event welcome sign"
+              width={1536}
+              height={2048}
+              imgClassName="h-auto max-h-[420px] w-full rounded-[3px] object-cover object-[center_35%]"
+              ariaLabel="Zoom in: MIC winner trophy and certificate photo"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.6] text-muted">
+              The Dunin–Deshpande Innovation Centre Prize, MIC 2025 · Kingston City Hall.
+            </figcaption>
+          </figure>
+          <figure>
+            <ZoomImage
+              src="/assets/handfluence-award.png"
+              alt="Close-up of the acrylic MIC 2025 Mayor's Innovation Challenge winner trophy"
+              width={1177}
+              height={1920}
+              imgClassName="h-auto max-h-[420px] w-full rounded-[3px] object-cover"
+              ariaLabel="Zoom in: Mayor's Innovation Challenge winner trophy"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.6] text-muted">
+              The 2025 Mayor&apos;s Innovation Challenge winner trophy.
+            </figcaption>
+          </figure>
+          <figure>
+            <ZoomImage
+              src="/assets/handfluence-pitch.png"
+              alt="The team presenting Handfluence to judges in the Kingston council chamber"
+              width={1980}
+              height={1319}
+              imgClassName="h-auto w-full rounded-[3px] object-cover"
+              ariaLabel="Zoom in: Handfluence pitch to the judges"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.6] text-muted">
+              Pitching to the judges in the council chamber.
+            </figcaption>
+          </figure>
+          <figure>
+            <ZoomImage
+              src="/assets/handfluence-event-group.png"
+              alt="Winning team and organizers gathered on the council chamber stage at Kingston City Hall"
+              width={1677}
+              height={1193}
+              imgClassName="h-auto w-full rounded-[3px] object-cover"
+              ariaLabel="Zoom in: council chamber stage photo"
+            />
+            <figcaption className="mt-2.5 text-sm leading-[1.6] text-muted">
+              On the council chamber stage after the final.
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       {/* ---------- Project navigation ---------- */}
