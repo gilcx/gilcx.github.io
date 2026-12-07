@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ZoomImage } from "@/components/shared/ZoomImage";
 import { Breadcrumb, CaseHero, ProjectEnd } from "@/components/case/CaseHero";
 import { CaseColumns, CaseSection, Eyebrow, TechnicalNotes } from "@/components/case/sections";
 
@@ -26,14 +26,6 @@ const METRICS: { value: string; label: string; tone: string }[] = [
   },
 ];
 
-function ShotAction({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 text-sm font-medium text-accent">
-      {children} <span aria-hidden="true">↗</span>
-    </span>
-  );
-}
-
 type GalleryCard = {
   src: string;
   alt: string;
@@ -47,22 +39,15 @@ type GalleryCard = {
 function GalleryFigure({ card, className = "" }: { card: GalleryCard; className?: string }) {
   return (
     <figure className={`flex min-w-0 flex-col ${className}`}>
-      <a
-        href={card.src}
-        target="_blank"
-        rel="noopener"
-        aria-label={card.ariaLabel}
-        className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-      >
-        <Image
-          src={card.src}
-          alt={card.alt}
-          width={card.width}
-          height={card.height}
-          loading="lazy"
-          className={card.imgClassName}
-        />
-      </a>
+      <ZoomImage
+        src={card.src}
+        alt={card.alt}
+        width={card.width}
+        height={card.height}
+        imgClassName={card.imgClassName}
+        buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
+        ariaLabel={card.ariaLabel}
+      />
       <figcaption className="mt-2.5 text-sm leading-[1.65] text-muted">{card.caption}</figcaption>
     </figure>
   );
@@ -148,22 +133,15 @@ export default function GilNasPage() {
         className="mt-7 grid scroll-mt-6 grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1fr_1.2fr]"
       >
         <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
-          <a
-            href="/assets/project-gil-nas.png"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open the full GIL-NAS build photo in a new tab"
-            className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-          >
-            <Image
-              src="/assets/project-gil-nas.png"
-              alt="GIL-NAS red and black four-bay enclosure, with dual top-mounted LCDs displaying system and storage telemetry"
-              width={1816}
-              height={2561}
-              className="h-[390px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
-            />
-            <ShotAction>View the complete build</ShotAction>
-          </a>
+          <ZoomImage
+            src="/assets/project-gil-nas.png"
+            alt="GIL-NAS red and black four-bay enclosure, with dual top-mounted LCDs displaying system and storage telemetry"
+            width={1816}
+            height={2561}
+            imgClassName="h-[390px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
+            barLabel="View the complete build"
+            ariaLabel="Zoom in: GIL-NAS build photo"
+          />
           <figcaption className="mt-3 text-sm leading-[1.65] text-muted">
             Four drive bays, two telemetry displays, one desktop unit.
           </figcaption>
@@ -223,7 +201,7 @@ export default function GilNasPage() {
               width: 2000,
               height: 901,
               caption: "The exposed drive cage beside the finished front enclosure during fit checks.",
-              ariaLabel: "Open the GIL-NAS enclosure build photo in a new tab",
+              ariaLabel: "Zoom in: GIL-NAS enclosure build photo",
               imgClassName: "h-[360px] w-full object-cover max-[760px]:h-[300px] max-[380px]:h-[230px]",
             }}
           />
@@ -237,7 +215,7 @@ export default function GilNasPage() {
               width: 1081,
               height: 2400,
               caption: "Drive connectors and SATA wiring routed behind the removable four-bay cage.",
-              ariaLabel: "Open the internal drive cage photo in a new tab",
+              ariaLabel: "Zoom in: internal drive cage photo",
               imgClassName: "min-h-[340px] w-full flex-1 object-cover max-[760px]:min-h-[340px]",
             }}
           />
@@ -250,7 +228,7 @@ export default function GilNasPage() {
                   width: 2000,
                   height: 901,
                   caption: "Raspberry Pi 5 and ROCK Pi Penta SATA HAT during bench assembly.",
-                  ariaLabel: "Open the Raspberry Pi and SATA HAT close-up in a new tab",
+                  ariaLabel: "Zoom in: Raspberry Pi and SATA HAT close-up",
                 },
                 {
                   src: "/assets/gil-nas-sata-hat-install.webp",
@@ -258,7 +236,7 @@ export default function GilNasPage() {
                   width: 2000,
                   height: 901,
                   caption: "The SATA controller mounted inside the enclosure before final drive and display wiring.",
-                  ariaLabel: "Open the SATA HAT enclosure installation photo in a new tab",
+                  ariaLabel: "Zoom in: SATA HAT enclosure installation photo",
                 },
                 {
                   src: "/assets/gil-nas-telemetry-display.webp",
@@ -266,7 +244,7 @@ export default function GilNasPage() {
                   width: 2000,
                   height: 1180,
                   caption: "Telemetry display prototype reporting network address, RAM use, and boot-drive capacity.",
-                  ariaLabel: "Open the telemetry display prototype photo in a new tab",
+                  ariaLabel: "Zoom in: telemetry display prototype photo",
                 },
               ] as const
             ).map((card) => (
@@ -325,23 +303,15 @@ export default function GilNasPage() {
       <CaseSection id="monitoring" eyebrow="04 / Observability" title="Health for the whole box, at a glance." titleId="monitoring-title">
         <div className="grid grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]">
           <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
-            <a
-              href="/assets/project-gil-nas-grafana.png"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open the full GIL-NAS Grafana dashboard in a new tab"
-              className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-            >
-              <Image
-                src="/assets/project-gil-nas-grafana.png"
-                alt="Grafana Pi 5 Metrics dashboard with CPU, RAM, boot SSD, mirrored storage, pooled storage, and network telemetry"
-                width={2090}
-                height={1342}
-                loading="lazy"
-                className="h-auto w-full"
-              />
-              <ShotAction>Open full dashboard</ShotAction>
-            </a>
+            <ZoomImage
+              src="/assets/project-gil-nas-grafana.png"
+              alt="Grafana Pi 5 Metrics dashboard with CPU, RAM, boot SSD, mirrored storage, pooled storage, and network telemetry"
+              width={2090}
+              height={1342}
+              imgClassName="h-auto w-full"
+              barLabel="Open full dashboard"
+              ariaLabel="Zoom in: GIL-NAS Grafana dashboard"
+            />
             <figcaption className="mt-3 text-sm leading-[1.65] text-muted">
               Grafana · Compute, storage, thermals, and network activity.
             </figcaption>

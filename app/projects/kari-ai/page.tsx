@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ZoomImage } from "@/components/shared/ZoomImage";
 import { Breadcrumb, CaseHero, ProjectEnd } from "@/components/case/CaseHero";
 import { CaseColumns, CaseSection, Eyebrow, TechnicalNotes } from "@/components/case/sections";
 
@@ -156,7 +156,6 @@ const C8_BARS: Bar[] = [
 
 type ShotProps = {
   src: string;
-  full?: string;
   alt: string;
   width: number;
   height: number;
@@ -168,10 +167,9 @@ type ShotProps = {
   eager?: boolean;
 };
 
-/** Photo wrapped in a screenshot-link that opens the full image. */
+/** Photo wrapped in the zoom lightbox trigger. */
 function Shot({
   src,
-  full,
   alt,
   width,
   height,
@@ -184,27 +182,16 @@ function Shot({
 }: ShotProps) {
   return (
     <figure className={figureClassName}>
-      <a
-        href={full ?? src}
-        target="_blank"
-        rel="noopener"
-        aria-label={ariaLabel}
-        className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-      >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={eager ? "eager" : "lazy"}
-          className={imgClassName}
-        />
-        {action && (
-          <span className="flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 text-sm font-medium text-accent">
-            {action} <span aria-hidden="true">↗</span>
-          </span>
-        )}
-      </a>
+      <ZoomImage
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        eager={eager}
+        imgClassName={imgClassName}
+        barLabel={action}
+        ariaLabel={ariaLabel}
+      />
       {caption && <figcaption className="mt-3 text-[15px] leading-[1.65] text-muted">{caption}</figcaption>}
     </figure>
   );
@@ -436,9 +423,9 @@ export default function KariAiPage() {
           alt="Two of the four RTX 3060 GPUs mounted vertically in the open frame, held by yellow 3D-printed support brackets"
           width={745}
           height={1024}
-          action="View the complete build"
+          action="Click to zoom"
           caption="Four GPUs, printed supports, one open frame."
-          ariaLabel="Open the full finished-build photo in a new tab"
+          ariaLabel="Zoom in: finished-build photo"
         />
         <div className="flex flex-col justify-center p-[26px] min-[1051px]:p-8">
           <Eyebrow className="text-sm text-accent">The machine</Eyebrow>
@@ -548,9 +535,9 @@ export default function KariAiPage() {
             alt="Three used RTX 3090 listings priced at C$1,993.30, C$2,127.05, and C$2,299.00"
             width={803}
             height={708}
-            action="Open full screenshot"
+            action="Click to zoom"
             caption="Current used-market 3090 listings: C$1,993 to C$2,299 before HST. Even the cheapest card on its own costs more than this entire rig."
-            ariaLabel="Open the full 3090 listings screenshot in a new tab"
+            ariaLabel="Zoom in: 3090 listings screenshot"
           />
         </div>
         <div className="mt-7">
@@ -594,9 +581,9 @@ export default function KariAiPage() {
             alt="Photo of a monitor showing the UEFI setup_var.efi tool reading and writing the IntelSetup variable at offset 0x533"
             width={2048}
             height={980}
-            action="Open the full photo"
+            action="Click to zoom"
             caption="Bootable USB EFI shell, writing the hidden bifurcation variable for the PCIEX16_3 root port before a cold boot."
-            ariaLabel="Open the full EFI shell photo in a new tab"
+            ariaLabel="Zoom in: EFI shell photo"
           />
         </div>
         <p className="mt-5 text-base leading-[1.8]">
@@ -636,7 +623,7 @@ export default function KariAiPage() {
               width={461}
               height={1024}
               caption="First successful boot of the platform: BIOS 3801, i7-5960X, 64GB RAM."
-              ariaLabel="Open the BIOS first-boot photo in a new tab"
+              ariaLabel="Zoom in: BIOS first-boot photo"
             />
           </div>
         </div>
@@ -1150,9 +1137,9 @@ export default function KariAiPage() {
             alt="The ASUS X99 motherboard with CPU cooler and RAM installed, on the workbench before mounting"
             width={461}
             height={1024}
-            action="Open full photo"
+            action="Click to zoom"
             caption="The X99 platform on the bench, cooler and 64GB of RAM installed."
-            ariaLabel="Open the photo of the bare motherboard on the workbench in a new tab"
+            ariaLabel="Zoom in: photo of the bare motherboard on the workbench"
             imgClassName={GALLERY_IMG}
           />
           <Shot
@@ -1160,9 +1147,9 @@ export default function KariAiPage() {
             alt="The board in the open frame with the first two GPUs mounted and the CPU cooler installed"
             width={600}
             height={1024}
-            action="Open full photo"
+            action="Click to zoom"
             caption="First two GPUs in the frame, mid-assembly."
-            ariaLabel="Open the photo of the board with the first two GPUs in a new tab"
+            ariaLabel="Zoom in: photo of the board with the first two GPUs"
             imgClassName={GALLERY_IMG}
           />
           <Shot
@@ -1170,9 +1157,9 @@ export default function KariAiPage() {
             alt="Overhead view of the frame with three of four GPUs installed, riser cables routed, one card still to go"
             width={461}
             height={811}
-            action="Open full photo"
+            action="Click to zoom"
             caption="Three of four in. The last card went on once the riser routing settled."
-            ariaLabel="Open the photo of the board with three GPUs installed in a new tab"
+            ariaLabel="Zoom in: photo of the board with three GPUs installed"
             imgClassName={GALLERY_IMG}
           />
           <Shot
@@ -1180,9 +1167,9 @@ export default function KariAiPage() {
             alt="Side view of the finished frame showing riser-mounted GPUs held by the yellow 3D-printed supports"
             width={461}
             height={1024}
-            action="Open full photo"
+            action="Click to zoom"
             caption="Riser-mounted cards clear of the board, held by the printed supports."
-            ariaLabel="Open the side view of the finished build in a new tab"
+            ariaLabel="Zoom in: side view of the finished build"
             imgClassName={GALLERY_IMG}
           />
           <Shot
@@ -1191,9 +1178,9 @@ export default function KariAiPage() {
             alt="Overhead view of the finished open-frame server: PSU, X99 motherboard with RAM and drives, and four GPUs in slots and on risers"
             width={762}
             height={1024}
-            action="Open full photo"
+            action="Click to zoom"
             caption="The finished frame from above: PSU, board, storage, and the four-GPU layout it all exists to support."
-            ariaLabel="Open the overhead photo of the finished frame in a new tab"
+            ariaLabel="Zoom in: overhead photo of the finished frame"
             imgClassName="h-[520px] w-full bg-surface-deep object-contain max-[760px]:h-[320px]"
           />
         </div>
@@ -1231,9 +1218,9 @@ export default function KariAiPage() {
             alt="The yellow GPU support clamp partway through printing on a Prusa i3 MK3S"
             width={461}
             height={1024}
-            action="Open full photo"
+            action="Click to zoom"
             caption="A support clamp on the bed, printed in yellow PLA."
-            ariaLabel="Open the photo of the bracket on the 3D printer in a new tab"
+            ariaLabel="Zoom in: photo of the bracket on the 3D printer"
             imgClassName="h-[460px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
           />
           <Shot
@@ -1241,9 +1228,9 @@ export default function KariAiPage() {
             alt="Close-up of the printed supports holding two GPUs in the finished frame"
             width={660}
             height={1024}
-            action="Open full photo"
+            action="Click to zoom"
             caption="The finished supports, holding riser-mounted GPUs in the frame."
-            ariaLabel="Open the close-up of the finished printed supports in a new tab"
+            ariaLabel="Zoom in: close-up of the finished printed supports"
             imgClassName="h-[460px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
           />
         </div>

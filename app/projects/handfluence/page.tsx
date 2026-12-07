@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ZoomImage } from "@/components/shared/ZoomImage";
 import { AwardStrip, Breadcrumb, CaseHero, ProjectEnd } from "@/components/case/CaseHero";
 
 export const metadata: Metadata = {
@@ -298,13 +298,13 @@ export default function HandfluencePage() {
           </a>
         </div>
         <figure>
-          <Image
+          <ZoomImage
             src="/assets/handfluence-team-award.png"
             alt="Handfluence team members receiving their award at Kingston City Hall"
             width={800}
             height={572}
-            loading="lazy"
-            className="h-auto max-h-[340px] w-full rounded-[3px] object-cover [object-position:center_40%] min-[761px]:max-h-[300px]"
+            imgClassName="h-auto max-h-[340px] w-full rounded-[3px] object-cover [object-position:center_40%] min-[761px]:max-h-[300px]"
+            ariaLabel="Zoom in: Handfluence team receiving the award"
           />
           <figcaption className="mt-2.5 text-sm leading-[1.6] text-muted">
             Receiving the award · Kingston City Hall, 2025

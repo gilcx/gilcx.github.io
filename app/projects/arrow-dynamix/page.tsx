@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ZoomImage } from "@/components/shared/ZoomImage";
 import { Breadcrumb, CaseHero, ProjectEnd } from "@/components/case/CaseHero";
 import { CaseColumns, CaseSection, Eyebrow, TechnicalNotes } from "@/components/case/sections";
 
@@ -164,7 +164,7 @@ export default function ArrowDynamixPage() {
               width: 1270,
               height: 685,
               action: "Magnets, movement & hazards",
-              ariaLabel: "Open the magnet and moving platforms screenshot in a new tab",
+              ariaLabel: "Zoom in: magnet and moving platforms screenshot",
             },
             {
               src: "/assets/arrow-gameplay-5.png",
@@ -172,29 +172,19 @@ export default function ArrowDynamixPage() {
               width: 1277,
               height: 720,
               action: "Reading the room",
-              ariaLabel: "Open the colored mechanism screenshot in a new tab",
+              ariaLabel: "Zoom in: colored mechanism screenshot",
             },
           ].map((shot) => (
             <figure key={shot.src} className="min-w-0">
-              <a
-                href={shot.src}
-                target="_blank"
-                rel="noopener"
-                aria-label={shot.ariaLabel}
-                className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-              >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  loading="lazy"
-                  className="aspect-video w-full bg-surface-deep object-cover"
-                />
-                <span className="flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 text-sm font-medium text-accent">
-                  {shot.action} <span aria-hidden="true">↗</span>
-                </span>
-              </a>
+              <ZoomImage
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                imgClassName="aspect-video w-full bg-surface-deep object-cover"
+                barLabel={shot.action}
+                ariaLabel={shot.ariaLabel}
+              />
             </figure>
           ))}
         </div>
@@ -238,22 +228,15 @@ export default function ArrowDynamixPage() {
             </a>
           </div>
           <figure className="min-w-0">
-            <a
-              href="/assets/arrow-showcase-official-3.jpg"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open the Arrow Dynamix showcase photo in a new tab"
-              className="block overflow-hidden rounded-[3px] border border-line hover:border-accent focus-visible:-outline-offset-4"
-            >
-              <Image
-                src="/assets/arrow-showcase-official-3.jpg"
-                alt="A visitor playing Arrow Dynamix on a laptop beneath the team's showcase poster"
-                width={768}
-                height={960}
-                loading="lazy"
-                className="h-auto w-full object-cover"
-              />
-            </a>
+            <ZoomImage
+              src="/assets/arrow-showcase-official-3.jpg"
+              alt="A visitor playing Arrow Dynamix on a laptop beneath the team's showcase poster"
+              width={768}
+              height={960}
+              imgClassName="h-auto w-full object-cover"
+              buttonClassName="block w-full cursor-zoom-in overflow-hidden rounded-[3px] border border-line hover:border-accent focus-visible:-outline-offset-4"
+              ariaLabel="Zoom in: Arrow Dynamix showcase photo"
+            />
             <figcaption className="mt-2.5 text-sm leading-[1.65] text-muted">
               2024 Creative Computing Showcase · Photo courtesy of Queen&apos;s School of Computing.
             </figcaption>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ZoomImage } from "@/components/shared/ZoomImage";
 import { Breadcrumb, CaseHero, ProjectEnd } from "@/components/case/CaseHero";
 import { CaseColumns, CaseSection, Eyebrow, TechnicalNotes } from "@/components/case/sections";
 
@@ -42,15 +42,6 @@ const PIPELINE = [
     tech: "Web + terminal + Confluence",
   },
 ];
-
-/** Screenshot link bar (the violet "open full" strip). */
-function ShotAction({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 text-sm font-medium text-accent">
-      {children} <span aria-hidden="true">↗</span>
-    </span>
-  );
-}
 
 export default function KvWatchPage() {
   return (
@@ -135,22 +126,15 @@ export default function KvWatchPage() {
         className="grid scroll-mt-6 grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]"
       >
         <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
-          <a
-            href="/assets/kvwatch-overview.png"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open the full KVWatch dashboard screenshot in a new tab"
-            className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-          >
-            <Image
-              src="/assets/kvwatch-overview.png"
-              alt="KVWatch Overview with current throughput, windowed latency, draft acceptance, KV-cache pressure, and GPU VRAM allocation"
-              width={3840}
-              height={3326}
-              className="h-[390px] w-full object-contain max-[760px]:h-[340px] max-[380px]:h-[230px]"
-            />
-            <ShotAction>Open full dashboard</ShotAction>
-          </a>
+          <ZoomImage
+            src="/assets/kvwatch-overview.png"
+            alt="KVWatch Overview with current throughput, windowed latency, draft acceptance, KV-cache pressure, and GPU VRAM allocation"
+            width={3840}
+            height={3326}
+            imgClassName="h-[390px] w-full object-contain max-[760px]:h-[340px] max-[380px]:h-[230px]"
+            barLabel="Open full dashboard"
+            ariaLabel="Zoom in: KVWatch dashboard screenshot"
+          />
           <figcaption className="mt-3 text-sm leading-[1.65] text-muted">
             Overview · Live serving metrics, time windows, and memory pressure. Open for full resolution.
           </figcaption>
@@ -276,7 +260,7 @@ export default function KvWatchPage() {
               width: 3840,
               height: 5010,
               action: "Explore Diagnostics",
-              ariaLabel: "Open the full Diagnostics screenshot in a new tab",
+              ariaLabel: "Zoom in: Diagnostics screenshot",
               captionStrong: "Performance in context.",
               caption: " Time-series charts and a measured, estimated, and derived VRAM allocation breakdown.",
             },
@@ -286,29 +270,21 @@ export default function KvWatchPage() {
               width: 3840,
               height: 5018,
               action: "Explore Deep Dive",
-              ariaLabel: "Open the full Deep Dive screenshot in a new tab",
+              ariaLabel: "Zoom in: Deep Dive screenshot",
               captionStrong: "Model-specific internals.",
               caption: " Cache accounting, worker topology, and per-position speculative acceptance.",
             },
           ].map((shot) => (
             <figure key={shot.src} className="min-w-0">
-              <a
-                href={shot.src}
-                target="_blank"
-                rel="noopener"
-                aria-label={shot.ariaLabel}
-                className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-              >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  loading="lazy"
-                  className="h-[430px] w-full object-cover object-top max-[760px]:h-[380px]"
-                />
-                <ShotAction>{shot.action}</ShotAction>
-              </a>
+              <ZoomImage
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                imgClassName="h-[430px] w-full object-cover object-top max-[760px]:h-[380px]"
+                barLabel={shot.action}
+                ariaLabel={shot.ariaLabel}
+              />
               <figcaption className="mt-3 text-[13px] leading-[1.65] text-muted">
                 <strong className="font-medium text-ink">{shot.captionStrong}</strong>
                 {shot.caption}
@@ -317,23 +293,15 @@ export default function KvWatchPage() {
           ))}
         </div>
         <figure className="grid gap-3 overflow-hidden rounded-[3px] border border-panel-line bg-surface-deep p-3">
-          <a
-            href="/assets/kvwatch-request-detail.png"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open the full request detail screenshot in a new tab"
-            className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-          >
-            <Image
-              src="/assets/kvwatch-request-detail.png"
-              alt="An expanded request drawer showing state, elapsed time, prompt and generated tokens, context usage, unique physical blocks, KV footprint, and cache managers"
-              width={1914}
-              height={871}
-              loading="lazy"
-              className="h-[270px] w-full object-contain max-[760px]:h-[240px]"
-            />
-            <ShotAction>Inspect a request</ShotAction>
-          </a>
+          <ZoomImage
+            src="/assets/kvwatch-request-detail.png"
+            alt="An expanded request drawer showing state, elapsed time, prompt and generated tokens, context usage, unique physical blocks, KV footprint, and cache managers"
+            width={1914}
+            height={871}
+            imgClassName="h-[270px] w-full object-contain max-[760px]:h-[240px]"
+            barLabel="Inspect a request"
+            ariaLabel="Zoom in: request detail screenshot"
+          />
           <figcaption className="text-[13px] leading-[1.65] text-muted">
             From an active request to its memory footprint · Context usage, unique physical blocks, shared references,
             and cache-group payloads.

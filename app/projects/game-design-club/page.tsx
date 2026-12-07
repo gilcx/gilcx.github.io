@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ZoomImage } from "@/components/shared/ZoomImage";
 import { Breadcrumb, CaseHero, ProjectEnd } from "@/components/case/CaseHero";
 import { CaseColumns, CaseSection, Eyebrow, TechnicalNotes } from "@/components/case/sections";
 
@@ -50,25 +50,15 @@ function GalleryGrid({ shots }: { shots: GalleryShot[] }) {
     <div className="mt-[26px] grid grid-cols-1 gap-6 min-[761px]:grid-cols-2">
       {shots.map((shot) => (
         <figure key={shot.src} className="min-w-0">
-          <a
-            href={shot.src}
-            target="_blank"
-            rel="noopener"
-            aria-label={shot.ariaLabel}
-            className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-          >
-            <Image
-              src={shot.src}
-              alt={shot.alt}
-              width={shot.width}
-              height={shot.height}
-              loading="lazy"
-              className="aspect-video w-full bg-surface-deep object-cover"
-            />
-            <span className="flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 text-sm font-medium text-accent">
-              {shot.action} <span aria-hidden="true">↗</span>
-            </span>
-          </a>
+          <ZoomImage
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            imgClassName="aspect-video w-full bg-surface-deep object-cover"
+            barLabel={shot.action}
+            ariaLabel={shot.ariaLabel}
+          />
         </figure>
       ))}
     </div>
@@ -126,24 +116,15 @@ export default function GameDesignClubPage() {
       {/* Landing page showcase */}
       <section aria-labelledby="preview-title" className="grid grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]">
         <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
-          <a
-            href="/assets/qgdc-landing-page.png"
-            target="_blank"
-            rel="noopener"
-            aria-label="Open the full QGDC landing page screenshot in a new tab"
-            className="block overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-          >
-            <Image
-              src="/assets/qgdc-landing-page.png"
-              alt="Queen's Game Development Club landing page with bold typography, controller artwork, and main navigation"
-              width={2003}
-              height={1243}
-              className="h-auto w-full"
-            />
-            <span className="flex items-center justify-between gap-4 border-t border-line bg-surface px-4 py-3 text-sm font-medium text-accent">
-              Explore the landing page <span aria-hidden="true">↗</span>
-            </span>
-          </a>
+          <ZoomImage
+            src="/assets/qgdc-landing-page.png"
+            alt="Queen's Game Development Club landing page with bold typography, controller artwork, and main navigation"
+            width={2003}
+            height={1243}
+            imgClassName="h-auto w-full"
+            barLabel="Explore the landing page"
+            ariaLabel="Zoom in: QGDC landing page screenshot"
+          />
           <figcaption className="mt-3 text-sm leading-[1.65] text-muted">
             The club&apos;s game-inspired visual identity, translated into a responsive website.
           </figcaption>
@@ -214,7 +195,7 @@ export default function GameDesignClubPage() {
               width: 2269,
               height: 1280,
               action: "The editing experience",
-              ariaLabel: "Open the Sanity Studio project editor screenshot in a new tab",
+              ariaLabel: "Zoom in: Sanity Studio project editor screenshot",
             },
             {
               src: "/assets/qgdc-community-projects.png",
@@ -222,7 +203,7 @@ export default function GameDesignClubPage() {
               width: 2167,
               height: 1286,
               action: "The public showcase",
-              ariaLabel: "Open the Community Projects page screenshot in a new tab",
+              ariaLabel: "Zoom in: Community Projects page screenshot",
             },
           ]}
         />
@@ -269,7 +250,7 @@ export default function GameDesignClubPage() {
                 width: 2337,
                 height: 1037,
                 action: "About the club",
-                ariaLabel: "Open the QGDC About page screenshot in a new tab",
+                ariaLabel: "Zoom in: QGDC About page screenshot",
               },
               {
                 src: "/assets/qgdc-team-sections.png",
@@ -277,7 +258,7 @@ export default function GameDesignClubPage() {
                 width: 2311,
                 height: 1343,
                 action: "Meet the teams",
-                ariaLabel: "Open the QGDC team directory screenshot in a new tab",
+                ariaLabel: "Zoom in: QGDC team directory screenshot",
               },
             ]}
           />
