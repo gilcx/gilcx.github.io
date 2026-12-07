@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/data";
+import { SonaMark } from "@/components/shared/SonaMark";
 import { WRAP } from "@/lib/ui";
 
 /** Top bar used on project case-study pages (home uses the sidebar shell). */
@@ -15,9 +16,9 @@ export function ProjectHeader() {
       >
         <span
           aria-hidden="true"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] bg-wine pr-0.5 font-title text-[23px] font-semibold tracking-[-2px] text-on-wine"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] bg-wine"
         >
-          {site.monogram}
+          <SonaMark />
         </span>
         <span className="max-[760px]:hidden">{site.name}</span>
       </Link>

@@ -6,7 +6,6 @@
 
 export const site = {
   name: "Christopher Gil Icaza",
-  monogram: "cg.",
   role: "AI & systems engineer",
   tagline: "I build the systems behind useful AI.",
   summary:
