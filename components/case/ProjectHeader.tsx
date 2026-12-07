@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/data";
-import { SonaMark } from "@/components/shared/SonaMark";
 import { WRAP } from "@/lib/ui";
 
 /** Top bar used on project case-study pages (home uses the sidebar shell). */
@@ -16,9 +16,16 @@ export function ProjectHeader() {
       >
         <span
           aria-hidden="true"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] bg-wine"
+          className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-[3px] bg-wine"
         >
-          <SonaMark />
+          <Image
+            src="/brand/sona-logo.webp"
+            alt=""
+            width={1783}
+            height={2017}
+            priority
+            className="h-[70px] w-[70px] object-contain"
+          />
         </span>
         <span className="max-[760px]:hidden">{site.name}</span>
       </Link>

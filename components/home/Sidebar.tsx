@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { sideNav, site, toolkit } from "@/lib/data";
-import { SonaMark } from "@/components/shared/SonaMark";
 
 /**
  * Nocturne sticky left sidebar (home page shell).
@@ -16,9 +16,16 @@ export function Sidebar() {
       >
         <span
           aria-hidden="true"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] bg-wine"
+          className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-[3px] bg-wine"
         >
-          <SonaMark />
+          <Image
+            src="/brand/sona-logo.webp"
+            alt=""
+            width={1783}
+            height={2017}
+            priority
+            className="h-[70px] w-[70px] object-contain"
+          />
         </span>
         <span>
           {site.name}
