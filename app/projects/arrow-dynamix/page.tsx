@@ -182,7 +182,6 @@ export default function ArrowDynamixPage() {
                 width={shot.width}
                 height={shot.height}
                 imgClassName="aspect-video w-full bg-surface-deep object-cover"
-                barLabel={shot.action}
                 ariaLabel={shot.ariaLabel}
               />
             </figure>

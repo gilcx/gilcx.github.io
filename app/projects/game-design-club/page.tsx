@@ -56,7 +56,6 @@ function GalleryGrid({ shots }: { shots: GalleryShot[] }) {
             width={shot.width}
             height={shot.height}
             imgClassName="aspect-video w-full bg-surface-deep object-cover"
-            barLabel={shot.action}
             ariaLabel={shot.ariaLabel}
           />
         </figure>
@@ -115,15 +114,14 @@ export default function GameDesignClubPage() {
 
       {/* Landing page showcase */}
       <section aria-labelledby="preview-title" className="grid grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]">
-        <figure className="flex min-w-0 flex-col bg-surface-deep p-6 max-[760px]:p-[17px]">
+        <figure className="flex min-w-0 flex-col">
           <ZoomImage
             src="/assets/qgdc-landing-page.png"
             alt="Queen's Game Development Club landing page with bold typography, controller artwork, and main navigation"
             width={2003}
             height={1243}
-            imgClassName="min-h-[260px] w-full flex-1 object-contain"
+            imgClassName="h-auto w-full"
             buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-            barLabel="Explore the landing page"
             ariaLabel="Zoom in: QGDC landing page screenshot"
           />
           <figcaption className="mt-3 text-sm leading-[1.65] text-muted">

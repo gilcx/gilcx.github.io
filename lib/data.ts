@@ -1,7 +1,7 @@
 /**
  * Central content model for the portfolio.
  * All copy shown on the site lives here or in each page's own content
- * module — components stay presentational.
+ * module, components stay presentational.
  */
 
 export const site = {
@@ -9,7 +9,7 @@ export const site = {
   role: "GPU infrastructure & systems engineer",
   tagline: "I build the systems behind useful AI.",
   summary:
-    "GPU infrastructure engineer with over a year of professional experience deploying, benchmarking and optimizing multi-GPU LLM inference on NVIDIA A100 and H100 servers — from bare-metal PCIe bring-up down to request-level observability.",
+    "GPU infrastructure engineer with over a year of professional experience deploying, benchmarking and optimizing multi-GPU LLM inference on NVIDIA A100 and H100 servers, from bare-metal PCIe bring-up down to request-level observability.",
   email: "gilchristopher404@gmail.com",
   phone: "647-524-7296",
   phoneHref: "tel:+16475247296",
@@ -87,9 +87,9 @@ export const bareMetal = {
     },
   ],
   points: [
-    "NCCL transport bake-off: SHM outperformed P2P for TP4 all-reduce (1.80 vs 1.23 GB/s average), so production runs SHM — measured, not assumed.",
+    "NCCL transport bake-off: SHM outperformed P2P for TP4 all-reduce (1.80 vs 1.23 GB/s average), so production runs SHM, measured, not assumed.",
     "Enabled CUDA peer access on four stock-driver RTX 3060s with a patched kernel module: peer writes at 5.2–6.6 GB/s, GPU-side transfer latency under 1 µs.",
-    "Traced a 72%-slow peer-read path through GPU swaps, bifurcation configs and six-pair sweeps to one CPU root port — a platform limit, not a bad card.",
+    "Traced a 72%-slow peer-read path through GPU swaps, bifurcation configs and six-pair sweeps to one CPU root port, a platform limit, not a bad card.",
     "Production stack: TP4 + expert parallelism, MTP-3 speculative decoding, FP8 KV cache, GPU Unlock + ReBAR on stock drivers.",
   ],
 } as const;
@@ -138,7 +138,7 @@ export const featuredProjects: Project[] = [
     category: "Multi-GPU / LLM infrastructure",
     context: "Personal",
     description:
-      "Four used RTX 3060s on a 40-lane X99 platform: 48GB of VRAM, UEFI PCIe bifurcation, and Qwen4-35B-A3B at TP4 + expert parallelism over NCCL SHM — up to 448K context.",
+      "Four used RTX 3060s on a 40-lane X99 platform: 48GB of VRAM, UEFI PCIe bifurcation, and Qwen4-35B-A3B at TP4 + expert parallelism over NCCL SHM, up to 448K context.",
     tags: ["Debian", "vLLM", "Qwen4", "NCCL", "PCIe"],
     cta: "Explore the build",
   },

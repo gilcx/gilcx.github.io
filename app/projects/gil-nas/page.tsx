@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 const KLEMENTS_URL =
   "https://the-diy-life.com/building-a-4-bay-3-5-nas-with-a-raspberry-pi-5-and-3d-printed-enclosure/";
 
-/* Key metrics — punchy numbers for employers. Tone: gold = headline numbers,
+/* Key metrics: punchy numbers for employers. Tone: gold = headline numbers,
    accent = tech terms. Service names verified against the project copy
    (Sonarr, Radarr, qBittorrent, and supporting services). */
 const METRICS: { value: string; label: string; tone: string }[] = [
-  { value: "4 × 3 TB", label: "WD Red drives across four bays · 12 TB raw", tone: "text-gold" },
+  { value: "4 x 3 TB", label: "WD Red drives across four bays · 12 TB raw", tone: "text-gold" },
   { value: "RAID 1", label: "Mirrored documents volume · raid1_important", tone: "text-gold" },
   { value: "2 LCDs", label: "Top-mounted telemetry: load, temperatures, capacity", tone: "text-accent" },
   {
@@ -89,7 +89,7 @@ export default function GilNasPage() {
             },
             { label: "Type", value: "Personal home lab" },
             { label: "Compute", value: "Raspberry Pi 5" },
-            { label: "Storage", value: "4 × 3 TB WD Red drives" },
+            { label: "Storage", value: "4 x 3 TB WD Red drives" },
           ],
           tags: ["Linux", "OpenMediaVault", "Docker", "Grafana", "WireGuard", "Pi-hole"],
           sourceNote: (
@@ -132,15 +132,14 @@ export default function GilNasPage() {
         aria-labelledby="build-title"
         className="mt-7 grid scroll-mt-6 grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1fr_1.2fr]"
       >
-        <figure className="flex min-w-0 flex-col bg-surface-deep p-6 max-[760px]:p-[17px]">
+        <figure className="flex min-w-0 flex-col">
           <ZoomImage
             src="/assets/project-gil-nas.png"
             alt="GIL-NAS red and black four-bay enclosure, with dual top-mounted LCDs displaying system and storage telemetry"
             width={1816}
             height={2561}
-            imgClassName="min-h-[300px] w-full flex-1 bg-surface-deep object-contain"
+            imgClassName="h-auto w-full"
             buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-            barLabel="View the complete build"
             ariaLabel="Zoom in: GIL-NAS build photo"
           />
           <figcaption className="mt-3 text-sm leading-[1.65] text-muted">
@@ -167,7 +166,7 @@ export default function GilNasPage() {
         </div>
       </section>
 
-      <CaseSection eyebrow="01 / The short version" title="Storage, services, and access — one box." titleId="overview-title">
+      <CaseSection eyebrow="01 / The short version" title="Storage, services, and access: one box." titleId="overview-title">
         <CaseColumns
           columns={[
             {
@@ -264,19 +263,19 @@ export default function GilNasPage() {
             <Eyebrow className="mb-4 text-sm text-accent">Documents / Redundancy</Eyebrow>
             <h3 className="mb-3.5 text-[23px] tracking-[-0.03em]">Mirrored important files.</h3>
             <p className="text-[15px] leading-[1.8] text-muted">
-              Two 3 TB WD Red drives form a <span className="text-accent">RAID 1</span> volume — availability first:
+              Two 3 TB WD Red drives form a <span className="text-accent">RAID 1</span> volume, availability first:
               if one drive fails, the data stays online.
             </p>
-            <p className="mt-5 border-t border-line pt-4 text-[15px] text-muted">2 × 3 TB · RAID 1 · raid1_important</p>
+            <p className="mt-5 border-t border-line pt-4 text-[15px] text-muted">2 x 3 TB · RAID 1 · raid1_important</p>
           </article>
           <article className="rounded-[4px] border border-line bg-surface p-[23px] min-[761px]:p-[26px]">
             <Eyebrow className="mb-4 text-sm text-accent">Media / Capacity</Eyebrow>
             <h3 className="mb-3.5 text-[23px] tracking-[-0.03em]">More room for replaceable data.</h3>
             <p className="text-[15px] leading-[1.8] text-muted">
-              The other two drives form a larger media pool — usable capacity instead of disk redundancy, where
+              The other two drives form a larger media pool, usable capacity instead of disk redundancy, where
               content can be replaced.
             </p>
-            <p className="mt-5 border-t border-line pt-4 text-[15px] text-muted">2 × 3 TB · Pooled storage · mass_media</p>
+            <p className="mt-5 border-t border-line pt-4 text-[15px] text-muted">2 x 3 TB · Pooled storage · mass_media</p>
           </article>
         </div>
         <p className="mt-5 max-w-[880px] text-[18px] leading-[1.8] text-muted">
@@ -286,7 +285,7 @@ export default function GilNasPage() {
         <TechnicalNotes summary="Services, remote access & DNS filtering">
           <p>
             <strong>Storage and services:</strong> OpenMediaVault manages filesystems, shares, and administration on
-            64-bit Raspberry Pi OS. Docker isolates the media stack — Sonarr, Radarr, and qBittorrent, plus supporting
+            64-bit Raspberry Pi OS. Docker isolates the media stack: Sonarr, Radarr, and qBittorrent, plus supporting
             containers.
           </p>
           <p>
@@ -303,15 +302,14 @@ export default function GilNasPage() {
       {/* Monitoring */}
       <CaseSection id="monitoring" eyebrow="04 / Observability" title="Health for the whole box, at a glance." titleId="monitoring-title">
         <div className="grid grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]">
-          <figure className="flex min-w-0 flex-col bg-surface-deep p-6 max-[760px]:p-[17px]">
+          <figure className="flex min-w-0 flex-col">
             <ZoomImage
               src="/assets/project-gil-nas-grafana.png"
               alt="Grafana Pi 5 Metrics dashboard with CPU, RAM, boot SSD, mirrored storage, pooled storage, and network telemetry"
               width={2090}
               height={1342}
-              imgClassName="min-h-[260px] w-full flex-1 object-contain"
+              imgClassName="h-auto w-full"
               buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-              barLabel="Open full dashboard"
               ariaLabel="Zoom in: GIL-NAS Grafana dashboard"
             />
             <figcaption className="mt-3 text-sm leading-[1.65] text-muted">

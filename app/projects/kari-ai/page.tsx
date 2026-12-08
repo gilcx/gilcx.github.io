@@ -35,7 +35,7 @@ const TOC = [
 ];
 
 const LEDGER = [
-  { label: "4 × RTX 3060 12GB (used)", value: "$1,210" },
+  { label: "4 x RTX 3060 12GB (used)", value: "$1,210" },
   { label: "X99 motherboard + i7-5960X", value: "$182" },
   { label: "Thermaltake Toughpower Grand RGB 1200W", value: "$140" },
   { label: "1TB NVMe SSD", value: "$120" },
@@ -141,15 +141,15 @@ const CONCURRENT_ROWS = [
 ];
 
 const C1_BARS: Bar[] = [
-  { name: "1× RTX 3090", note: "community-reported", width: "100%", value: "127.1" },
-  { name: "4× RTX 3060 Ti 8GB", note: "community-reported", width: "89.4%", value: "113.68" },
-  { name: "kari-ai · 4× RTX 3060 (100W)", note: "measured on my build", width: "80.3%", value: "102.03", mine: true },
+  { name: "1x RTX 3090", note: "community-reported", width: "100%", value: "127.1" },
+  { name: "4x RTX 3060 Ti 8GB", note: "community-reported", width: "89.4%", value: "113.68" },
+  { name: "kari-ai · 4x RTX 3060 (100W)", note: "measured on my build", width: "80.3%", value: "102.03", mine: true },
 ];
 
 const C8_BARS: Bar[] = [
-  { name: "1× RTX 3090", note: "community-reported", width: "100%", value: "274.1" },
-  { name: "kari-ai · 4× RTX 3060 (100W)", note: "measured on my build", width: "80.2%", value: "219.83", mine: true },
-  { name: "4× RTX 3060 Ti 8GB", note: "community-reported · 1/8 requests failed", width: "50.4%", value: "138.2" },
+  { name: "1x RTX 3090", note: "community-reported", width: "100%", value: "274.1" },
+  { name: "kari-ai · 4x RTX 3060 (100W)", note: "measured on my build", width: "80.2%", value: "219.83", mine: true },
+  { name: "4x RTX 3060 Ti 8GB", note: "community-reported · 1/8 requests failed", width: "50.4%", value: "138.2" },
 ];
 
 /* ----------------------------- local components ---------------------------- */
@@ -163,6 +163,8 @@ type ShotProps = {
   caption?: string;
   imgClassName?: string;
   figureClassName?: string;
+  buttonClassName?: string;
+  captionClassName?: string;
   ariaLabel: string;
   eager?: boolean;
 };
@@ -177,6 +179,8 @@ function Shot({
   caption,
   imgClassName = "h-auto w-full",
   figureClassName = "min-w-0",
+  buttonClassName,
+  captionClassName,
   ariaLabel,
   eager,
 }: ShotProps) {
@@ -189,15 +193,17 @@ function Shot({
         height={height}
         eager={eager}
         imgClassName={imgClassName}
+        buttonClassName={buttonClassName}
         barLabel={action}
         ariaLabel={ariaLabel}
       />
-      {caption && <figcaption className="mt-3 text-[15px] leading-[1.65] text-muted">{caption}</figcaption>}
+      {caption && <figcaption className={`mt-3 text-[15px] leading-[1.65] text-muted ${captionClassName ?? ""}`}>{caption}</figcaption>}
     </figure>
   );
 }
 
-const GALLERY_IMG = "h-[440px] w-full bg-surface-deep object-contain max-[760px]:h-[360px]";
+const GALLERY_IMG = "h-[440px] w-auto max-w-full object-contain mx-auto max-[760px]:h-[360px]";
+const GALLERY_BUTTON = "mx-auto block cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent";
 
 function SpecTable({ caption, rows }: { caption: string; rows: [string, React.ReactNode][] }) {
   return (
@@ -332,7 +338,7 @@ export default function KariAiPage() {
             C$1,800 in parts.
           </>
         }
-        intro="A self-hosted four-GPU LLM inference platform built from consumer RTX 3060s: hidden-UEFI PCIe bifurcation, GPU firmware experiments, peer-to-peer research, and a quantized 35B mixture-of-experts model serving 458K-token context to concurrent coding agents — with custom vLLM scheduling and KV-cache observability on top."
+        intro="A self-hosted four-GPU LLM inference platform built from consumer RTX 3060s: hidden-UEFI PCIe bifurcation, GPU firmware experiments, peer-to-peer research, and a quantized 35B mixture-of-experts model serving 458K-token context to concurrent coding agents, with custom vLLM scheduling and KV-cache observability on top."
         actions={
           <>
             <a
@@ -359,14 +365,14 @@ export default function KariAiPage() {
               ),
             },
             { label: "Budget", value: "~C$1,800 component value" },
-            { label: "GPUs", value: "4 × RTX 3060 12GB · 48GB" },
+            { label: "GPUs", value: "4 x RTX 3060 12GB · 48GB" },
             { label: "Serving now", value: "Qwen4-35B-A3B · TP4 + EP" },
           ],
           tags: ["Debian 13", "Docker Compose", "vLLM", "Qwen4 MoE", "GPTQ INT4", "FP8 KV", "NCCL", "PCIe P2P", "GPU Unlock", "KVWatch"],
           sourceNote: (
             <>
               Photographs are from the real build; benchmark figures are my own measurements, with community results
-              labeled as such. Throughput records predate the current 458K-context deployment — fresh controlled
+              labeled as such. Throughput records predate the current 458K-context deployment: fresh controlled
               benchmarks are pending.
             </>
           ),
@@ -417,13 +423,11 @@ export default function KariAiPage() {
       >
         <Shot
           eager
-          figureClassName="min-w-0 bg-surface-deep p-[17px] min-[761px]:p-6"
-          imgClassName="h-[390px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
+          figureClassName="min-w-0"
           src="/assets/ai-server-finished-front.webp"
           alt="Two of the four RTX 3060 GPUs mounted vertically in the open frame, held by yellow 3D-printed support brackets"
           width={745}
           height={1024}
-          action="Click to zoom"
           caption="Four GPUs, printed supports, one open frame."
           ariaLabel="Zoom in: finished-build photo"
         />
@@ -440,7 +444,7 @@ export default function KariAiPage() {
             designed to keep the connectors from carrying their weight.
           </p>
           <ul className="grid list-disc gap-2.5 pt-5 pl-4 text-[15px] leading-[1.7] marker:text-accent">
-            <li>4 × used RTX 3060 12GB, 48GB aggregate VRAM</li>
+            <li>4 x used RTX 3060 12GB, 48GB aggregate VRAM</li>
             <li>x16→x8/x8 bifurcation plus Gen4 risers on a 40-lane X99 platform</li>
             <li>Custom 3D-printed GPU supports, iterated in CAD</li>
             <li>1200W PSU with per-GPU power caps</li>
@@ -461,7 +465,7 @@ export default function KariAiPage() {
             },
             {
               title: "Where it runs now",
-              body: "Qwen4-35B-A3B (GPTQ-INT4 experts, FP8 KV cache, native MTP, TP4 + expert parallelism) at up to 458,752 tokens of context per request. Six concurrent agent requests have run against it with 363.6K combined active context — including the migration that built this very site.",
+              body: "Qwen4-35B-A3B (GPTQ-INT4 experts, FP8 KV cache, native MTP, TP4 + expert parallelism) at up to 458,752 tokens of context per request. Six concurrent agent requests have run against it with 363.6K combined active context, including the migration that built this very site.",
             },
           ]}
         />
@@ -478,8 +482,8 @@ export default function KariAiPage() {
               caption="Final configuration"
               rows={[
                 ["Platform", "ASUS X99-A/USB 3.1 (BIOS 3801) · Intel Core i7-5960X, 8 cores / 16 threads"],
-                ["GPUs", "4 × NVIDIA RTX 3060 12GB (used, mixed OEM), 48GB aggregate · GA106"],
-                ["System RAM", "64GB DDR4 (8 × 8GB)"],
+                ["GPUs", "4 x NVIDIA RTX 3060 12GB (used, mixed OEM), 48GB aggregate · GA106"],
+                ["System RAM", "64GB DDR4 (8 x 8GB)"],
                 ["Storage", "1TB NVMe (chipset-attached) + ~1TB SATA"],
                 ["Power", "Thermaltake Toughpower Grand RGB 1200W Platinum · 600W configured GPU budget"],
                 ["Chassis", "Open-air frame · PCIe risers · x16/x8/x8/x8 bifurcation · ReBAR"],
@@ -535,9 +539,9 @@ export default function KariAiPage() {
             alt="Three used RTX 3090 listings priced at C$1,993.30, C$2,127.05, and C$2,299.00"
             width={803}
             height={708}
-            action="Click to zoom"
             caption="Current used-market 3090 listings: C$1,993 to C$2,299 before HST. Even the cheapest card on its own costs more than this entire rig."
             ariaLabel="Zoom in: 3090 listings screenshot"
+            figureClassName="min-w-0 max-w-[65%]"
           />
         </div>
         <div className="mt-7">
@@ -545,11 +549,11 @@ export default function KariAiPage() {
             columns={[
               {
                 title: "The math",
-                body: "A 3090 buys 24GB for the price of this entire build; this build buys 48GB, double the memory per dollar, at about 80% of the single card's throughput (102.03 tok/s greedy C1, versus 127.1 community-reported for a lone 3090). Four cards in parallel aggregate to ~1.44TB/s of memory bandwidth — the single card's weakness is exactly what the 4× configuration buys back.",
+                body: "A 3090 buys 24GB for the price of this entire build; this build buys 48GB, double the memory per dollar, at about 80% of the single card's throughput (102.03 tok/s greedy C1, versus 127.1 community-reported for a lone 3090). Four cards in parallel aggregate to ~1.44TB/s of memory bandwidth, the single card's weakness is exactly what the 4x configuration buys back.",
               },
               {
                 title: "VRAM is the ceiling",
-                body: "Memory is the first thing that runs out. With 48GB I serve a 35B mixture-of-experts model with FP8 KV cache that simply won't fit in 24GB, and the KVWatch dashboard shows exactly where those 48GB go. On a 3090, 24GB is a hard ceiling no amount of clever quantization moves — and it's the ceiling that decides what I can run at all.",
+                body: "Memory is the first thing that runs out. With 48GB I serve a 35B mixture-of-experts model with FP8 KV cache that simply won't fit in 24GB, and the KVWatch dashboard shows exactly where those 48GB go. On a 3090, 24GB is a hard ceiling no amount of clever quantization moves, and it's the ceiling that decides what I can run at all.",
               },
               {
                 title: "A platform, not a one-off",
@@ -572,6 +576,38 @@ export default function KariAiPage() {
           adapter and Gen4 risers.
         </p>
         <p className={CAPTION}>
+          Read the diagram against the photo and the whole PCIe story is one glance: the tinted rectangles are the four
+          full-length sockets, marked with what actually plugs into them, and each colored ribbon is one socket&apos;s
+          lanes leaving the board, labeled with its link width, generation, and one-way bandwidth. The middle wire is
+          the interesting one: it carries a full x16 into the passive splitter card and leaves as two independent x8
+          links, which is why GPU 1 and GPU 2 ride risers out in the frame. Forty lanes out, forty lanes accounted for:
+          sixteen, eight, eight, eight.
+        </p>
+        <div className="mt-[34px]">
+          <p className="text-sm font-semibold uppercase tracking-[0.13em] text-accent">Kari-ai · PCIe topology</p>
+          <h3 className="mt-2 text-[23px] tracking-[-0.03em]">Where the lanes plug in.</h3>
+          <p className="mt-2 max-w-[880px] text-[18px] leading-[1.8] text-muted">
+            ASUS X99-A · Intel i7-5960X · four RTX 3060 12GB, annotated on the real board.
+          </p>
+        </div>
+        <figure className="mt-[14px]">
+          <img
+            src="/assets/ai-server-pcie-topology.svg"
+            alt="Annotated topology diagram on a photo of the ASUS X99-A board: the top slot (PCIEX16_1) feeds GPU 0 at x16; the third slot (PCIEX16_3) enters a passive x16-to-x8/x8 splitter that feeds GPU 1 and GPU 2 on x8 riser links; the bottom slot (PCIEX16_4), wired at x8, feeds GPU 3; the second slot is empty. A lane budget bar shows all 40 CPU lanes in use."
+            width={1590}
+            height={988}
+            className="h-auto w-full"
+          />
+          <figcaption className="mt-3 text-[15px] leading-[1.65] text-muted">
+            The kari-ai PCIe topology, annotated on the board itself: tinted sockets, lane ribbons, the passive splitter
+            on the bifurcated root port, and the hidden UEFI variable behind it.
+          </figcaption>
+        </figure>
+        <p className="mt-3 max-w-[760px] text-[15px] leading-[1.7] text-muted">
+          PCIEX16_2 stays unused on purpose: it hangs off the chipset at Gen2 x4 rather than the CPU&apos;s lanes, far
+          too slow for a GPU.
+        </p>
+        <p className={CAPTION}>
           The catch: a splitter only enumerates as two devices if the UEFI tells that root port to bifurcate, and this
           board hides that option outside the normal BIOS menus.
         </p>
@@ -581,7 +617,6 @@ export default function KariAiPage() {
             alt="Photo of a monitor showing the UEFI setup_var.efi tool reading and writing the IntelSetup variable at offset 0x533"
             width={2048}
             height={980}
-            action="Click to zoom"
             caption="Bootable USB EFI shell, writing the hidden bifurcation variable for the PCIEX16_3 root port before a cold boot."
             ariaLabel="Zoom in: EFI shell photo"
           />
@@ -630,7 +665,7 @@ export default function KariAiPage() {
         <p className={CAPTION}>
           x16 + x8 + x8 + x8 consumes exactly the CPU&apos;s 40 lanes. Under stock drivers, one Gen3 x8 link is
           roughly 7.88 GB/s of theoretical one-way payload, and peer access between the cards is reported unsupported
-          — so inter-GPU traffic stages through host memory. That limitation is what the next two sections are about.
+          , so inter-GPU traffic stages through host memory. That limitation is what the next two sections are about.
         </p>
       </CaseSection>
 
@@ -642,14 +677,14 @@ export default function KariAiPage() {
         </p>
         <p className={CAPTION}>
           <strong className="font-medium text-ink">First, address space.</strong> Above 4G decoding plus the kernel
-          parameter <code>nvidia.NVreg_EnableResizableBar=1</code> grew BAR1 from 256 MiB to 16 GiB per GPU — a 64×
+          parameter <code>nvidia.NVreg_EnableResizableBar=1</code> grew BAR1 from 256 MiB to 16 GiB per GPU, a 64x
           enlargement. ReBAR was retained, but it alone was not enough: the stock driver still reported GNS.
         </p>
         <p className={CAPTION}>
           <strong className="font-medium text-ink">Second, a patched driver.</strong> I locally compiled a patched
           NVIDIA open-kernel-module build (<code>nvidia.ko</code>, <code>nvidia-uvm.ko</code>,{" "}
           <code>nvidia-modeset.ko</code>, <code>nvidia-drm.ko</code>) and loaded it temporarily after unloading the
-          stock modules — rebooting always restored the stock stack. With it, the CUDA connectivity matrix was
+          stock modules; rebooting always restored the stock stack. With it, the CUDA connectivity matrix was
           entirely ones:
         </p>
         <div className="mt-[26px]">
@@ -665,14 +700,14 @@ export default function KariAiPage() {
         <p className={CAPTION}>
           Raw bandwidth was not the whole story, so I wrote custom CUDA microbenchmarks distinguishing{" "}
           <code>COPY_ENGINE</code> copies, <code>PULL_READ</code> (SM-initiated remote reads) and{" "}
-          <code>PUSH_WRITE</code> — across all 12 directed edges, 4/20/64 MiB transfers, and 28/56/112 block counts,
+          <code>PUSH_WRITE</code>: across all 12 directed edges, 4/20/64 MiB transfers, and 28/56/112 block counts,
           with every case data-validated (231 reported cases passed). They exposed two problems the connectivity
           matrix hid.
         </p>
 
         <h3 className="mt-9 text-[23px] tracking-[-0.03em]">Limitation 1: a root-port-boundary read path.</h3>
         <p className={CAPTION}>
-          The final six-pair sweep isolated a highly reproducible asymmetry — and it is not direction-dependent at
+          The final six-pair sweep isolated a highly reproducible asymmetry, and it is not direction-dependent at
           all. <strong className="font-medium text-ink">Every</strong> GPU reading from GPU3&apos;s memory lands at
           ~0.95 GB/s, while GPU3 itself reads the other cards at normal speed:
         </p>
@@ -719,20 +754,20 @@ export default function KariAiPage() {
         </div>
         <p className={CAPTION}>
           Healthy peer reads among GPUs 0–2 average ~3.44 GB/s; reads sourced from GPU3 sit at{" "}
-          <strong className="font-semibold text-crimson">0.953–0.955 GB/s — about 72% slower</strong> — on the path
+          <strong className="font-semibold text-crimson">0.953–0.955 GB/s, about 72% slower</strong>, on the path
           behind root port <code>00:01.0</code>. Different physical GPUs installed on that same path show the same
           0.89–0.95 GB/s ceiling, which strongly disfavors a defective card and points at a{" "}
           <strong className="font-medium text-ink">platform-specific, root-port-associated limitation</strong>. The
           precise mechanism is unconfirmed: leading suspects are Haswell-E read-completion handling, outstanding
           transactions, or shared root-complex resources. Historical NVIDIA documentation describes peer reads as low
-          as ~800 MB/s on Sandy Bridge Xeons with faster writes elsewhere — consistent with the symptoms here, but{" "}
+          as ~800 MB/s on Sandy Bridge Xeons with faster writes elsewhere, consistent with the symptoms here, but{" "}
           <strong className="font-semibold text-crimson">no published erratum conclusively explains this board</strong>
           , and I say so rather than guessing in public.
         </p>
         <p className={CAPTION}>
           <strong className="font-medium text-crimson">The false fix.</strong> An earlier benchmark appeared to show
           the reverse read recovering from 0.954 to 3.552 GB/s (+272%) after enabling GPU Unlock. The recovery was
-          real — the attribution was not. Physical rearrangement and PCIe re-enumeration had moved the benchmarked
+          real, the attribution was not. Physical rearrangement and PCIe re-enumeration had moved the benchmarked
           pair off the problematic root port: the affected GPU went from index 1 to index 3 on{" "}
           <code>00:01.0</code>. The bottleneck never disappeared; its logical index changed. Re-running with the
           physical arrangement documented is what caught it.
@@ -740,7 +775,7 @@ export default function KariAiPage() {
 
         <h3 className="mt-9 text-[23px] tracking-[-0.03em]">Limitation 2: concurrent P2P scales poorly.</h3>
         <p className={CAPTION}>
-          Even with the problematic card excluded, concurrent direct P2P communication degrades sharply — posted
+          Even with the problematic card excluded, concurrent direct P2P communication degrades sharply: posted
           writes hold their bandwidth, peer reads do not:
         </p>
         <div className="mt-[22px]">
@@ -757,9 +792,9 @@ export default function KariAiPage() {
 
         <h3 className="mt-9 text-[23px] tracking-[-0.03em]">The decisive test: NCCL.</h3>
         <p className={CAPTION}>
-          Twelve <code>nccl-tests</code> runs (3 transports × 4 GPU arrangements, 8 B to 128 MiB, correctness-checked,
+          Twelve <code>nccl-tests</code> runs (3 transports x 4 GPU arrangements, 8 B to 128 MiB, correctness-checked,
           zero errors) showed that despite the spectacular raw P2P numbers, shared-memory transport won the four-GPU
-          case — and setting <code>NCCL_P2P_READ_ENABLE=0</code>, which NCCL recognized, produced no meaningful
+          case, and setting <code>NCCL_P2P_READ_ENABLE=0</code>, which NCCL recognized, produced no meaningful
           improvement:
         </p>
         <div className="mt-[26px] grid gap-5">
@@ -777,7 +812,7 @@ export default function KariAiPage() {
         <p className={CAPTION}>
           SHM held ~60% more bandwidth at large messages and lower latency at every size tested (TP4 averages: SHM
           1.797 vs P2P 1.228 GB/s bus bandwidth). The TP3 control is the clincher: even the fully healthy 0+1+2
-          group gets only 2.58 GB/s over P2P against 4.36 GB/s on SHM — so{" "}
+          group gets only 2.58 GB/s over P2P against 4.36 GB/s on SHM, so{" "}
           <strong className="font-medium text-ink">fixing the anomalous root port alone would not have rescued the
           P2P architecture</strong>. P2P did win on selected two-GPU pairs (up to{" "}
           <strong className="font-semibold text-gold">+26.1%</strong> at TP2 0+1) and may help small-message latency,
@@ -789,7 +824,7 @@ export default function KariAiPage() {
             <h3 className="mb-3.5 text-[23px] tracking-[-0.03em]">Ship the boring transport.</h3>
             <p className="text-[15px] leading-[1.8] text-muted">
               The preferred production configuration is GPU Unlock + ReBAR + the stock 620.70.06 open driver with NCCL
-              shared memory — the experimental P2P patch is disabled for production:
+              shared memory: the experimental P2P patch is disabled for production:
             </p>
             <pre className="mt-4 overflow-x-auto rounded-[4px] border border-line bg-surface-deep px-[16px] py-3 font-mono text-sm leading-[1.8] text-muted">
               NCCL_P2P_DISABLE=1{"\n"}
@@ -810,7 +845,7 @@ export default function KariAiPage() {
               redirection, and block counts were each ruled out or shown not to be the sole cause. What remains: a{" "}
               <strong className="font-semibold text-crimson">CPU root-port limitation on Haswell-E</strong> as the
               leading suspect, with motherboard/BIOS initialization or driver interaction also possible. Future work:
-              CPU C-states off, ReBAR off, Gen2 vs Gen3, newer NVIDIA drivers — and eventually an EPYC SP3 platform,
+              CPU C-states off, ReBAR off, Gen2 vs Gen3, newer NVIDIA drivers, and eventually an EPYC SP3 platform,
               whose improved P2P would still need experimental validation before adoption.
             </p>
           </article>
@@ -826,7 +861,7 @@ export default function KariAiPage() {
             <strong>Reproducible harness:</strong> a persistent CUDA benchmark container holds cuda-samples,
             nccl-tests, the contention suite, and custom PyTorch tensor benchmarks, with results kept in separate
             directories per experiment (stock, unlock-single, unlock-all, unlock-p2p). Benchmark categories span GPU
-            compute, peer communication, collective communication, end-to-end inference, and real agentic workloads —
+            compute, peer communication, collective communication, end-to-end inference, and real agentic workloads,
             and synthetic peaks are never presented as end-to-end speedups.
           </p>
           <p>
@@ -854,8 +889,8 @@ export default function KariAiPage() {
           compute driver. Activated per-GPU first, then across all four with <code>gpu_unlock.targets=all</code>.
         </p>
         <p className={CAPTION}>
-          Measured with a custom PyTorch harness: 8192×8192 GEMMs, CUDA events, five repetitions of twenty timed GEMMs
-          after ten warm-ups, median/min/max reporting, finite-value checks, and DMON telemetry — each GPU measured
+          Measured with a custom PyTorch harness: 8192x8192 GEMMs, CUDA events, five repetitions of twenty timed GEMMs
+          after ten warm-ups, median/min/max reporting, finite-value checks, and DMON telemetry; each GPU measured
           individually, with the others as controls.
         </p>
         <div className="mt-[26px] grid gap-5">
@@ -879,14 +914,14 @@ export default function KariAiPage() {
           />
         </div>
         <p className={CAPTION}>
-          FP32 stayed flat while TF32/FP16/BF16 gained 70–74% — a tensor-core-specific unlock, not a clock hack. All
+          FP32 stayed flat while TF32/FP16/BF16 gained 70–74%, a tensor-core-specific unlock, not a clock hack. All
           four GPUs completed firmware init, function-level reset, and driver handoff inside their original power
           caps (peaks 50–64°C, frequently power- not thermally-limited). Numerical validation: ~9,400 FP16 GEMMs and
           94 checks in ~220 seconds with no reported failure.
         </p>
         <p className={CAPTION}>
           The combined run with the P2P modules reached{" "}
-          <strong className="font-semibold text-gold">194.59 TFLOPS</strong> BF16 — but power limits may have reset
+          <strong className="font-semibold text-gold">194.59 TFLOPS</strong> BF16, but power limits may have reset
           during the module reload, so that figure stays labeled experimental. The controlled, repeatable number is{" "}
           <strong className="font-semibold text-gold">184.07 TFLOPS (+72.9%)</strong>, and that is what the daily
           stack runs on. Full extended validation across all GPUs and precisions is still open work.
@@ -921,7 +956,7 @@ export default function KariAiPage() {
                 ["Speculation", "Native MTP = 3 tokens per iteration"],
                 ["Scheduling", "Prefix caching · chunked prefill · max 1024 batched tokens · 8 sequences"],
                 ["Context", "458,752 tokens per request · 509,494 tokens reported KV capacity"],
-                ["Scheduler hook", "kvwatch.KVWatchScheduler — custom KV-cache observability"],
+                ["Scheduler hook", "kvwatch.KVWatchScheduler: custom KV-cache observability"],
                 ["Offload", "Engram to CPU/disk · GPU memory utilization 0.94"],
                 ["Production transport", "NCCL SHM · stock 620.70.06 open driver · GPU Unlock on · P2P patch off"],
               ]}
@@ -930,7 +965,7 @@ export default function KariAiPage() {
           <div>
             <Matrix
               caption="Per-GPU VRAM allocation (approx.)"
-              heads={["Allocation", "Per GPU", "Share", "4× total"]}
+              heads={["Allocation", "Per GPU", "Share", "4x total"]}
               rows={MEM_ROWS}
             />
             <p className="mt-3 max-w-[760px] text-[15px] leading-[1.7] text-muted">
@@ -940,7 +975,7 @@ export default function KariAiPage() {
           </div>
         </div>
 
-        <h3 className="mt-9 text-[23px] tracking-[-0.03em]">Speculation, measured — not assumed.</h3>
+        <h3 className="mt-9 text-[23px] tracking-[-0.03em]">Speculation, measured, not assumed.</h3>
         <p className={CAPTION}>
           MTP=1 versus MTP=3 was a controlled A/B at 32,768 input / 4,096 output tokens, cold and warm cache, before
           the context expansion. MTP=3 wins the warm single-user and C8 cases; MTP=1 wins some cold/concurrent ones.
@@ -961,7 +996,7 @@ export default function KariAiPage() {
         <p className="mt-3 max-w-[880px] text-[15px] leading-[1.7] text-muted">
           Historical peaks from that campaign: <strong className="font-semibold text-gold">181.60 tok/s</strong>{" "}
           single-user and <strong className="font-semibold text-gold">480.85 tok/s</strong> aggregate, with 362 ms
-          warm single-user TTFT — achieved without NVLink, P2P, or DFlash2.
+          warm single-user TTFT, achieved without NVLink, P2P, or DFlash2.
         </p>
 
         <h3 className="mt-9 text-[23px] tracking-[-0.03em]">What it runs: autonomous agents.</h3>
@@ -980,7 +1015,7 @@ export default function KariAiPage() {
 
         <h3 className="mt-9 text-[23px] tracking-[-0.03em]">Reproducible deployment.</h3>
         <p className={CAPTION}>
-          The whole stack is one Docker Compose project — service definition, sanitized environment template, and the
+          The whole stack is one Docker Compose project: service definition, sanitized environment template, and the
           KVWatch scheduler/dashboard shipped together:
         </p>
         <pre className="mt-[18px] overflow-x-auto rounded-[4px] border border-line bg-surface-deep px-[18px] py-4 font-mono text-sm leading-[1.8] text-muted">
@@ -994,7 +1029,7 @@ export default function KariAiPage() {
         </pre>
         <p className={CAPTION}>
           API credentials are configured privately and never published; internal hostnames and management endpoints
-          are sanitized from anything public. KVWatch watches this deployment from the inside — see the{" "}
+          are sanitized from anything public. KVWatch watches this deployment from the inside: see the{" "}
           <a href="/projects/kvwatch" className="text-accent underline underline-offset-3">
             KVWatch case study
           </a>{" "}
@@ -1004,7 +1039,7 @@ export default function KariAiPage() {
 
       <CaseSection id="benchmarks" eyebrow="08 / Benchmarks" title="Measured on this hardware." titleId="benchmarks-title">
         <p className={CAPTION}>
-          The historical serving stack — HyperQwen with vLLM on Qwen3.8-27B (W4A16 AutoRound, TP4, DFlash2) — was
+          The historical serving stack, HyperQwen with vLLM on Qwen3.8-27B (W4A16 AutoRound, TP4, DFlash2), was
           benchmarked with HyperQwen&apos;s C1/C2/C4/C8 cohorts (aggregate end-to-end output tokens per second) at a
           100W per-GPU power cap. Throughput runs, not a controlled energy study: no joules were metered.
         </p>
@@ -1104,7 +1139,7 @@ export default function KariAiPage() {
         <h3 className="mt-9 text-[23px] tracking-[-0.03em]">A 135K-token proof run.</h3>
         <p className={CAPTION}>
           A separate vLLM benchmark pushed the real limit of the earlier deployment: two requests per run, ~135K input
-          tokens each, 8K output, concurrency 1, repeated with different seeds. Both requests completed in both runs —
+          tokens each, 8K output, concurrency 1, repeated with different seeds. Both requests completed in both runs,
           an empirically tested operating point, not a configured maximum.
         </p>
         <div className="mt-[22px]">
@@ -1115,7 +1150,7 @@ export default function KariAiPage() {
             columns={[
               {
                 title: "Prefill dominates",
-                body: "At ~135K input, first token took about three minutes — an order of magnitude beyond the sub-second TTFT of the short-context cohorts. Long prompts are a different workload, not a bigger version of the same one.",
+                body: "At ~135K input, first token took about three minutes, an order of magnitude beyond the sub-second TTFT of the short-context cohorts. Long prompts are a different workload, not a bigger version of the same one.",
               },
               {
                 title: "Speculation is prompt-dependent",
@@ -1137,40 +1172,44 @@ export default function KariAiPage() {
             alt="The ASUS X99 motherboard with CPU cooler and RAM installed, on the workbench before mounting"
             width={461}
             height={1024}
-            action="Click to zoom"
             caption="The X99 platform on the bench, cooler and 64GB of RAM installed."
             ariaLabel="Zoom in: photo of the bare motherboard on the workbench"
             imgClassName={GALLERY_IMG}
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
           />
           <Shot
             src="/assets/ai-server-mobo-two-gpus.webp"
             alt="The board in the open frame with the first two GPUs mounted and the CPU cooler installed"
             width={600}
             height={1024}
-            action="Click to zoom"
             caption="First two GPUs in the frame, mid-assembly."
             ariaLabel="Zoom in: photo of the board with the first two GPUs"
             imgClassName={GALLERY_IMG}
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
           />
           <Shot
             src="/assets/ai-server-mobo-three-gpus.png"
             alt="Overhead view of the frame with three of four GPUs installed, riser cables routed, one card still to go"
             width={461}
             height={811}
-            action="Click to zoom"
             caption="Three of four in. The last card went on once the riser routing settled."
             ariaLabel="Zoom in: photo of the board with three GPUs installed"
             imgClassName={GALLERY_IMG}
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
           />
           <Shot
             src="/assets/ai-server-finished-side.webp"
             alt="Side view of the finished frame showing riser-mounted GPUs held by the yellow 3D-printed supports"
             width={461}
             height={1024}
-            action="Click to zoom"
             caption="Riser-mounted cards clear of the board, held by the printed supports."
             ariaLabel="Zoom in: side view of the finished build"
             imgClassName={GALLERY_IMG}
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
           />
           <Shot
             figureClassName="min-w-0 min-[761px]:col-span-2"
@@ -1178,10 +1217,11 @@ export default function KariAiPage() {
             alt="Overhead view of the finished open-frame server: PSU, X99 motherboard with RAM and drives, and four GPUs in slots and on risers"
             width={762}
             height={1024}
-            action="Click to zoom"
             caption="The finished frame from above: PSU, board, storage, and the four-GPU layout it all exists to support."
             ariaLabel="Zoom in: overhead photo of the finished frame"
-            imgClassName="h-[520px] w-full bg-surface-deep object-contain max-[760px]:h-[320px]"
+            imgClassName="h-[520px] w-auto max-w-full object-contain mx-auto max-[760px]:h-[320px]"
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
           />
         </div>
       </CaseSection>
@@ -1201,7 +1241,7 @@ export default function KariAiPage() {
             <Eyebrow className="mb-4 text-sm text-accent">The solution</Eyebrow>
             <h3 className="mb-3.5 text-[23px] tracking-[-0.03em]">Clamps, gussets, captured nuts.</h3>
             <p className="text-[15px] leading-[1.8] text-muted">
-              I designed a claw/clamp in CAD around the frame&apos;s ~30 × 15 × 2mm L-profile rails: a two-piece
+              I designed a claw/clamp in CAD around the frame&apos;s ~30 x 15 x 2mm L-profile rails: a two-piece
               clamp on M3 hardware, structural gussets, a stop to limit front-to-back movement, and a recessed groove
               to capture the nut. Printed on a Prusa i3 MK3S in yellow PLA (0.3mm layers, 15–25% cubic infill, 2–4
               perimeters), with iterations taking print time from ~1h43m to ~1h34m.
@@ -1218,20 +1258,22 @@ export default function KariAiPage() {
             alt="The yellow GPU support clamp partway through printing on a Prusa i3 MK3S"
             width={461}
             height={1024}
-            action="Click to zoom"
             caption="A support clamp on the bed, printed in yellow PLA."
             ariaLabel="Zoom in: photo of the bracket on the 3D printer"
-            imgClassName="h-[460px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
+            imgClassName="h-[460px] w-auto max-w-full object-contain mx-auto max-[760px]:h-[340px]"
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
           />
           <Shot
             src="/assets/ai-server-supports-closeup.webp"
             alt="Close-up of the printed supports holding two GPUs in the finished frame"
             width={660}
             height={1024}
-            action="Click to zoom"
             caption="The finished supports, holding riser-mounted GPUs in the frame."
             ariaLabel="Zoom in: close-up of the finished printed supports"
-            imgClassName="h-[460px] w-full bg-surface-deep object-contain max-[760px]:h-[340px]"
+            imgClassName="h-[460px] w-auto max-w-full object-contain mx-auto max-[760px]:h-[340px]"
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
           />
         </div>
       </CaseSection>
@@ -1241,7 +1283,7 @@ export default function KariAiPage() {
           columns={[
             {
               title: "Evidence beats hype",
-              body: "Direct GPU P2P worked — 12/12 links, sub-microsecond raw writes — and I still chose shared memory for TP4, because NCCL said so at the sizes inference actually uses, and a healthy-trio control said fixing the anomaly wouldn't change that. Implementing an experimental technology, characterizing its limits, retracting a misattributed 'fix', and then declining it on measured grounds is the part of this project I'd show an employer first.",
+              body: "Direct GPU P2P worked: 12/12 links, sub-microsecond raw writes, and I still chose shared memory for TP4, because NCCL said so at the sizes inference actually uses, and a healthy-trio control said fixing the anomaly wouldn't change that. Implementing an experimental technology, characterizing its limits, retracting a misattributed 'fix', and then declining it on measured grounds is the part of this project I'd show an employer first.",
             },
             {
               title: "Constraints are the design",
@@ -1249,7 +1291,7 @@ export default function KariAiPage() {
             },
             {
               title: "Measurement drives the project",
-              body: "Power caps, draft acceptance, asymmetric peer reads, transport selection, idle-Gen1 vs under-load-Gen3 links: the real problems only surfaced once the system was instrumented — 231 validated microbenchmark cases, fixed seeds, and transport logs instead of assumptions.",
+              body: "Power caps, draft acceptance, asymmetric peer reads, transport selection, idle-Gen1 vs under-load-Gen3 links: the real problems only surfaced once the system was instrumented: 231 validated microbenchmark cases, fixed seeds, and transport logs instead of assumptions.",
             },
           ]}
         />
@@ -1259,7 +1301,7 @@ export default function KariAiPage() {
             remain the recommended fix. No wall-plug power was metered; stated power caps are budgets, not joules.
             Quantization quality (GPTQ/W4A16 vs BF16, FP8 KV) is pending task-level evaluation on real coding work.
             The peer-read bottleneck is isolated to the <code>00:01.0</code> root-port path but its exact mechanism
-            is unconfirmed — a Haswell-E root-port limitation is the leading suspect, not an established fact; the
+            is unconfirmed, a Haswell-E root-port limitation is the leading suspect, not an established fact; the
             194.59 TFLOPS figure carries a power-limit caveat; extended GPU Unlock validation is incomplete; and the
             181.60/480.85 tok/s records predate the current 458K-context deployment, so fresh controlled benchmarks
             are the next milestone.
@@ -1273,8 +1315,8 @@ export default function KariAiPage() {
         </p>
         <p className="mt-6 max-w-[880px] border-l-2 border-gold pl-5 text-[18px] leading-[1.8] text-ink">
           The P2P experiment was a successful engineering investigation even though P2P itself was not selected for
-          production. GPU Unlock delivered the compute win independently, and the production stack — GPU Unlock,
-          ReBAR, stock driver, NCCL SHM, TP4 + EP, Qwen4 INT4 with FP8 KV and MTP-3 — serves real multi-agent
+          production. GPU Unlock delivered the compute win independently, and the production stack, GPU Unlock,
+          ReBAR, stock driver, NCCL SHM, TP4 + EP, Qwen4 INT4 with FP8 KV and MTP-3, serves real multi-agent
           workloads on a decade-old consumer platform. Not bad for four 3060s and an X99 board.
         </p>
       </CaseSection>

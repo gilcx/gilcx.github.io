@@ -125,14 +125,13 @@ export default function KvWatchPage() {
         aria-labelledby="dashboard-title"
         className="grid scroll-mt-6 grid-cols-1 overflow-hidden rounded-[5px] border border-line bg-charcoal min-[761px]:grid-cols-[1.65fr_1fr]"
       >
-        <figure className="min-w-0 bg-surface-deep p-6 max-[760px]:p-[17px]">
+        <figure className="min-w-0">
           <ZoomImage
             src="/assets/kvwatch-overview.png"
             alt="KVWatch Overview with current throughput, windowed latency, draft acceptance, KV-cache pressure, and GPU VRAM allocation"
             width={3840}
             height={3326}
-            imgClassName="h-[390px] w-full object-contain max-[760px]:h-[340px] max-[380px]:h-[230px]"
-            barLabel="Open full dashboard"
+            imgClassName="h-auto w-full"
             ariaLabel="Zoom in: KVWatch dashboard screenshot"
           />
           <figcaption className="mt-3 text-sm leading-[1.65] text-muted">
@@ -165,7 +164,7 @@ export default function KvWatchPage() {
               title: "The visibility gap",
               body: (
                 <>
-                  GPU utilization and request counts say the fleet is busy — not which requests own{" "}
+                  GPU utilization and request counts say the fleet is busy, not which requests own{" "}
                   <span className="text-accent">KV-cache capacity</span>. Engineers couldn&apos;t compare memory
                   pressure, queues, and health across nodes, or tie a symptom to a single request.
                 </>
@@ -282,7 +281,6 @@ export default function KvWatchPage() {
                 width={shot.width}
                 height={shot.height}
                 imgClassName="h-[430px] w-full object-cover object-top max-[760px]:h-[380px]"
-                barLabel={shot.action}
                 ariaLabel={shot.ariaLabel}
               />
               <figcaption className="mt-3 text-[13px] leading-[1.65] text-muted">
@@ -292,15 +290,14 @@ export default function KvWatchPage() {
             </figure>
           ))}
         </div>
-        <figure className="flex flex-col gap-3 overflow-hidden rounded-[3px] border border-panel-line bg-surface-deep p-3">
+        <figure className="flex min-w-0 flex-col gap-3">
           <ZoomImage
             src="/assets/kvwatch-request-detail.png"
             alt="An expanded request drawer showing state, elapsed time, prompt and generated tokens, context usage, unique physical blocks, KV footprint, and cache managers"
             width={1914}
             height={871}
-            imgClassName="min-h-[240px] w-full flex-1 object-contain"
+            imgClassName="h-auto w-full"
             buttonClassName="flex min-h-0 flex-1 flex-col cursor-zoom-in overflow-hidden rounded-[3px] border border-line bg-surface-deep hover:border-accent focus-visible:-outline-offset-4"
-            barLabel="Inspect a request"
             ariaLabel="Zoom in: request detail screenshot"
           />
           <figcaption className="text-[13px] leading-[1.65] text-muted">

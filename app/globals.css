@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Nocturne design tokens — ported 1:1 from the original site's CSS
+   Nocturne design tokens: ported 1:1 from the original site's CSS
    custom properties. Use as bg-paper, text-ink, border-line, etc.
    ------------------------------------------------------------------ */
 @theme {

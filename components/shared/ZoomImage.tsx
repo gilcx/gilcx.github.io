@@ -89,6 +89,22 @@ export function ZoomImage({
   };
 
   const onPointerDown = (event: React.PointerEvent) => {
+    // object-contain can leave empty letterbox strips inside the image
+    // element's own box. Clicks there are backdrop, not image: close the
+    // viewer instead of toggling zoom.
+    const img = event.currentTarget as HTMLImageElement;
+    const rect = img.getBoundingClientRect();
+    const imgAspect = width / height;
+    const boxAspect = rect.width / rect.height;
+    const contentW = boxAspect > imgAspect ? rect.height * imgAspect : rect.width;
+    const contentH = boxAspect > imgAspect ? rect.height : rect.width / imgAspect;
+    const insideContent =
+      Math.abs(event.clientX - (rect.left + rect.width / 2)) <= contentW / 2 &&
+      Math.abs(event.clientY - (rect.top + rect.height / 2)) <= contentH / 2;
+    if (!insideContent) {
+      close();
+      return;
+    }
     (event.target as Element).setPointerCapture(event.pointerId);
     drag.current = { x: event.clientX, y: event.clientY, tx: zoom.tx, ty: zoom.ty, moved: false };
   };
@@ -146,14 +162,16 @@ export function ZoomImage({
           role="dialog"
           aria-modal="true"
           aria-label={alt}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) close();
-          }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(10_8_20/0.86)] backdrop-blur-[10px]"
         >
           <div
             ref={boxRef}
             onWheel={onWheel}
+            onClick={(event) => {
+              // Clicks that land on the box but not on the image (the visible
+              // backdrop area) close the viewer; image clicks zoom/pan instead.
+              if (event.target === event.currentTarget) close();
+            }}
             className="flex h-full w-full items-center justify-center overflow-hidden p-4 min-[761px]:p-10"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
