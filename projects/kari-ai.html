@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/portfolio.css?v=20261127-1" />
+  <link rel="stylesheet" href="../css/portfolio.css?v=20261208-3" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,7 +18,7 @@
     <a class="brand" href="../index.html" aria-label="Christopher Gil Icaza, home"><span class="monogram" aria-hidden="true">cg.</span><span>Christopher Gil Icaza</span></a>
     <nav class="site-nav" aria-label="Main navigation"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a></nav>
   </header>
-  <main class="wrap" id="main">
+  <main class="wrap case-kari" id="main">
     <a class="breadcrumb" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
     <header class="case-hero">
       <div>
@@ -32,7 +32,7 @@
         <dl>
           <div><dt>My contribution</dt><dd>Design, assembly,<br />&amp; benchmarking</dd></div>
           <div><dt>Budget</dt><dd>~C$1,800 component value</dd></div>
-          <div><dt>GPUs</dt><dd>4 × RTX 3060 12GB</dd></div>
+          <div><dt>GPUs</dt><dd>4 x RTX 3060 12GB</dd></div>
           <div><dt>Inference</dt><dd>Qwen3.8-27B · TP4</dd></div>
         </dl>
         <ul class="tags" aria-label="Technologies"><li>Debian 13</li><li>Docker</li><li>CUDA</li><li>vLLM</li><li>HyperQwen</li><li>PCIe bifurcation</li><li>3D printing</li></ul>
@@ -49,6 +49,22 @@
       <div class="case-stat"><strong>135K + 8K</strong><span>Input and output tokens in a verified long-context run</span></div>
     </div>
 
+    <nav class="case-toc" aria-label="Sections on this page">
+      <span class="case-toc-label">On this page</span>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#hardware">Hardware &amp; cost</a></li>
+        <li><a href="#gpu-choice">Why four 3060s</a></li>
+        <li><a href="#assembly">The build</a></li>
+        <li><a href="#pcie">PCIe &amp; BIOS</a></li>
+        <li><a href="#printing">3D-printed mounts</a></li>
+        <li><a href="#software">Software stack</a></li>
+        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#longctx">Long context</a></li>
+        <li><a href="#takeaways">Takeaways</a></li>
+      </ol>
+    </nav>
+
     <section class="system-showcase build-showcase" id="build" aria-labelledby="build-title">
       <figure class="system-preview build-photo">
         <a class="screenshot-link" href="../assets/ai-server-finished-front.webp" target="_blank" rel="noopener" aria-label="Open the full finished-build photo in a new tab">
@@ -61,12 +77,12 @@
         <p class="eyebrow">The machine</p>
         <h2 id="build-title">Four GPUs that fit.<br />Barely, by design.</h2>
         <p>Four full-size coolers don't share a normal ATX board, so the whole build lives in a ~C$87 open-air frame. Two cards mount directly in slots; the other two ride on PCIe risers held by 3D-printed clamps I designed to keep the connectors from carrying their weight.</p>
-        <ul class="system-features"><li>4 × used RTX 3060 12GB, 48GB aggregate VRAM</li><li>x16→x8/x8 bifurcation plus Gen4 risers on a 40-lane X99 platform</li><li>Custom 3D-printed GPU supports, iterated in CAD</li><li>1200W PSU with per-GPU power caps</li></ul>
+        <ul class="system-features"><li>4 x used RTX 3060 12GB, 48GB aggregate VRAM</li><li>x16→x8/x8 bifurcation plus Gen4 risers on a 40-lane X99 platform</li><li>Custom 3D-printed GPU supports, iterated in CAD</li><li>1200W PSU with per-GPU power caps</li></ul>
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="summary-title">
-      <div class="case-section-heading"><p class="eyebrow">01 / In summary</p><h2 id="summary-title">Four GPUs, one inference service.</h2></div>
+    <section class="case-section" id="overview" aria-labelledby="summary-title">
+      <div class="case-section-heading"><p class="eyebrow">01 / Overview</p><h2 id="summary-title">Four GPUs, one inference service.</h2></div>
       <div class="case-columns">
         <article><h3>The goal</h3><p>Run a genuinely useful 27B-class coding model with long context on my own hardware, without a commercial GPU server or a 24–48GB single card. The target was 48GB of VRAM at a hobbyist price, exposed as a private API that coding agents could actually use.</p></article>
         <article><h3>What I built</h3><p>A used X99 platform with four RTX 3060 12GB cards, fitted with risers, a hidden UEFI bifurcation setting, and 3D-printed mounts. It runs Debian 13, Docker, and vLLM + HyperQwen, serving Qwen3.8-27B across all four GPUs with tensor parallelism.</p></article>
@@ -74,8 +90,8 @@
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="hardware-title">
-      <div class="case-section-heading"><p class="eyebrow">02 / The hardware</p><h2 id="hardware-title">A budget platform, on purpose.</h2></div>
+    <section class="case-section" id="hardware" aria-labelledby="hardware-title">
+      <div class="case-section-heading"><p class="eyebrow">02 / Hardware &amp; cost</p><h2 id="hardware-title">A budget platform, on purpose.</h2></div>
       <p class="case-caption">The i7-5960X is an older chip, and it was chosen for one reason: 40 PCIe 3.0 lanes at second-hand prices, a fraction of what a modern workstation platform costs. Compute was adequate; lanes were the point.</p>
       <div class="spec-layout">
         <div>
@@ -83,8 +99,8 @@
             <caption>Final configuration</caption>
             <tbody>
               <tr><th scope="row">Platform</th><td>ASUS X99-A/USB 3.1 (BIOS 3801) · Intel Core i7-5960X, 8 cores / 16 threads</td></tr>
-              <tr><th scope="row">GPUs</th><td>4 × NVIDIA RTX 3060 12GB (used, mixed OEM), 48GB aggregate</td></tr>
-              <tr><th scope="row">System RAM</th><td>64GB DDR4 (8 × 8GB)</td></tr>
+              <tr><th scope="row">GPUs</th><td>4 x NVIDIA RTX 3060 12GB (used, mixed OEM), 48GB aggregate</td></tr>
+              <tr><th scope="row">System RAM</th><td>64GB DDR4 (8 x 8GB)</td></tr>
               <tr><th scope="row">Storage</th><td>1TB NVMe (chipset-attached) + ~1TB SATA</td></tr>
               <tr><th scope="row">Power</th><td>Thermaltake Toughpower Grand RGB 1200W Platinum (PS-TPG-1200F1FAPE-1)</td></tr>
               <tr><th scope="row">Chassis</th><td>Open-air frame · PCIe risers · x16→x8/x8 bifurcation</td></tr>
@@ -97,7 +113,7 @@
           <table class="cost-table">
             <caption>Recorded cost ledger (CAD)</caption>
             <tbody>
-              <tr><td>4 × RTX 3060 12GB (used)</td><td>$1,210</td></tr>
+              <tr><td>4 x RTX 3060 12GB (used)</td><td>$1,210</td></tr>
               <tr><td>X99 motherboard + i7-5960X</td><td>$182</td></tr>
               <tr><td>Thermaltake Toughpower Grand RGB 1200W</td><td>$140</td></tr>
               <tr><td>1TB NVMe SSD</td><td>$120</td></tr>
@@ -109,8 +125,11 @@
           <p class="table-note">One GPU was already owned; its $250 is an imputed used-market value, so actual new outlay was slightly less. Riser cables, the bifurcation adapter, and 3D-printing materials are small extras outside this ledger.</p>
         </div>
       </div>
+    </section>
+
+    <section class="case-section" id="gpu-choice" aria-labelledby="gpu-choice-title">
+      <div class="case-section-heading"><p class="eyebrow">03 / The GPU choice</p><h2 id="gpu-choice-title">Why four 3060s?</h2></div>
       <p class="case-caption">The 3060's 12GB was the whole argument: a 3060 Ti would have been faster, but its 8GB would have capped the pool at 32GB, a dealbreaker for 128K+ context. Buying the cards one at a time also let me test the platform before the build was final.</p>
-      <p class="eyebrow">Why four 3060's?</p>
       <p class="case-caption">The obvious alternative was a single RTX 3090: right now a used 3090 costs about C$1,800, essentially the whole budget of this rig, and even before the AI boom they were going for C$1,000 used. One card, one slot, no BIOS surgery. So why four 3060s?</p>
       <figure class="system-preview market-shot">
         <a class="screenshot-link" href="../assets/used-3090-listings.png?v=20261127" target="_blank" rel="noopener" aria-label="Open the full 3090 listings screenshot in a new tab">
@@ -120,15 +139,15 @@
         <figcaption>Current used-market 3090 listings: C$1,993 to C$2,299 before HST. Even the cheapest card on its own costs more than this entire rig.</figcaption>
       </figure>
       <div class="case-columns">
-        <article><h3>The math</h3><p>A 3090 buys 24GB for the price of this entire build; this build buys 48GB, double the memory per dollar, at about 80% of the single card's throughput (102.03 tok/s greedy C1, versus the 127.1 community-reported for a lone 3090). One 3060 is slow on paper (360GB/s of memory bandwidth against 936GB/s on a 3090), but four in parallel aggregate to 1.44TB/s. The card's weakness is exactly what the 4× configuration buys back.</p></article>
+        <article><h3>The math</h3><p>A 3090 buys 24GB for the price of this entire build; this build buys 48GB, double the memory per dollar, at about 80% of the single card's throughput (102.03 tok/s greedy C1, versus the 127.1 community-reported for a lone 3090). One 3060 is slow on paper (360GB/s of memory bandwidth against 936GB/s on a 3090), but four in parallel aggregate to 1.44TB/s. The card's weakness is exactly what the 4x configuration buys back.</p></article>
         <article><h3>VRAM is the ceiling</h3><p>Dense models keep growing, and memory is the first thing that runs out. With 48GB I can serve bigger dense models that simply won't fit in 24GB, and newer releases like Qwen 3.8 Flash Next, with the part that doesn't fit offloaded to the 64GB of DDR4. On a 3090, 24GB is a hard ceiling no amount of clever quantization moves, and it's the ceiling that decides what I can run at all.</p></article>
         <article><h3>A platform, not a one-off</h3><p>The X99 + 5960X platform (40 lanes, four slots) cost $182, less than the cheapest GPU in this build. The rig is a general-purpose multi-GPU platform: the GPUs are the only consumable, so when a faster card (or a used 3090) makes sense, I swap the cards, not the platform. And the build itself is the part a single-card purchase never teaches: bifurcation, risers, power management, benchmarking.</p></article>
       </div>
       <p class="table-note">One honest trade-off: for anything that fits in 24GB, the 3090 is the faster machine: a single 350W card, less setup, no hidden BIOS variable. I made the call deliberately: memory over single-stream speed.</p>
     </section>
 
-    <section class="case-section" aria-labelledby="assembly-title">
-      <div class="case-section-heading"><p class="eyebrow">03 / Inside the build</p><h2 id="assembly-title">From bare board to finished frame.</h2></div>
+    <section class="case-section" id="assembly" aria-labelledby="assembly-title">
+      <div class="case-section-heading"><p class="eyebrow">04 / Inside the build</p><h2 id="assembly-title">From bare board to finished frame.</h2></div>
       <div class="build-gallery-2">
         <figure>
           <a class="screenshot-link" href="../assets/ai-server-motherboard-ram.webp" target="_blank" rel="noopener" aria-label="Open the photo of the bare motherboard on the workbench in a new tab">
@@ -168,9 +187,21 @@
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="pcie-title">
-      <div class="case-section-heading"><p class="eyebrow">04 / PCIe topology &amp; BIOS</p><h2 id="pcie-title">Bifurcating 40 lanes.</h2></div>
-      <p class="case-caption">The i7-5960X exposes 40 PCIe 3.0 lanes, and on this board they split 16 / 16 / 8. GPU 0 takes the primary x16 slot, and GPU 3 takes the other dedicated slot, PCIEX16_4, a x16-width slot wired electrically at x8. The remaining two GPUs hang from the last x16 root port (PCIEX16_3), split x8/x8 through a passive bifurcation adapter and Gen4 risers out to open space in the frame. The catch: a splitter only enumerates as two devices if the UEFI tells that root port to bifurcate, and this board hides that option outside the normal BIOS menus.</p>
+    <section class="case-section" id="pcie" aria-labelledby="pcie-title">
+      <div class="case-section-heading"><p class="eyebrow">05 / PCIe topology &amp; BIOS</p><h2 id="pcie-title">Bifurcating 40 lanes.</h2></div>
+      <p class="case-caption">The i7-5960X exposes 40 PCIe 3.0 lanes, and on this board they split 16 / 16 / 8. GPU 0 takes the primary x16 slot, and GPU 3 takes the other dedicated slot, PCIEX16_4, a x16-width slot wired electrically at x8. The remaining two GPUs hang from the last x16 root port (PCIEX16_3), split x8/x8 through a passive bifurcation adapter and Gen4 risers out to open space in the frame.</p>
+      <p class="case-caption">Read the diagram against the photo and the whole PCIe story is one glance: the tinted rectangles are the four full-length sockets, marked with what actually plugs into them, and each colored ribbon is one socket's lanes leaving the board, labeled with its link width, generation, and one-way bandwidth. The middle wire is the interesting one: it carries a full x16 into the passive splitter card and leaves as two independent x8 links, which is why GPU 1 and GPU 2 ride risers out in the frame. Forty lanes out, forty lanes accounted for: sixteen, eight, eight, eight.</p>
+      <div class="diagram-head">
+        <p class="eyebrow">Kari-ai · PCIe topology</p>
+        <h3>Where the lanes plug in.</h3>
+        <p class="case-caption">ASUS X99-A · Intel i7-5960X · four RTX 3060 12GB, annotated on the real board.</p>
+      </div>
+      <figure class="pcie-diagram">
+        <img src="../assets/ai-server-pcie-topology.svg" alt="Annotated topology diagram on a photo of the ASUS X99-A board: the top slot (PCIEX16_1) feeds GPU 0 at x16; the third slot (PCIEX16_3) enters a passive x16-to-x8/x8 splitter that feeds GPU 1 and GPU 2 on x8 riser links; the bottom slot (PCIEX16_4), wired at x8, feeds GPU 3; the second slot is empty. A lane budget bar shows all 40 CPU lanes in use." width="1590" height="988" />
+        <figcaption>The kari-ai PCIe topology, annotated on the board itself: tinted sockets, lane ribbons, the passive splitter on the bifurcated root port, and the hidden UEFI variable behind it.</figcaption>
+      </figure>
+      <p class="table-note">PCIEX16_2 stays unused on purpose: it hangs off the chipset at Gen2 x4 rather than the CPU's lanes, far too slow for a GPU.</p>
+      <p class="case-caption">The catch: a splitter only enumerates as two devices if the UEFI tells that root port to bifurcate, and this board hides that option outside the normal BIOS menus.</p>
       <figure class="bios-shot">
         <a class="screenshot-link" href="../assets/ai-server-efi-bifurcation.webp" target="_blank" rel="noopener" aria-label="Open the full EFI shell photo in a new tab">
           <img src="../assets/ai-server-efi-bifurcation.webp" alt="Photo of a monitor showing the UEFI setup_var.efi tool reading and writing the IntelSetup variable at offset 0x533" width="2048" height="980" loading="lazy" />
@@ -206,11 +237,12 @@ IntelSetup:0x533=0x03</pre>
           </figure>
         </div>
       </div>
-      <p class="case-caption">x16 + x8 + x8 + x8 consumes exactly the CPU's 40 lanes. One Gen3 x8 link is roughly 7.88 GB/s of theoretical one-way payload, and the consumer 3060s offer no practical P2P path; inter-GPU traffic bounces through host memory. A custom CuPy/NVML pair test confirmed the links under load: 6.62 GB/s device→host and 6.19 GB/s host→device. The links were credible; the interconnect, not the raw bandwidth, is where the multi-GPU overhead lives.</p>
+      <p class="case-caption">x16 + x8 + x8 + x8 consumes exactly the CPU's 40 lanes. One Gen3 x8 link is roughly 7.88 GB/s of theoretical one-way payload, and the consumer 3060s offer no practical P2P path; inter-GPU traffic bounces through host memory.</p>
+      <p class="case-caption">A custom CuPy/NVML pair test confirmed the links under load: 6.62 GB/s device→host and 6.19 GB/s host→device. The links were credible; the interconnect, not the raw bandwidth, is where the multi-GPU overhead lives.</p>
     </section>
 
-    <section class="case-section" aria-labelledby="printing-title">
-      <div class="case-section-heading"><p class="eyebrow">05 / 3D-printed mounts</p><h2 id="printing-title">Printed to hold the weight.</h2></div>
+    <section class="case-section" id="printing" aria-labelledby="printing-title">
+      <div class="case-section-heading"><p class="eyebrow">06 / 3D-printed mounts</p><h2 id="printing-title">Printed to hold the weight.</h2></div>
       <div class="case-duo">
         <article class="decision-panel">
           <p class="eyebrow">The problem</p>
@@ -220,7 +252,7 @@ IntelSetup:0x533=0x03</pre>
         <article class="decision-panel">
           <p class="eyebrow">The solution</p>
           <h3>Clamps, gussets, captured nuts.</h3>
-          <p>I designed a claw/clamp in CAD around the frame's ~30 × 15 × 2mm L-profile rails: a two-piece clamp on M3 hardware, structural gussets, a stop to limit front-to-back movement, and a recessed groove to capture the nut. Printed on a Prusa i3 MK3S in yellow PLA (0.3mm layers, 15–25% cubic infill, 2–4 perimeters), with iterations (hollow channels, a 10 × 66mm cutout) taking print time from ~1h43m to ~1h34m.</p>
+          <p>I designed a claw/clamp in CAD around the frame's ~30 x 15 x 2mm L-profile rails: a two-piece clamp on M3 hardware, structural gussets, a stop to limit front-to-back movement, and a recessed groove to capture the nut. Printed on a Prusa i3 MK3S in yellow PLA (0.3mm layers, 15–25% cubic infill, 2–4 perimeters), with iterations (hollow channels, a 10 x 66mm cutout) taking print time from ~1h43m to ~1h34m.</p>
           <p class="decision-spec">PLA is a support material here, not a load-rated engineering part: sized for strength, with clearances kept around fans and PCBs.</p>
         </article>
       </div>
@@ -242,14 +274,29 @@ IntelSetup:0x533=0x03</pre>
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="software-title">
-      <div class="case-section-heading"><p class="eyebrow">06 / The software stack</p><h2 id="software-title">Debian, containers, and a 27B model.</h2></div>
+    <section class="case-section" id="software" aria-labelledby="software-title">
+      <div class="case-section-heading"><p class="eyebrow">07 / The software stack</p><h2 id="software-title">Debian, containers, and a 27B model.</h2></div>
       <p class="case-caption">The host runs Debian 13 (chosen over Proxmox), on the network as <code>kari-ai</code>. First boot was a fight: the GPUs appeared in <code>lspci</code> but <code>nvidia-smi</code> failed, because Secure Boot refused to load the NVIDIA kernel module. With Secure Boot disabled the driver stack came up. The running stack reports NVIDIA driver 620.70.06, and Docker gets the GPUs through the NVIDIA runtime with a CUDA container image.</p>
-      <p>Serving is vLLM + HyperQwen in Docker: a W4A16 AutoRound-quantized Qwen3.8-27B checkpoint, tensor-parallel across all four GPUs, DFlash2 speculative decoding, prefix caching, vision enabled, a 262,136-token maximum length, up to eight concurrent sequences, and a local API on port 18020 for coding agents and benchmark clients.</p>
-      <div class="case-columns">
-        <article><h3>TP4</h3><p>Tensor parallelism spreads the 27B weights and compute across the four 12GB cards, so the model fits with VRAM left for KV cache. The cost is cross-GPU communication over PCIe instead of NVLink.</p></article>
-        <article><h3>DFlash2</h3><p>Speculative decoding: a draft model proposes tokens, the main model verifies them in one pass. Strong acceptance means many tokens per step; weak acceptance means the extra draft work pays nothing back.</p></article>
-        <article><h3>W4A16</h3><p>Roughly 4-bit weights with higher-precision activations. The smaller weight footprint is what leaves room for long-context KV, at the price of some quality that has to be checked on real tasks, not assumed.</p></article>
+      <p class="case-caption">Serving is vLLM + HyperQwen in Docker:</p>
+      <div class="spec-layout">
+        <div>
+          <table class="spec-table">
+            <caption>Serving configuration</caption>
+            <tbody>
+              <tr><th scope="row">Model</th><td>Qwen3.8-27B, W4A16 AutoRound-quantized checkpoint</td></tr>
+              <tr><th scope="row">Parallelism</th><td>Tensor parallel across all four GPUs (TP4)</td></tr>
+              <tr><th scope="row">Speculative decoding</th><td>DFlash2 draft model</td></tr>
+              <tr><th scope="row">Context</th><td>262,136-token maximum length · prefix caching · vision enabled</td></tr>
+              <tr><th scope="row">Concurrency</th><td>Up to eight concurrent sequences</td></tr>
+              <tr><th scope="row">API</th><td>Local endpoint on port 18020, for coding agents and benchmark clients</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="case-columns-stack">
+          <article><h3>TP4</h3><p>Tensor parallelism spreads the 27B weights and compute across the four 12GB cards, so the model fits with VRAM left for KV cache. The cost is cross-GPU communication over PCIe instead of NVLink.</p></article>
+          <article><h3>DFlash2</h3><p>Speculative decoding: a draft model proposes tokens, the main model verifies them in one pass. Strong acceptance means many tokens per step; weak acceptance means the extra draft work pays nothing back.</p></article>
+          <article><h3>W4A16</h3><p>Roughly 4-bit weights with higher-precision activations. The smaller weight footprint is what leaves room for long-context KV, at the price of some quality that has to be checked on real tasks, not assumed.</p></article>
+        </div>
       </div>
       <figure class="system-preview nvidia-smi-shot">
         <a class="screenshot-link" href="../assets/ai-server-nvidia-smi.png" target="_blank" rel="noopener" aria-label="Open the full nvidia-smi screenshot in a new tab">
@@ -261,7 +308,7 @@ IntelSetup:0x533=0x03</pre>
       <details class="technical-notes">
         <summary>Setup notes &amp; unverified corners</summary>
         <div>
-          <p><strong>Storage link:</strong> the NVMe originally negotiated at PCIe Gen2 x1 (~412 MB/s). Reworking it to Gen2 x4 brought buffered reads to 1,481 MB/s, roughly 3.6× faster. It sits on the chipset, so it doesn't touch the 40 CPU lanes reserved for the GPUs.</p>
+          <p><strong>Storage link:</strong> the NVMe originally negotiated at PCIe Gen2 x1 (~412 MB/s). Reworking it to Gen2 x4 brought buffered reads to 1,481 MB/s, roughly 3.6x faster. It sits on the chipset, so it doesn't touch the 40 CPU lanes reserved for the GPUs.</p>
           <p><strong>Power delivery:</strong> two GPUs share a daisy-chained PCIe auxiliary cable run. I keep the per-GPU caps modest (100–120W) and the connectors cool under load, but this arrangement isn't electrically certified. Dedicated PSU-side cable runs per GPU are the right fix, and I'd verify them before recommending the setup to anyone.</p>
           <p><strong>Secrets:</strong> the running configuration includes API authorization credentials; nothing of that kind appears on this page or in any public artifact.</p>
         </div>
@@ -269,7 +316,7 @@ IntelSetup:0x533=0x03</pre>
     </section>
 
     <section class="case-section" id="benchmarks" aria-labelledby="benchmarks-title">
-      <div class="case-section-heading"><p class="eyebrow">07 / Benchmarks</p><h2 id="benchmarks-title">Measured on this hardware.</h2></div>
+      <div class="case-section-heading"><p class="eyebrow">08 / Benchmarks</p><h2 id="benchmarks-title">Measured on this hardware.</h2></div>
       <p class="case-caption">HyperQwen's built-in C1/C2/C4/C8 cohorts (aggregate end-to-end output tokens per second), measured at a 100W per-GPU power cap. (These are throughput runs, not a controlled energy study; no joules were metered.)</p>
       <div class="table-scroll">
         <table class="cost-table bench-table">
@@ -287,24 +334,24 @@ IntelSetup:0x533=0x03</pre>
         <div class="bar-chart">
           <h3>C1: single-request greedy</h3>
           <p class="chart-sub">Output tok/s · fastest on top</p>
-          <div class="bar-row"><span class="bar-label"><strong>1× RTX 3090</strong>community-reported</span><span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">127.1</span></div>
-          <div class="bar-row"><span class="bar-label"><strong>4× RTX 3060 Ti 8GB</strong>community-reported</span><span class="bar-track"><span class="bar-fill" style="width: 89.4%"></span></span><span class="bar-value">113.68</span></div>
-          <div class="bar-row"><span class="bar-label"><strong>kari-ai · 4× RTX 3060 (100W)</strong>measured on my build</span><span class="bar-track"><span class="bar-fill is-mine" style="width: 80.3%"></span></span><span class="bar-value">102.03</span></div>
+          <div class="bar-row"><span class="bar-label"><strong>1x RTX 3090</strong>community-reported</span><span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">127.1</span></div>
+          <div class="bar-row"><span class="bar-label"><strong>4x RTX 3060 Ti 8GB</strong>community-reported</span><span class="bar-track"><span class="bar-fill" style="width: 89.4%"></span></span><span class="bar-value">113.68</span></div>
+          <div class="bar-row"><span class="bar-label"><strong>kari-ai · 4x RTX 3060 (100W)</strong>measured on my build</span><span class="bar-track"><span class="bar-fill is-mine" style="width: 80.3%"></span></span><span class="bar-value">102.03</span></div>
         </div>
         <div class="bar-chart">
           <h3>C8: eight concurrent requests, greedy</h3>
           <p class="chart-sub">Aggregate output tok/s</p>
-          <div class="bar-row"><span class="bar-label"><strong>1× RTX 3090</strong>community-reported</span><span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">274.1</span></div>
-          <div class="bar-row"><span class="bar-label"><strong>kari-ai · 4× RTX 3060 (100W)</strong>measured on my build</span><span class="bar-track"><span class="bar-fill is-mine" style="width: 80.2%"></span></span><span class="bar-value">219.83</span></div>
-          <div class="bar-row"><span class="bar-label"><strong>4× RTX 3060 Ti 8GB</strong>community-reported · 1/8 requests failed</span><span class="bar-track"><span class="bar-fill" style="width: 50.4%"></span></span><span class="bar-value">138.2</span></div>
+          <div class="bar-row"><span class="bar-label"><strong>1x RTX 3090</strong>community-reported</span><span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">274.1</span></div>
+          <div class="bar-row"><span class="bar-label"><strong>kari-ai · 4x RTX 3060 (100W)</strong>measured on my build</span><span class="bar-track"><span class="bar-fill is-mine" style="width: 80.2%"></span></span><span class="bar-value">219.83</span></div>
+          <div class="bar-row"><span class="bar-label"><strong>4x RTX 3060 Ti 8GB</strong>community-reported · 1/8 requests failed</span><span class="bar-track"><span class="bar-fill" style="width: 50.4%"></span></span><span class="bar-value">138.2</span></div>
         </div>
       </div>
       <p class="chart-legend"><span><i class="legend-swatch is-mine"></i>Measured on kari-ai</span><span><i class="legend-swatch"></i>Community-reported configurations</span></p>
       <p class="case-caption">These are not controlled head-to-head tests. Quantization, context profile, sampling, and software versions differ between reports, so treat them as an order-of-magnitude picture, not a speed ranking. Sources: <a class="inline-source" href="https://github.com/syv-ai/HyperQwen" target="_blank" rel="noopener noreferrer">HyperQwen</a>, its <a class="inline-source" href="https://github.com/syv-ai/HyperQwen/tree/main/docs/reproductions" target="_blank" rel="noopener noreferrer">community reproductions</a>, and the <a class="inline-source" href="https://github.com/syv-ai/HyperQwen/issues/210" target="_blank" rel="noopener noreferrer">four-3060 Ti discussion</a>.</p>
     </section>
 
-    <section class="case-section" aria-labelledby="longctx-title">
-      <div class="case-section-heading"><p class="eyebrow">08 / Long context</p><h2 id="longctx-title">135K tokens in, 8K out.</h2></div>
+    <section class="case-section" id="longctx" aria-labelledby="longctx-title">
+      <div class="case-section-heading"><p class="eyebrow">09 / Long context</p><h2 id="longctx-title">135K tokens in, 8K out.</h2></div>
       <p class="case-caption">A separate vLLM benchmark pushed the real limit: two requests per run, ~135K input tokens each, 8K output, concurrency 1, repeated with different seeds. Both requests completed in both runs. This is an empirically tested operating point, not a configured maximum.</p>
       <div class="table-scroll">
         <table class="cost-table longctx-table">
@@ -327,8 +374,8 @@ IntelSetup:0x533=0x03</pre>
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="takeaways-title">
-      <div class="case-section-heading"><p class="eyebrow">09 / Takeaways</p><h2 id="takeaways-title">What the build demonstrates.</h2></div>
+    <section class="case-section" id="takeaways" aria-labelledby="takeaways-title">
+      <div class="case-section-heading"><p class="eyebrow">10 / Takeaways</p><h2 id="takeaways-title">What the build demonstrates.</h2></div>
       <div class="case-columns">
         <article><h3>VRAM isn't everything</h3><p>Aggregate memory changes what can run; PCIe bandwidth, distributed kernels, and scheduling determine how well it runs. Four Gen3 links are good enough, with a measurable, well-understood cost.</p></article>
         <article><h3>Constraints are the design</h3><p>An old X99, mixed-brand used GPUs, and a C$87 frame were enabling choices, each bringing its own engineering problem: lane allocation, mechanical fit, power distribution. Budget work is where the interesting decisions live.</p></article>

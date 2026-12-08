@@ -492,7 +492,7 @@ code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, m
 .case-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
 .case-stat { background: var(--surface); padding: 20px 24px; }
 .case-stat strong { display: block; font-family: var(--title); font-size: 27px; font-weight: 600; letter-spacing: -.045em; line-height: 1.1; color: var(--accent); }
-.case-stat span { display: block; font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 6px; }
+.case-stat span { display: block; font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 6px; }
 .spec-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: start; margin-top: 26px; }
 .spec-table, .cost-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .spec-table caption, .cost-table caption { text-align: left; font-family: var(--title); font-size: 17px; letter-spacing: -.02em; padding-bottom: 14px; }
@@ -507,7 +507,7 @@ code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, m
 .cost-table:not(.bench-table):not(.longctx-table) td:last-child { text-align: right; font-family: var(--title); letter-spacing: -.02em; color: var(--ink); }
 .cost-table .is-total td { color: var(--ink); font-weight: 600; }
 .cost-table .is-total td:last-child { color: var(--accent); font-size: 16px; }
-.table-note { font-size: 14px; line-height: 1.7; color: var(--muted); margin-top: 10px; max-width: 760px; }
+.table-note { font-size: 15px; line-height: 1.7; color: var(--muted); margin-top: 12px; max-width: 760px; }
 .table-scroll { overflow-x: auto; margin-top: 26px; }
 .table-scroll table { min-width: 520px; }
 .table-scroll .cost-table { margin-top: 0; }
@@ -517,7 +517,7 @@ code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, m
 .bar-chart .chart-sub { font-size: 14px; color: var(--muted); margin: 3px 0 10px; }
 .bar-row { display: grid; grid-template-columns: 195px 1fr 64px; gap: 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
 .bar-row:first-of-type { border-top: 0; }
-.bar-label { font-size: 14px; line-height: 1.45; color: var(--muted); min-width: 0; }
+.bar-label { font-size: 15px; line-height: 1.45; color: var(--muted); min-width: 0; }
 .bar-label strong { display: block; font-weight: 500; color: var(--ink); }
 .bar-track { height: 20px; background: var(--panel); border-radius: 2px; overflow: hidden; }
 /* Bar colours are explicit, not theme variables, so they stay distinct
@@ -526,27 +526,47 @@ code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, m
 .bar-fill { display: block; height: 100%; border-radius: 2px; background: #49b1a8; }
 .bar-fill.is-mine { background: #d9a94e; }
 .bar-value { font-family: var(--title); font-size: 15px; letter-spacing: -.02em; color: var(--ink); text-align: right; }
-.chart-legend { display: flex; gap: 22px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.chart-legend { display: flex; gap: 22px; margin-top: 14px; font-size: 14px; color: var(--muted); }
 .chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend-swatch { width: 10px; height: 10px; border-radius: 2px; background: #49b1a8; }
 .legend-swatch.is-mine { background: #d9a94e; }
 .bios-shot { margin-top: 26px; }
 .bios-shot img { width: 100%; height: auto; }
+.pcie-diagram { margin-top: 14px; }
+.pcie-diagram img { width: 100%; height: auto; }
+.pcie-diagram figcaption { color: var(--muted); font-size: 15px; line-height: 1.65; margin-top: 10px; }
+.diagram-head { margin-top: 34px; }
+.diagram-head .eyebrow { color: var(--accent); font-size: 13px; }
+.diagram-head h3 { font-family: var(--title); font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); margin: 8px 0 10px; }
+.diagram-head .case-caption { margin-top: 0; }
 .bios-card { min-width: 0; }
 .bios-card img { width: 100%; height: auto; }
 .code-block { background: var(--surface-deep); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; margin: 18px 0 0; overflow-x: auto; font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: 14px; line-height: 1.8; color: var(--muted); }
 .code-block .code-prompt { color: var(--accent); }
 .code-block .code-cmd { color: var(--ink); }
 .nvidia-smi-shot, .market-shot { margin-top: 26px; }
+.market-shot .screenshot-link { max-width: 65%; }
 .build-gallery-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; }
 .build-gallery-2 figure { min-width: 0; }
 .build-gallery-2 .screenshot-link { display: block; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #0d0b18; }
 .build-gallery-2 img { width: 100%; height: 440px; object-fit: contain; background: #0d0b18; }
 .build-gallery-2 .spans-two { grid-column: 1 / -1; }
 .build-gallery-2 .spans-two img { height: 520px; }
-.build-gallery-2 figcaption { color: var(--muted); font-size: 14px; line-height: 1.65; margin-top: 10px; }
+.build-gallery-2 figcaption { color: var(--muted); font-size: 15px; line-height: 1.65; margin-top: 10px; }
 .print-gallery { margin-top: 30px; }
 .print-gallery img { aspect-ratio: auto; height: 460px; object-fit: contain; background: #0d0b18; }
+/* kari-ai page nav chips and page-scoped readability overrides. */
+.case-toc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 26px; }
+.case-toc-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-right: 4px; }
+.case-toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+.case-toc a { display: inline-block; font-size: 14px; font-weight: 500; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 6px 13px; }
+.case-toc a:hover { color: var(--accent); border-color: var(--accent); }
+.case-columns-stack { display: grid; gap: 24px; }
+.case-columns-stack h3 { font-size: 18px; letter-spacing: -.025em; margin-bottom: 8px; }
+.case-columns-stack p { font-size: 16px; line-height: 1.8; color: var(--muted); }
+.case-kari .system-preview figcaption { font-size: 15px; }
+.case-kari .decision-panel > .decision-spec { color: var(--muted); }
+.case-kari .case-section { scroll-margin-top: 24px; }
 @media (max-width: 760px) {
   .case-stats { grid-template-columns: 1fr 1fr; }
   .spec-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 22px; }

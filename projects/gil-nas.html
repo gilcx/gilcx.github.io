@@ -33,7 +33,7 @@
           <div><dt>My contribution</dt><dd>System integration, services<br />&amp; hardware extensions</dd></div>
           <div><dt>Type</dt><dd>Personal home lab</dd></div>
           <div><dt>Compute</dt><dd>Raspberry Pi 5</dd></div>
-          <div><dt>Storage</dt><dd>4 × 3 TB WD Red drives</dd></div>
+          <div><dt>Storage</dt><dd>4 x 3 TB WD Red drives</dd></div>
         </dl>
         <ul class="tags" aria-label="Technologies"><li>Linux</li><li>OpenMediaVault</li><li>Docker</li><li>Grafana</li><li>WireGuard</li><li>Pi-hole</li></ul>
         <p class="source-note">Based on <a class="inline-source" href="https://the-diy-life.com/building-a-4-bay-3-5-nas-with-a-raspberry-pi-5-and-3d-printed-enclosure/" target="_blank" rel="noopener noreferrer">Michael Klements’ four-bay NAS design</a>, with my own storage, services, and telemetry additions.</p>
@@ -106,8 +106,8 @@
     <section class="case-section" aria-labelledby="storage-title">
       <div class="case-section-heading"><p class="eyebrow">03 / Storage decisions</p><h2 id="storage-title">Different data. Different priorities.</h2></div>
       <div class="case-duo">
-        <article class="decision-panel"><p class="eyebrow">Documents / Redundancy</p><h3>Mirrored important files.</h3><p>Two 3 TB WD Red drives form a RAID 1 volume. Mirroring prioritizes availability if one drive fails.</p><p class="decision-spec">2 × 3 TB · RAID 1 · raid1_important</p></article>
-        <article class="decision-panel"><p class="eyebrow">Media / Capacity</p><h3>More room for replaceable data.</h3><p>The other two drives form a larger media pool, trading disk redundancy for usable capacity where content can be replaced.</p><p class="decision-spec">2 × 3 TB · Pooled storage · mass_media</p></article>
+        <article class="decision-panel"><p class="eyebrow">Documents / Redundancy</p><h3>Mirrored important files.</h3><p>Two 3 TB WD Red drives form a RAID 1 volume. Mirroring prioritizes availability if one drive fails.</p><p class="decision-spec">2 x 3 TB · RAID 1 · raid1_important</p></article>
+        <article class="decision-panel"><p class="eyebrow">Media / Capacity</p><h3>More room for replaceable data.</h3><p>The other two drives form a larger media pool, trading disk redundancy for usable capacity where content can be replaced.</p><p class="decision-spec">2 x 3 TB · Pooled storage · mass_media</p></article>
       </div>
       <p class="case-caption">The mirrored volume improves availability; a separate backup is still needed for important files.</p>
       <details class="technical-notes">
