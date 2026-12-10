@@ -166,7 +166,7 @@ export default function GilNasPage() {
         </div>
       </section>
 
-      <CaseSection eyebrow="01 / The short version" title="Storage, services, and access: one box." titleId="overview-title">
+      <CaseSection id="overview" eyebrow="01 / Overview" title="Storage, services, and access: one box." titleId="overview-title">
         <CaseColumns
           columns={[
             {
@@ -192,7 +192,7 @@ export default function GilNasPage() {
       </CaseSection>
 
       {/* Build gallery */}
-      <CaseSection eyebrow="02 / Inside the build" title="From printed parts to a working server." titleId="assembly-title">
+      <CaseSection id="assembly" eyebrow="02 / Inside the build" title="From printed parts to a working server." titleId="assembly-title">
         <div className="grid grid-cols-1 gap-6">
           <GalleryFigure
             card={{
@@ -257,7 +257,7 @@ export default function GilNasPage() {
         </div>
       </CaseSection>
 
-      <CaseSection eyebrow="03 / Storage decisions" title="Redundancy for documents. Capacity for media." titleId="storage-title">
+      <CaseSection id="storage" eyebrow="03 / Storage decisions" title="Redundancy for documents. Capacity for media." titleId="storage-title">
         <div className="grid grid-cols-1 gap-6 min-[761px]:grid-cols-2">
           <article className="rounded-[4px] border border-line bg-surface p-[23px] min-[761px]:p-[26px]">
             <Eyebrow className="mb-4 text-sm text-accent">Documents / Redundancy</Eyebrow>
@@ -332,11 +332,123 @@ export default function GilNasPage() {
         </div>
       </CaseSection>
 
-      <CaseSection eyebrow="05 / Build credits" title="Built on a published foundation." titleId="foundation-title">
+      <CaseSection id="gateway" eyebrow="05 / Private gateway" title="One box, a private namespace for the whole lab." titleId="gateway-title">
         <p className="max-w-[880px] text-[18px] leading-[1.8] text-muted">
-          The enclosure STL files and baseline four-bay assembly follow Michael Klements&apos; project for The DIY
-          Life. My work extends that foundation: the storage configuration, software stack, cooling, display
-          housings, and observability described here.
+          Since buying my own domain, GIL-NAS grew from a NAS into a centralized private infrastructure gateway:
+          WireGuard connectivity, split DNS under a private namespace, and hostname-based HTTPS ingress for
+          applications spread across separate physical networks, with no public-facing application endpoints.
+        </p>
+        <CaseColumns
+          className="mt-[26px]"
+          columns={[
+            {
+              title: "VPN & split tunneling",
+              body: "PiVPN and WireGuard connect remote clients and infrastructure nodes across physically separate networks. Split tunneling keeps ordinary internet traffic on the client's normal connection while only private infrastructure traffic rides WireGuard; the same tunnel carries proxied traffic to the remote GPU node.",
+            },
+            {
+              title: "Split DNS & discovery",
+              body: "Pi-hole serves a private namespace beneath my domain, and Windows clients use NRPT rules to send only that namespace to Pi-hole while public resolution stays untouched. A local-only namespace setting stopped unresolved internal queries from leaking to public DNS, and a search suffix enables short-hostname SSH.",
+            },
+            {
+              title: "Centralized HTTPS ingress",
+              body: "I reused OpenMediaVault's existing NGINX as the gateway: hostname virtual hosts, TLS termination, HTTP-to-HTTPS redirection, VPN-scoped access restrictions, forwarded client metadata, WebSocket upgrades, and per-app buffering for long AI requests, validated before every reload.",
+            },
+          ]}
+        />
+        <div className="mt-[26px] overflow-x-auto">
+          <table className="w-full min-w-[520px] border-collapse text-[15px] max-[760px]:min-w-[460px]">
+            <caption className="pb-3.5 text-left font-title text-[17px] tracking-[-0.02em]">
+              Gateway troubleshooting · issue, diagnosis, outcome
+            </caption>
+            <thead>
+              <tr>
+                {["Issue", "Diagnosis", "Outcome"].map((head) => (
+                  <th
+                    key={head}
+                    className="px-2.5 pb-[9px] text-left text-xs font-semibold tracking-[0.1em] text-muted uppercase"
+                  >
+                    {head}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                [
+                  "Internal DNS returned a public forwarding response",
+                  "Unresolved internal record types were forwarded upstream.",
+                  "Internal namespace made local-only; clean private resolution verified.",
+                ],
+                [
+                  "A second Windows client hit a public parking page",
+                  "The DNS suffix alone did not pick the internal resolver.",
+                  "Added a client-specific NRPT rule.",
+                ],
+                [
+                  "A custom hostname reached the NAS management UI",
+                  "NGINX's default virtual host answered unmatched hostnames.",
+                  "Aligned DNS names with the reverse proxy virtual hosts.",
+                ],
+                [
+                  "AI agent API and WebSocket returned 403",
+                  "App host/origin validation did not match the proxied hostname.",
+                  "Configured app trust settings without removing authentication.",
+                ],
+                [
+                  "Observability dashboard unreachable remotely",
+                  "Container environment restricted it to a loopback listener.",
+                  "Corrected the dashboard binding, keeping local destinations.",
+                ],
+              ].map(([issue, diagnosis, outcome]) => (
+                <tr key={issue}>
+                  <td className="border-t border-line px-2.5 py-3 align-top font-medium text-ink">{issue}</td>
+                  <td className="border-t border-line px-2.5 py-3 align-top text-muted">{diagnosis}</td>
+                  <td className="border-t border-line px-2.5 py-3 align-top text-muted">{outcome}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </CaseSection>
+
+      <CaseSection id="integration" eyebrow="06 / Integration & results" title="Services, agents, and one access layer." titleId="integration-title">
+        <CaseColumns
+          columns={[
+            {
+              title: "Services behind the gateway",
+              body: "OpenMediaVault, Pi-hole, Grafana, Jellyfin, Sonarr, Radarr, Prowlarr and qBittorrent each answer on a private hostname over HTTPS. The vLLM model endpoint URL on the GPU node is reachable through the gateway the same way, and the KVWatch dashboard works off internal URLs like kvwatch.internal.gilcx.ca. Not every endpoint was individually audited, and the public write-up intentionally omits other live addresses.",
+            },
+            {
+              title: "AI node over WireGuard",
+              body: "DeepSeek Harness integrates through the proxy with WebSocket support and session-appropriate timeouts; a 403 and failed WebSocket handshake were fixed by aligning the app's trusted hostname with the proxy deployment rather than weakening auth. KVWatch's localhost-only container bind was corrected so the dashboard answers on its device hostname, without restarting the inference workload.",
+            },
+            {
+              title: "Results",
+              body: "A unified private namespace across separate networks, verified private DNS and short-hostname SSH, the NAS web server reused as centralized HTTPS ingress, remote AI and observability with zero public endpoints, and a repeatable onboarding pattern: DNS record, virtual host, app settings, validate, test.",
+            },
+          ]}
+        />
+        <TechnicalNotes summary="Security posture & scope notes">
+          <p>
+            Private access by design: authenticated WireGuard peers, centralized HTTPS termination, VPN-scoped gateway
+            access, and retained application authentication and hostname validation. The design requires no additional
+            public port forwarding, but gateway restrictions do not protect direct backend connections: backend
+            listener scope, host firewall policy and application authentication remain independent controls, and
+            private DNS names are not themselves a security boundary.
+          </p>
+          <p>
+            Open items: WebSocket verification across proxied apps (including Jellyfin), the dedicated KVWatch HTTPS
+            endpoint, backend firewall review, certificate renewal monitoring, an internal service landing page, and
+            backup coverage for VPN, DNS and proxy configuration.
+          </p>
+        </TechnicalNotes>
+      </CaseSection>
+
+      <CaseSection id="credits" eyebrow="07 / Build credits" title="Built on a published foundation." titleId="foundation-title">
+        <p className="max-w-[880px] text-[18px] leading-[1.8] text-muted">
+          The enclosure itself isn&apos;t mine: the case and the basic four-bay assembly follow Michael Klements&apos;
+          build for The DIY Life. What I added on top of that is the rest of the story, the storage layout, the
+          software stack, the cooling, the printed display housings and the monitoring panels described above.
         </p>
         <a
           href={KLEMENTS_URL}

@@ -6,7 +6,7 @@ import { CaseColumns, CaseSection, Eyebrow, TechnicalNotes } from "@/components/
 export const metadata: Metadata = {
   title: "QGDC Website",
   description:
-    "A React and Tailwind website for Queen's Game Development Club, with Sanity content management and Jest and Cypress testing.",
+    "A React and Next.js website styled with Tailwind for Queen's Game Development Club, with Sanity content management and Jest and Cypress testing.",
 };
 
 const PIPELINE = [
@@ -84,7 +84,7 @@ export default function GameDesignClubPage() {
             A showcase for its creators.
           </>
         }
-        intro="I helped build a React website for Queen's Game Development Club, connected student projects to Sanity Studio, and tested the experience so executives could publish without editing code."
+        intro="I helped build a React and Next.js website for Queen's Game Development Club, connected student projects to Sanity Studio, and tested the experience so executives could publish without editing code."
         actions={
           <>
             <a
@@ -107,7 +107,7 @@ export default function GameDesignClubPage() {
             { label: "Built for", value: "Queen's Game Development Club" },
             { label: "Focus", value: "Frontend, content modeling & testing" },
           ],
-          tags: ["React", "JavaScript", "Tailwind CSS", "Sanity", "Google OAuth", "Jest", "Cypress"],
+          tags: ["React", "Next.js", "JavaScript", "Tailwind CSS", "Sanity", "Google OAuth", "Jest", "Cypress"],
           sourceNote: "This case study covers my 2025 contribution. Later club teams continue to evolve the live website.",
         }}
       />
@@ -147,7 +147,7 @@ export default function GameDesignClubPage() {
         </div>
       </section>
 
-      <CaseSection eyebrow="01 / The short version" title="Built for visitors and editors." titleId="overview-title">
+      <CaseSection id="overview" eyebrow="01 / The short version" title="Built for visitors and editors." titleId="overview-title">
         <CaseColumns
           columns={[
             {
@@ -219,7 +219,7 @@ export default function GameDesignClubPage() {
         </TechnicalNotes>
       </CaseSection>
 
-      <CaseSection eyebrow="03 / Experience & quality" title="Usable pages. Tested journeys." titleId="quality-title">
+      <CaseSection id="quality" eyebrow="03 / Experience & quality" title="Usable pages. Tested journeys." titleId="quality-title">
         <CaseColumns
           columns={[
             {
@@ -236,12 +236,11 @@ export default function GameDesignClubPage() {
             },
           ]}
         />
-        <TechnicalNotes summary="See the About page & team directory">
-          <p>
-            The About page combines the club mission with a rotating wireframe logo, while expandable team sections
-            organize the directory. These screenshots document the contributed site design.
-          </p>
-          <GalleryGrid
+        <p className="mt-[19px] max-w-[850px] leading-[1.8] text-muted">
+          The About page combines the club mission with a rotating wireframe logo, while expandable team sections
+          organize the directory. These screenshots document the contributed site design.
+        </p>
+        <GalleryGrid
             shots={[
               {
                 src: "/assets/qgdc-about-page.png",
@@ -260,8 +259,7 @@ export default function GameDesignClubPage() {
                 ariaLabel: "Zoom in: QGDC team directory screenshot",
               },
             ]}
-          />
-        </TechnicalNotes>
+        />
       </CaseSection>
 
       <ProjectEnd next={{ href: "/projects/kvwatch", label: "Explore next / AI infrastructure", title: "KVWatch" }} />

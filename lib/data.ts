@@ -49,6 +49,56 @@ export const toolkit = [
   },
 ] as const;
 
+/** On-this-page tables of contents for project case studies, keyed by route slug.
+ *  Add an entry here to give a project page a sidebar rail; pages without an
+ *  entry simply render the rail without a TOC. */
+export const projectToc: Record<string, { href: string; label: string }[]> = {
+  "kari-ai": [
+    { href: "#overview", label: "Overview" },
+    { href: "#hardware", label: "Hardware & cost" },
+    { href: "#gpu-choice", label: "Why four 3060s" },
+    { href: "#pcie", label: "PCIe & BIOS" },
+    { href: "#p2p", label: "P2P research" },
+    { href: "#gpu-unlock", label: "GPU Unlock" },
+    { href: "#qwen4", label: "Qwen4 serving" },
+    { href: "#benchmarks", label: "Benchmarks" },
+    { href: "#assembly", label: "The build" },
+    { href: "#printing", label: "Printed mounts" },
+    { href: "#takeaways", label: "Takeaways" },
+  ],
+  "gil-nas": [
+    { href: "#overview", label: "Overview" },
+    { href: "#assembly", label: "Inside the build" },
+    { href: "#storage", label: "Storage decisions" },
+    { href: "#monitoring", label: "Observability" },
+    { href: "#gateway", label: "Private gateway" },
+    { href: "#integration", label: "Integration & results" },
+    { href: "#credits", label: "Build credits" },
+  ],
+  kvwatch: [
+    { href: "#overview", label: "In summary" },
+    { href: "#how-it-works", label: "Under the hood" },
+    { href: "#views", label: "In depth" },
+    { href: "#decisions", label: "Engineering decisions" },
+  ],
+  handfluence: [
+    { href: "#overview", label: "The short version" },
+    { href: "#how-it-works", label: "Under the hood" },
+    { href: "#recognition", label: "Recognition & handoff" },
+  ],
+  "arrow-dynamix": [
+    { href: "#overview", label: "The short version" },
+    { href: "#mechanics", label: "Gameplay systems" },
+    { href: "#showcase", label: "From build to players" },
+    { href: "#team", label: "The team" },
+  ],
+  "game-design-club": [
+    { href: "#overview", label: "The short version" },
+    { href: "#publishing", label: "Content architecture" },
+    { href: "#quality", label: "Experience & quality" },
+  ],
+};
+
 export const currentWork = {
   eyebrow: "Currently at Cerio",
   title: ["Software & Systems", "Engineering Intern"],
@@ -66,7 +116,7 @@ export const bareMetal = {
   eyebrow: "02 / Bare-metal depth",
   title: "Down to the PCIe registers.",
   intro:
-    "kari-ai pushes a decade-old consumer platform past its spec: unsupported peer access enabled, every transport benchmarked, and a bandwidth anomaly isolated to a single CPU root port.",
+    "My most recent project, kari-ai, pushes a decade-old X99-A consumer motherboard past its intended limits, using unofficial PCIe bifurcation, splitters, risers, and NVIDIA drivers to unlock GPU performance and experimental P2P communication, so that I can run four RTX 3060s as a single inference platform.",
   stats: [
     {
       value: "+70–74%",
@@ -188,7 +238,7 @@ export const moreWork: Project[] = [
     title: "Queen's Game Dev Club",
     category: "Full-stack development",
     context: "",
-    description: "React · Tailwind · Sanity CMS",
+    description: "React · Next.js · Tailwind · Sanity CMS",
     tags: [],
     cta: "",
   },

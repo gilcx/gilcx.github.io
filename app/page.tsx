@@ -34,7 +34,7 @@ export default function HomePage() {
           <div className="mx-auto w-[calc(100%-96px)] max-w-[1200px] max-[1050px]:w-[calc(100%-64px)] max-[760px]:w-[calc(100%-40px)] max-[380px]:w-[calc(100%-32px)]">
             <main id="main" className="min-w-0">
               {/* ---------- Hero ---------- */}
-              <section aria-labelledby="intro-title" className="grid grid-cols-1 items-center gap-9 py-10 pb-[30px] min-[761px]:grid-cols-[1.45fr_1fr] min-[761px]:gap-[48px] min-[761px]:py-[58px]">
+              <section aria-labelledby="intro-title" className="grid grid-cols-1 items-center gap-9 py-10 pb-6 min-[761px]:grid-cols-[1.45fr_1fr] min-[761px]:gap-[48px] min-[761px]:pt-[58px] min-[761px]:pb-6">
                 <div>
                   <Eyebrow className="text-[13px]">
                     <span aria-hidden="true" className="h-2 w-2 shrink-0 rotate-45 bg-crimson" />
@@ -68,29 +68,31 @@ export default function HomePage() {
                 {/* Current work panel */}
                 <aside
                   aria-label="Current work at a glance"
-                  className="rounded-[5px] border-t-[3px] border-wine bg-charcoal px-6 pt-[25px] pb-5"
+                  className="rounded-[5px] border-t-[3px] border-wine bg-charcoal px-6 pt-4 pb-4"
                 >
-                  <Eyebrow className="text-[13px] text-accent">
+                  <Eyebrow className="text-[14px] text-accent">
                     <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     {currentWork.eyebrow}
                   </Eyebrow>
-                  <h2 className="mt-[18px] mb-2 text-[21px] font-semibold leading-[1.3] tracking-[-0.04em]">
-                    {currentWork.title[0]} <br className="max-[760px]:hidden" />
+                  <h2 className="mt-2.5 mb-2 text-[21px] font-semibold leading-[1.3] tracking-[-0.04em]">
+                    {currentWork.title[0]}{" "}
                     {currentWork.title[1]}
                   </h2>
-                  <p className="pb-[17px] text-[13px] text-muted min-[761px]:pb-[22px]">{currentWork.dates}</p>
-                  {currentWork.focus.map((row) => (
-                    <div key={row.no} className="flex gap-4 border-t border-line py-3 min-[761px]:py-3.5">
-                      <span className="mt-0.5 font-title text-xs text-accent">{row.no}</span>
-                      <div>
-                        <h3 className="mb-1 font-body text-[15px] font-medium">{row.title}</h3>
-                        <p className="text-[13px] text-muted">{row.detail}</p>
+                  <p className="pb-3 text-[14px] text-muted">{currentWork.dates}</p>
+                  <div className="mt-1 grid grid-cols-1 gap-0 min-[761px]:grid-cols-2 min-[761px]:gap-x-5">
+                    {currentWork.focus.map((row) => (
+                      <div key={row.no} className="border-t border-line py-2">
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-title text-[12px] text-accent">{row.no}</span>
+                          <h3 className="text-[14px] font-semibold leading-tight">{row.title}</h3>
+                        </div>
+                        <p className="mt-0.5 text-[12px] leading-tight text-muted">{row.detail}</p>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                   <Link
                     href="#experience"
-                    className="flex items-center justify-between border-t border-line pt-4 text-[12px] text-gold hover:text-white min-[761px]:text-[13px]"
+                    className="flex items-center justify-between border-t border-line pt-3 text-[13px] text-gold hover:text-white min-[761px]:text-[14px]"
                   >
                     More about my experience <span aria-hidden="true">↗</span>
                   </Link>
@@ -98,27 +100,27 @@ export default function HomePage() {
               </section>
 
               {/* ---------- Highlights ---------- */}
-              <div aria-label="Career highlights" className="grid grid-cols-1 gap-0 border-y border-line py-6 max-[760px]:grid-cols-1 max-[760px]:py-0">
+              <div aria-label="Career highlights" className="grid grid-cols-1 gap-0 border-y border-line py-6 max-[760px]:grid-cols-1 max-[760px]:py-0 min-[761px]:grid-cols-3">
                 {highlights.map((item, i) => (
                   <div
                     key={item.label}
-                    className={`flex flex-col gap-1 px-0 py-[17px] ${
-                      i > 0 ? "border-t border-line max-[760px]:border-t min-[761px]:border-t-0 min-[761px]:border-l min-[761px]:px-[22px] min-[761px]:py-0" : ""
+                    className={`flex flex-col gap-1 px-0 py-[17px] min-[761px]:py-0 ${
+                      i > 0 ? "border-t border-line max-[760px]:border-t min-[761px]:border-t-0 min-[761px]:border-l min-[761px]:px-[22px]" : ""
                     }`}
                   >
-                    <span className="text-[17px] tracking-[0.12em] text-muted uppercase">{item.label}</span>
-                    <strong className="font-title text-[25px] font-medium tracking-[-0.035em]">{item.strong}</strong>
-                    <span className="text-[20px] text-muted max-[760px]:text-sm">{item.note}</span>
+                    <span className="text-[12px] tracking-[0.12em] text-muted uppercase">{item.label}</span>
+                    <strong className="font-title text-[17px] font-medium tracking-[-0.035em]">{item.strong}</strong>
+                    <span className="text-[14px] text-muted">{item.note}</span>
                   </div>
                 ))}
               </div>
 
               {/* ---------- Projects ---------- */}
-              <section id="projects" aria-labelledby="projects-title" className="scroll-mt-4 pt-[42px] min-[761px]:pt-16">
+              <section id="projects" aria-labelledby="projects-title" className="scroll-mt-4 pt-6">
                 <div className="mb-[23px] flex flex-col items-start gap-[15px] min-[761px]:mb-7 min-[761px]:flex-row min-[761px]:items-end min-[761px]:justify-between min-[761px]:gap-[30px]">
                   <div>
-                    <Eyebrow className="mb-[11px] text-[1.67rem] text-accent">01 / Selected work</Eyebrow>
-                    <h2 id="projects-title" className="text-[29px] tracking-[-0.05em] min-[761px]:text-[32px]">
+                    <Eyebrow className="mb-[11px] text-[25.72px] text-accent">01 / Selected work</Eyebrow>
+                    <h2 id="projects-title" className="text-[28px] tracking-[-0.05em] min-[761px]:text-[31px]">
                       Built to solve real problems.
                     </h2>
                   </div>
@@ -187,27 +189,35 @@ export default function HomePage() {
                 className="scroll-mt-4 pt-[42px] min-[761px]:pt-16"
               >
                 <div className="mb-[26px]">
-                  <Eyebrow className="mb-[11px] text-[1.67rem] text-accent">{bareMetal.eyebrow}</Eyebrow>
+                  <Eyebrow className="mb-[11px] text-[25.72px] text-accent">{bareMetal.eyebrow}</Eyebrow>
                   <h2
                     id="depth-title"
-                    className="max-w-[560px] text-[29px] tracking-[-0.05em] min-[761px]:text-[32px]"
+                    className="max-w-[560px] text-[28px] tracking-[-0.05em] min-[761px]:text-[31px]"
                   >
                     {bareMetal.title}
                   </h2>
-                  <p className="mt-3 max-w-[640px] text-base leading-[1.75] text-muted">{bareMetal.intro}</p>
+                  <p className="mt-3 max-w-[640px] text-base leading-[1.75] text-muted">
+                    {bareMetal.intro}{" "}
+                    <Link
+                      href="/projects/kari-ai"
+                      className="rounded-[3px] bg-accent/10 px-1.5 py-0.5 font-semibold text-accent underline decoration-accent/60 underline-offset-4 hover:bg-accent/20 hover:text-white"
+                    >
+                      Read more about it here <span aria-hidden="true">↗</span>
+                    </Link>
+                  </p>
                 </div>
                 <div className="rounded-[5px] border-t-[3px] border-wine bg-charcoal px-6 pt-[26px] pb-[28px] min-[761px]:px-[34px] min-[761px]:pt-[30px]">
                   <div className="grid grid-cols-2 gap-x-6 gap-y-[22px] min-[761px]:grid-cols-4 min-[761px]:gap-x-8">
                     {bareMetal.stats.map((stat) => (
                       <div key={stat.label}>
                         <p
-                          className={`font-title text-[24px] leading-[1.15] tracking-[-0.03em] min-[761px]:text-[27px] ${
+                          className={`font-title text-[27px] font-semibold leading-[1.1] tracking-[-0.045em] ${
                             "tone" in stat && stat.tone === "crimson" ? "text-crimson" : "text-gold"
                           }`}
                         >
                           {stat.value}
                         </p>
-                        <p className="mt-2 text-[12px] leading-[1.55] text-muted">{stat.label}</p>
+                        <p className="mt-1.5 text-[15px] leading-[1.5] text-muted">{stat.label}</p>
                       </div>
                     ))}
                   </div>
@@ -226,8 +236,8 @@ export default function HomePage() {
                 className="scroll-mt-4 pt-[42px] pb-10 min-[761px]:pt-16 min-[761px]:pb-[60px]"
               >
                 <div className="mb-7">
-                  <Eyebrow className="mb-[11px] text-[1.67rem] text-accent">03 / Experience</Eyebrow>
-                  <h2 id="experience-title" className="text-[29px] tracking-[-0.05em] min-[761px]:text-[32px]">
+                  <Eyebrow className="mb-[11px] text-[25.72px] text-accent">03 / Experience</Eyebrow>
+                  <h2 id="experience-title" className="text-[28px] tracking-[-0.05em] min-[761px]:text-[31px]">
                     A systems-first perspective.
                   </h2>
                 </div>
@@ -269,11 +279,11 @@ export default function HomePage() {
                 className="mb-10 grid grid-cols-1 items-center gap-[26px] rounded-[5px] border border-line border-l-[3px] border-l-wine bg-surface p-[26px] min-[761px]:mb-[60px] min-[761px]:grid-cols-[1.5fr_1fr] min-[761px]:gap-8 min-[761px]:p-[34px]"
               >
                 <div>
-                  <Eyebrow className="mb-[22px] text-[1.67rem] text-accent">04 / Education</Eyebrow>
+                  <Eyebrow className="mb-[22px] text-[25.72px] text-accent">04 / Education</Eyebrow>
                   <p className="mb-2.5 text-base font-medium">{education.school}</p>
                   <h2
                     id="education-title"
-                    className="max-w-[520px] text-[27px] leading-[1.25] tracking-[-0.04em] min-[761px]:text-[30px]"
+                    className="max-w-[520px] text-[26px] leading-[1.25] tracking-[-0.04em] min-[761px]:text-[29px]"
                   >
                     {education.degree} <span className="text-accent">{education.degreeAccent}</span>
                   </h2>
@@ -305,8 +315,8 @@ export default function HomePage() {
                 className="flex flex-col items-start gap-[25px] border-t border-line pt-[30px] pb-[30px] min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-between min-[761px]:gap-[30px] min-[761px]:pt-10 min-[761px]:pb-12"
               >
                 <div>
-                  <Eyebrow className="mb-3 text-[1.67rem] text-accent">05 / Let&apos;s connect</Eyebrow>
-                  <h2 id="contact-title" className="text-[29px] tracking-[-0.05em] min-[761px]:text-[32px]">
+                  <Eyebrow className="mb-3 text-[25.72px] text-accent">05 / Let&apos;s connect</Eyebrow>
+                  <h2 id="contact-title" className="text-[28px] tracking-[-0.05em] min-[761px]:text-[31px]">
                     Have something in mind?
                   </h2>
                   <p className="mt-3 text-base text-muted">

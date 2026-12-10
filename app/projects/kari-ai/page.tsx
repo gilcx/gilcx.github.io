@@ -20,20 +20,6 @@ const STATS = [
   { value: "12 / 12", label: "Directional PCIe P2P links enabled (experimental)", gold: false },
 ];
 
-const TOC = [
-  { href: "#overview", label: "Overview" },
-  { href: "#hardware", label: "Hardware & cost" },
-  { href: "#gpu-choice", label: "Why four 3060s" },
-  { href: "#pcie", label: "PCIe & BIOS" },
-  { href: "#p2p", label: "P2P research" },
-  { href: "#gpu-unlock", label: "GPU Unlock" },
-  { href: "#qwen4", label: "Qwen4 serving" },
-  { href: "#benchmarks", label: "Benchmarks" },
-  { href: "#build", label: "The build" },
-  { href: "#printing", label: "Printed mounts" },
-  { href: "#takeaways", label: "Takeaways" },
-];
-
 const LEDGER = [
   { label: "4 x RTX 3060 12GB (used)", value: "$1,210" },
   { label: "X99 motherboard + i7-5960X", value: "$182" },
@@ -398,23 +384,6 @@ export default function KariAiPage() {
         ))}
       </div>
 
-      {/* On-this-page chips */}
-      <nav aria-label="Sections on this page" className="flex flex-wrap items-center gap-x-3 gap-y-2.5 pt-[26px]">
-        <span className="mr-1 text-xs font-semibold tracking-[0.12em] text-muted uppercase">On this page</span>
-        <ol className="flex flex-wrap gap-2">
-          {TOC.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="inline-block rounded-[3px] border border-line bg-surface px-[13px] py-1.5 text-sm font-medium text-muted hover:border-accent hover:text-accent"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
       {/* The machine */}
       <section
         id="build"
@@ -464,7 +433,7 @@ export default function KariAiPage() {
               body: "A used X99 platform with four RTX 3060s, hidden-UEFI bifurcation, 3D-printed mounts, and a Linux + Docker stack. On top of that: GPU firmware experiments, a PCIe P2P investigation with custom CUDA and NCCL benchmarks, and a custom vLLM scheduler for KV-cache observability.",
             },
             {
-              title: "Where it runs now",
+              title: "What it's running now",
               body: "Qwen4-35B-A3B (GPTQ-INT4 experts, FP8 KV cache, native MTP, TP4 + expert parallelism) at up to 458,752 tokens of context per request. Six concurrent agent requests have run against it with 363.6K combined active context, including the migration that built this very site.",
             },
           ]}
@@ -576,12 +545,10 @@ export default function KariAiPage() {
           adapter and Gen4 risers.
         </p>
         <p className={CAPTION}>
-          Read the diagram against the photo and the whole PCIe story is one glance: the tinted rectangles are the four
-          full-length sockets, marked with what actually plugs into them, and each colored ribbon is one socket&apos;s
-          lanes leaving the board, labeled with its link width, generation, and one-way bandwidth. The middle wire is
-          the interesting one: it carries a full x16 into the passive splitter card and leaves as two independent x8
-          links, which is why GPU 1 and GPU 2 ride risers out in the frame. Forty lanes out, forty lanes accounted for:
-          sixteen, eight, eight, eight.
+          Below there&apos;s a diagram illustrating how everything is wired up and connected. Each colored PCIe
+          socket connects to its respective GPUs, except PCIEX16_3, whose port is populated by a splitter that turns
+          it from x16 into x8x8 so two GPUs can plug into it, provided the BIOS setting has been configured to
+          bifurcate (more on this below).
         </p>
         <div className="mt-[34px]">
           <p className="text-sm font-semibold uppercase tracking-[0.13em] text-accent">Kari-ai · PCIe topology</p>
@@ -604,8 +571,8 @@ export default function KariAiPage() {
           </figcaption>
         </figure>
         <p className="mt-3 max-w-[760px] text-[15px] leading-[1.7] text-muted">
-          PCIEX16_2 stays unused on purpose: it hangs off the chipset at Gen2 x4 rather than the CPU&apos;s lanes, far
-          too slow for a GPU.
+          PCIEX16_2 is used to connect a PCIe-to-M.2 adapter, which is where my 1TB NVMe drive connects: it handles
+          boot and hosts the OS and most of the files in use.
         </p>
         <p className={CAPTION}>
           The catch: a splitter only enumerates as two devices if the UEFI tells that root port to bifurcate, and this
@@ -1043,6 +1010,10 @@ export default function KariAiPage() {
           benchmarked with HyperQwen&apos;s C1/C2/C4/C8 cohorts (aggregate end-to-end output tokens per second) at a
           100W per-GPU power cap. Throughput runs, not a controlled energy study: no joules were metered.
         </p>
+        <p className="mt-3 max-w-[880px] text-[15px] leading-[1.7] text-muted">
+          Note: these benchmarks were recorded on my previous LLM stack, HyperQwen with Qwen3.8-27B. Qwen4 benchmarks
+          are pending until I find a quant and setup I am satisfied with.
+        </p>
         <div className="mt-[26px] overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse text-[15px] max-[760px]:min-w-[460px]">
             <caption className="pb-3.5 text-left font-title text-[17px] tracking-[-0.02em]">
@@ -1223,6 +1194,18 @@ export default function KariAiPage() {
             buttonClassName={GALLERY_BUTTON}
             captionClassName="text-center"
           />
+          <Shot
+            figureClassName="min-w-0 min-[761px]:col-span-2"
+            src="/assets/ai-server-nvidia-smi.png"
+            alt="Terminal output of nvidia-smi listing four NVIDIA GeForce RTX 3060 GPUs detected after the build was assembled, with a vLLM worker process on each card"
+            width={749}
+            height={574}
+            caption="First light after assembly: nvidia-smi enumerates all four RTX 3060s, each hosting a vLLM tensor-parallel worker."
+            ariaLabel="Zoom in: screenshot of nvidia-smi output showing four detected RTX 3060 GPUs"
+            imgClassName={GALLERY_IMG}
+            buttonClassName={GALLERY_BUTTON}
+            captionClassName="text-center"
+          />
         </div>
       </CaseSection>
 
@@ -1308,10 +1291,11 @@ export default function KariAiPage() {
           </p>
         </TechnicalNotes>
         <p className={CAPTION}>
-          kari-ai started as a memory problem and became an exercise in the full stack (UEFI and PCIe diagnostics,
-          kernel-module and firmware experimentation, mechanical design and 3D printing, Linux administration,
-          containerized AI serving, collective-communication analysis, performance engineering), ending in a private,
-          long-context inference endpoint that autonomous coding agents can use every day.
+          kari-ai started as a personal project: my own local AI server for running LLMs and other ML workloads,
+          for fun and experimentation. I initially targeted V100 16GB or 32GB cards with SXM-to-PCIe converters,
+          then considered RTX 3090s or modded 20GB 3080s, and in the end settled on four RTX 3060s, both as a
+          challenge and to see how they would hold up against those other popular configurations. So far I am
+          satisfied with my results, its performance, and its versatility.
         </p>
         <p className="mt-6 max-w-[880px] border-l-2 border-gold pl-5 text-[18px] leading-[1.8] text-ink">
           The P2P experiment was a successful engineering investigation even though P2P itself was not selected for

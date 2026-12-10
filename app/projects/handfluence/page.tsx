@@ -169,7 +169,7 @@ export default function HandfluencePage() {
       </section>
 
       {/* ---------- 01 / The short version ---------- */}
-      <section aria-labelledby="overview-title" className="border-b border-line py-8 min-[761px]:py-[42px]">
+      <section id="overview" aria-labelledby="overview-title" className="border-b border-line py-8 min-[761px]:py-[42px]">
         <div className="mb-6 flex flex-col gap-2.5 min-[761px]:flex-row min-[761px]:items-baseline min-[761px]:gap-[25px]">
           <p className="shrink-0 text-lg font-semibold uppercase tracking-[0.13em] text-accent">
             01 / The short version

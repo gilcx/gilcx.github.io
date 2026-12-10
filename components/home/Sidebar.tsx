@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { sideNav, site, toolkit } from "@/lib/data";
 
@@ -12,30 +11,17 @@ export function Sidebar() {
       <Link
         href="/"
         aria-label="Christopher Gil Icaza, home"
-        className="flex items-center gap-[13px] text-[21px] font-semibold tracking-[-0.02em]"
+        className="flex items-center gap-[13px] text-[18px] font-semibold tracking-[-0.02em]"
       >
-        <span
-          aria-hidden="true"
-          className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-[3px] bg-wine"
-        >
-          <Image
-            src="/brand/sona-logo.webp"
-            alt=""
-            width={1783}
-            height={2017}
-            priority
-            className="h-[70px] w-[70px] object-contain"
-          />
-        </span>
         <span>
           {site.name}
-          <small className="mt-[3px] block text-[17px] font-normal tracking-normal text-muted">
+          <small className="mt-[3px] block text-[15px] font-normal tracking-normal text-muted">
             Systems &amp; AI
           </small>
         </span>
       </Link>
 
-      <p className="mt-6 flex items-center gap-2.5 rounded-full border border-line bg-surface px-[13px] py-[9px] text-[17px] text-muted">
+      <p className="mt-6 flex items-center gap-2.5 rounded-full border border-line bg-surface px-[13px] py-[9px] text-[15px] text-muted">
         <span
           aria-hidden="true"
           className="h-[7px] w-[7px] shrink-0 rounded-full bg-gold shadow-[0_0_8px_#d9a94e66]"
@@ -51,9 +37,9 @@ export function Sidebar() {
           <Link
             key={item.href}
             href={item.href}
-            className="flex items-center gap-3 py-1.5 text-[20px] font-medium text-muted hover:text-accent"
+            className="flex items-center gap-3 py-1.5 text-[18px] font-medium text-muted hover:text-accent"
           >
-            <span aria-hidden="true" className="text-[15px] tracking-[0.1em] opacity-65">
+            <span aria-hidden="true" className="text-[13px] tracking-[0.1em] opacity-65">
               {item.no}
             </span>
             {item.label}
@@ -67,15 +53,15 @@ export function Sidebar() {
       >
         {toolkit.map((group) => (
           <div key={group.title}>
-            <dt className="mb-[5px] text-[15px] font-semibold tracking-[0.13em] text-accent uppercase">
+            <dt className="mb-[5px] text-[11px] font-semibold tracking-[0.13em] text-accent uppercase">
               {group.title}
             </dt>
-            <dd className="text-[17.5px] leading-[1.7] text-muted">{group.items}</dd>
+            <dd className="text-[13px] leading-[1.7] text-muted">{group.items}</dd>
           </div>
         ))}
       </dl>
 
-      <div className="grid gap-2 pt-4 text-[17.5px] min-[981px]:pt-6">
+      <div className="grid gap-2 pt-4 text-[13px] min-[981px]:pt-6">
         <a href={`mailto:${site.email}`} className="text-muted hover:text-accent">
           {site.email}
         </a>

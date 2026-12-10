@@ -157,7 +157,7 @@ export default function KvWatchPage() {
         </div>
       </section>
 
-      <CaseSection eyebrow="01 / In summary" title="What utilization hides." titleId="overview-title">
+      <CaseSection id="overview" eyebrow="01 / In summary" title="What utilization hides." titleId="overview-title">
         <CaseColumns
           columns={[
             {
@@ -234,7 +234,7 @@ export default function KvWatchPage() {
         </TechnicalNotes>
       </CaseSection>
 
-      <CaseSection eyebrow="03 / In depth" title="From fleet pulse to single request." titleId="views-title">
+      <CaseSection id="views" eyebrow="03 / In depth" title="From fleet pulse to single request." titleId="views-title">
         <CaseColumns
           columns={[
             {
@@ -308,6 +308,7 @@ export default function KvWatchPage() {
       </CaseSection>
 
       <CaseSection
+        id="decisions"
         eyebrow="04 / Engineering decisions"
         title="Built for changing conditions."
         titleId="engineering-title"

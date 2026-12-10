@@ -120,7 +120,7 @@ export default function ArrowDynamixPage() {
         </figure>
       </section>
 
-      <CaseSection eyebrow="01 / The short version" title="A bow that does more than shoot." titleId="overview-title">
+      <CaseSection id="overview" eyebrow="01 / The short version" title="A bow that does more than shoot." titleId="overview-title">
         <CaseColumns
           columns={[
             {
@@ -139,7 +139,7 @@ export default function ArrowDynamixPage() {
         />
       </CaseSection>
 
-      <CaseSection eyebrow="02 / Gameplay systems" title="Movement meets experimentation." titleId="mechanics-title">
+      <CaseSection id="mechanics" eyebrow="02 / Gameplay systems" title="Movement meets experimentation." titleId="mechanics-title">
         <CaseColumns
           columns={[
             {
@@ -200,7 +200,7 @@ export default function ArrowDynamixPage() {
       </CaseSection>
 
       {/* Showcase recognition */}
-      <section aria-labelledby="showcase-title" className="scroll-mt-6 border-b border-line py-8 min-[761px]:py-[42px]">
+      <section id="showcase" aria-labelledby="showcase-title" className="scroll-mt-6 border-b border-line py-8 min-[761px]:py-[42px]">
         <div className="grid grid-cols-1 items-start gap-[26px] min-[761px]:grid-cols-[1.2fr_1fr] min-[761px]:gap-[30px]">
           <div className="min-w-0">
             <Eyebrow className="mb-4 text-lg text-accent">03 / From build to players</Eyebrow>
@@ -297,7 +297,7 @@ export default function ArrowDynamixPage() {
         </div>
       </section>
 
-      <CaseSection eyebrow="04 / The team" title="Built together." titleId="team-title">
+      <CaseSection id="team" eyebrow="04 / The team" title="Built together." titleId="team-title">
         <p className="mt-5 max-w-[880px] text-[18px] leading-[1.8] text-muted">
           Developed with <strong className="font-semibold text-ink">Craig Tylman, Xavier Awadalla, and Sungmoon Choi.</strong>{" "}
           My work spanned gameplay development, marketing, and presentation.
