@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -60,6 +61,19 @@ export function ProjectRail() {
         aria-label="Christopher Gil Icaza, home"
         className="flex items-center gap-3 text-[15px] font-semibold tracking-[-0.02em]"
       >
+        <span
+          aria-hidden="true"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-[3px] bg-wine"
+        >
+          <Image
+            src="/brand/sona-logo.webp"
+            alt=""
+            width={1783}
+            height={2017}
+            priority
+            className="h-[52px] w-[52px] object-contain"
+          />
+        </span>
         <span>
           {site.name}
           <small className="mt-0.5 block text-[12px] font-normal tracking-normal text-muted">

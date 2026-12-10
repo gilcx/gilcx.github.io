@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/data";
 import { WRAP } from "@/lib/ui";
@@ -13,6 +14,19 @@ export function ProjectHeader() {
         aria-label="Christopher Gil Icaza, home"
         className="flex items-center gap-[13px] text-sm font-semibold tracking-[-0.02em]"
       >
+        <span
+          aria-hidden="true"
+          className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-[3px] bg-wine"
+        >
+          <Image
+            src="/brand/sona-logo.webp"
+            alt=""
+            width={1783}
+            height={2017}
+            priority
+            className="h-[70px] w-[70px] object-contain"
+          />
+        </span>
         <span className="max-[760px]:hidden">{site.name}</span>
       </Link>
       <nav aria-label="Main navigation" className="flex gap-[23px] text-xs font-medium min-[761px]:gap-[34px] min-[761px]:text-sm">
