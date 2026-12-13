@@ -54,16 +54,13 @@ export const toolkit = [
  *  entry simply render the rail without a TOC. */
 export const projectToc: Record<string, { href: string; label: string }[]> = {
   "kari-ai": [
-    { href: "#overview", label: "Overview" },
-    { href: "#hardware", label: "Hardware & cost" },
-    { href: "#gpu-choice", label: "Why four 3060s" },
-    { href: "#pcie", label: "PCIe & BIOS" },
-    { href: "#p2p", label: "P2P research" },
+    { href: "#overview", label: "What it runs" },
+    { href: "#hardware", label: "Why four cards" },
+    { href: "#build", label: "Making it fit" },
+    { href: "#p2p", label: "The GPU experiment" },
     { href: "#gpu-unlock", label: "GPU Unlock" },
-    { href: "#qwen4", label: "Qwen4 serving" },
+    { href: "#qwen4", label: "Serving setup" },
     { href: "#benchmarks", label: "Benchmarks" },
-    { href: "#assembly", label: "The build" },
-    { href: "#printing", label: "Printed mounts" },
     { href: "#takeaways", label: "Takeaways" },
   ],
   "gil-nas": [
