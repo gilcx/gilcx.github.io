@@ -76,10 +76,15 @@ export const projectToc: Record<string, { href: string; label: string }[]> = {
     { href: "#credits", label: "Build credits" },
   ],
   kvwatch: [
-    { href: "#overview", label: "In summary" },
-    { href: "#how-it-works", label: "Under the hood" },
-    { href: "#views", label: "In depth" },
-    { href: "#decisions", label: "Engineering decisions" },
+    { href: "#overview", label: "The repeated prompt" },
+    { href: "#views", label: "Prompts into responses" },
+    { href: "#vram", label: "Where did my VRAM go?" },
+    { href: "#queue", label: "Ten requests" },
+    { href: "#speculative", label: "Speculative decoding" },
+    { href: "#how-it-works", label: "How I built it" },
+    { href: "#v2", label: "The V2 rewrite" },
+    { href: "#decisions", label: "Trade-offs" },
+    { href: "#try", label: "Try KVWatch" },
   ],
   handfluence: [
     { href: "#overview", label: "The short version" },
@@ -195,12 +200,12 @@ export const featuredProjects: Project[] = [
   {
     slug: "kvwatch",
     title: "KVWatch",
-    category: "Observability / Internal tool",
+    category: "LLM Infrastructure / Open Source",
     context: "Cerio",
     description:
-      "From live inference metrics to individual requests. Three focused views connect latency, throughput, GPU memory, and request-level KV-cache usage.",
-    tags: ["Python", "vLLM", "NVML", "Prometheus"],
-    cta: "Explore the system",
+      "Your GPUs look full. Can you fit another request? See where vLLM puts GPU memory, how fast it reads prompts, and how much work the cache saves.",
+    tags: ["Go", "React", "TypeScript", "Python", "vLLM"],
+    cta: "Explore the dashboard",
   },
 ];
 
@@ -251,8 +256,8 @@ export const moreWorkThumbs: Record<ProjectSlug, { src: string; alt: string }> =
     alt: "The kari-ai open frame with RTX 3060 GPUs held by yellow 3D-printed supports",
   },
   kvwatch: {
-    src: "/assets/kvwatch-overview.png",
-    alt: "KVWatch overview dashboard",
+    src: "/assets/kvwatch-v2-overview.png",
+    alt: "KVWatch overview dashboard on four RTX 3060 GPUs",
   },
   handfluence: {
     src: "/assets/handfluence-name-prediction.png",

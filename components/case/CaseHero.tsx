@@ -38,7 +38,8 @@ export function CaseHero({ eyebrow, title, titleAccent = ".", subtitle, intro, a
         {actions && <div className="mt-6 flex flex-wrap items-center gap-[25px]">{actions}</div>}
       </div>
 
-      <aside aria-label="Project at a glance" className="border-t border-line pt-[19px]">
+      {(meta.pairs.length > 0 || meta.tags.length > 0 || meta.sourceNote) && (
+        <aside aria-label="Project at a glance" className="border-t border-line pt-[19px]">
         <dl className="grid grid-cols-2 gap-x-3.5 gap-y-5">
           {meta.pairs.map((pair) => (
             <div key={pair.label}>
@@ -47,22 +48,25 @@ export function CaseHero({ eyebrow, title, titleAccent = ".", subtitle, intro, a
             </div>
           ))}
         </dl>
-        <ul aria-label="Technologies" className="mt-[23px] flex flex-wrap gap-1.5 border-t border-line pt-[18px]">
-          {meta.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-[3px] bg-[#221d44] px-[9px] py-1 text-sm font-medium leading-[1.5] text-[#b3a9d6]"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
+        {meta.tags.length > 0 && (
+          <ul aria-label="Technologies" className="mt-[23px] flex flex-wrap gap-1.5 border-t border-line pt-[18px]">
+            {meta.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-[3px] bg-[#221d44] px-[9px] py-1 text-sm font-medium leading-[1.5] text-[#b3a9d6]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
         {meta.sourceNote && (
           <p className="mt-[17px] text-[15px] leading-[1.65] text-muted [&_strong]:font-medium [&_strong]:text-ink">
             {meta.sourceNote}
           </p>
         )}
-      </aside>
+        </aside>
+      )}
     </header>
   );
 }

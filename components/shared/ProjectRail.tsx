@@ -54,6 +54,24 @@ export function ProjectRail() {
     };
   }, [slug]);
 
+  /** One TOC entry, reused by the collapsible mobile menu and the desktop grid. */
+  const tocLink = (item: { href: string; label: string }) => {
+    const id = item.href.slice(1);
+    const isActive = active === id;
+    return (
+      <a
+        key={item.href}
+        href={item.href}
+        aria-current={isActive ? "true" : undefined}
+        className={`rounded-[3px] border px-3 py-1.5 text-[13px] font-medium min-[981px]:rounded-none min-[981px]:border-y-0 min-[981px]:border-r-0 min-[981px]:border-l-2 min-[981px]:px-0 min-[981px]:pl-3 ${
+          isActive ? "border-accent text-accent" : "border-line text-muted hover:border-accent hover:text-accent"
+        }`}
+      >
+        {item.label}
+      </a>
+    );
+  };
+
   return (
     <aside className="flex flex-col border-b border-line px-6 pt-6 pb-5 min-[981px]:sticky min-[981px]:top-0 min-[981px]:h-screen min-[981px]:overflow-auto min-[981px]:border-r min-[981px]:border-b-0 min-[981px]:px-7 min-[981px]:pt-10 min-[981px]:pb-7">
       <Link
@@ -83,32 +101,29 @@ export function ProjectRail() {
       </Link>
 
       {toc.length > 0 && (
-        <nav
-          aria-label="On this page"
-          className="mt-6 flex flex-wrap gap-2 min-[981px]:mt-10 min-[981px]:grid min-[981px]:gap-1"
-        >
-          <p className="mb-0 w-full text-[11px] font-semibold tracking-[0.13em] text-muted uppercase min-[981px]:mb-3">
-            On this page
-          </p>
-          {toc.map((item) => {
-            const id = item.href.slice(1);
-            const isActive = active === id;
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "true" : undefined}
-                className={`rounded-[3px] border px-3 py-1.5 text-[13px] font-medium min-[981px]:rounded-none min-[981px]:border-y-0 min-[981px]:border-r-0 min-[981px]:border-l-2 min-[981px]:px-0 min-[981px]:pl-3 ${
-                  isActive
-                    ? "border-accent text-accent"
-                    : "border-line text-muted hover:border-accent hover:text-accent"
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
+        <>
+          {/* Phones: the TOC collapses into one line so the case study starts higher. */}
+          <details className="group mt-6 min-[981px]:hidden">
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-[11px] font-semibold tracking-[0.13em] text-muted uppercase [&::-webkit-details-marker]:hidden">
+              On this page
+              <span aria-hidden="true" className="text-[9px] transition-transform group-open:rotate-180">
+                ▼
+              </span>
+            </summary>
+            <nav aria-label="On this page" className="mt-3 flex flex-wrap gap-2">
+              {toc.map((item) => tocLink(item))}
+            </nav>
+          </details>
+          <nav
+            aria-label="On this page"
+            className="hidden min-[981px]:mt-10 min-[981px]:grid min-[981px]:gap-1"
+          >
+            <p className="mb-3 text-[11px] font-semibold tracking-[0.13em] text-muted uppercase">
+              On this page
+            </p>
+            {toc.map((item) => tocLink(item))}
+          </nav>
+        </>
       )}
 
       <nav
