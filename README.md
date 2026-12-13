@@ -1,6 +1,6 @@
 # gilcx-portfolio-next
 
-Modern port of the [gilcx.github.io](https://gilcx.github.io) portfolio site.
+Modern port of the [gilcx.ca](https://gilcx.ca) portfolio site.
 
 ## Stack
 
