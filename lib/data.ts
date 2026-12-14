@@ -42,11 +42,25 @@ export const highlights = [
   { strong: "Teaching award", note: "Queen's Excellence in Teaching Assistance Award, 2025" },
 ] as const;
 
-/** Compact toolkit at the bottom of the desktop rail. */
+/** Compact toolkit at the bottom of the desktop rail: a summary of the tools
+ *  used across the projects and experience, not an exhaustive skills matrix. */
 export const toolkit = [
-  { title: "Inference", items: "vLLM, SGLang, LiteLLM" },
-  { title: "GPU systems", items: "CUDA, NCCL, PCIe" },
-  { title: "Monitoring", items: "Prometheus, Grafana" },
+  {
+    title: "AI Agents & GPUs",
+    items: "vLLM, SGLang, LiteLLM, NCCL, CUDA, RAG, MCP",
+  },
+  {
+    title: "Systems & Infra",
+    items: "Linux, Docker, Caddy, Git, NVML/DCGM, Prometheus, Grafana",
+  },
+  {
+    title: "Networking",
+    items: "TCP/IP, VPNs, Nginx, Reverse Proxy, REST APIs",
+  },
+  {
+    title: "Languages",
+    items: "Python, Bash, C/C++, JavaScript, SQL, Go",
+  },
 ] as const;
 
 /** On-this-page tables of contents for project case studies, keyed by route slug.
