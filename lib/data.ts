@@ -224,6 +224,12 @@ export const experience = [
       { course: "CISC102", name: "Discrete Math", dates: "Sept 2026–Dec 2026" },
     ],
     note: "Queen's Excellence in Teaching Assistance Award · 2025",
+    awardImage: {
+      src: "/assets/ta-award-certificate.jpg",
+      alt: "Framed 2025 Queen's School of Computing Teaching Assistant Award certificate presented to Christopher Gil Icaza",
+      width: 1600,
+      height: 1272,
+    },
   },
 ] as const;
 

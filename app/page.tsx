@@ -4,6 +4,7 @@ import { Sidebar } from "@/components/home/Sidebar";
 import { ProjectCard, WideProjectCard, AiVisual, KvVisual } from "@/components/home/ProjectCard";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SkipLink } from "@/components/shared/SkipLink";
+import { ZoomImage } from "@/components/shared/ZoomImage";
 import {
   currentWork,
   education,
@@ -224,6 +225,18 @@ export default function HomePage() {
                           )}
                           {"note" in entry && entry.note && (
                             <p className="mt-3.5 text-sm text-accent">{entry.note}</p>
+                          )}
+                          {"awardImage" in entry && entry.awardImage && (
+                            <div className="mt-4 w-[220px] max-w-full">
+                              <ZoomImage
+                                src={entry.awardImage.src}
+                                alt={entry.awardImage.alt}
+                                width={entry.awardImage.width}
+                                height={entry.awardImage.height}
+                                barLabel="2025 Teaching Assistant Award"
+                                ariaLabel="Zoom in: teaching award certificate"
+                              />
+                            </div>
                           )}
                         </>
                       )}
