@@ -12,7 +12,7 @@ export function SiteFooter({ center, className = "" }: SiteFooterProps) {
       className={`flex items-center justify-between gap-5 border-t border-line py-6 text-xs text-muted max-sm:flex-wrap max-sm:gap-3.5 max-sm:text-[10px] ${className}`}
     >
       <span>© 2026 {site.name}</span>
-      {center ?? <span className="max-sm:hidden">{site.footerNote}</span>}
+      {center}
       <a href="#main" className="hover:text-accent">
         Back to top ↑
       </a>

@@ -16,11 +16,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Christopher Gil Icaza | AI & Systems Engineer",
+    default: "Christopher Gil Icaza | GPU Infrastructure & Systems Engineer",
     template: "%s | Christopher Gil Icaza",
   },
   description:
-    "Christopher Gil Icaza builds LLM infrastructure, observability tools, and applied AI. Explore his work at Cerio, the award-winning Handfluence project, and systems portfolio.",
+    "Christopher Gil Icaza builds GPU inference systems at Cerio and at home. His projects include a four-GPU Qwen server, KVWatch for vLLM, and a Raspberry Pi NAS.",
   icons: { icon: "/favicon.ico" },
 };
 

@@ -131,10 +131,13 @@ export function ProjectRail() {
         className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[13px] min-[981px]:hidden"
       >
         <Link href="/#projects" className="text-muted hover:text-accent">
-          Work
+          Projects
         </Link>
         <Link href="/#experience" className="text-muted hover:text-accent">
           Experience
+        </Link>
+        <Link href="/#education" className="text-muted hover:text-accent">
+          Education
         </Link>
         <Link href="/#contact" className="text-muted hover:text-accent">
           Contact <span aria-hidden="true">↗</span>
