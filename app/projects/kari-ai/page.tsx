@@ -130,13 +130,13 @@ const LONGCTX_ROWS = [
 type Bar = { name: string; note?: string; width: string; value: string; mine?: boolean; color?: string };
 
 const TRANSPORT_BARS: Bar[] = [
-  { name: "Shared memory", note: "through system RAM, the route I kept", width: "100%", value: "4.17", mine: true },
-  { name: "Direct peer access", note: "card to card over PCIe", width: "60%", value: "2.50", color: "#49b1a8" },
+  { name: "Shared memory", note: "through system RAM, the route I kept", width: "100%", value: "4.17 GB/s", mine: true },
+  { name: "Direct peer access", note: "card to card over PCIe", width: "60%", value: "2.50 GB/s", color: "#49b1a8" },
 ];
 
 const TP3_BARS: Bar[] = [
-  { name: "Shared memory", note: "GPUs 0+1+2, suspect slot removed", width: "100%", value: "4.36", mine: true },
-  { name: "Direct peer access", note: "same trio", width: "59.2%", value: "2.58", color: "#49b1a8" },
+  { name: "Shared memory", note: "GPUs 0+1+2, suspect slot removed", width: "100%", value: "4.36 GB/s", mine: true },
+  { name: "Direct peer access", note: "same trio", width: "59.2%", value: "2.58 GB/s", color: "#49b1a8" },
 ];
 
 const BF16_BARS: Bar[] = [
@@ -270,7 +270,7 @@ function PullMatrix({ caption, sub, rows }: { caption: string; sub: string; rows
   );
 }
 
-function BarChart({ title, sub, bars }: { title: string; sub: string; bars: Bar[] }) {
+function BarChart({ title, sub, bars, foot }: { title: string; sub: string; bars: Bar[]; foot?: string }) {
   return (
     <div className="rounded-[4px] border border-line bg-surface px-[22px] pt-5 pb-4">
       <h3 className="text-[17px] tracking-[-0.02em]">{title}</h3>
@@ -278,7 +278,7 @@ function BarChart({ title, sub, bars }: { title: string; sub: string; bars: Bar[
       {bars.map((bar) => (
         <div
           key={bar.name}
-          className="grid grid-cols-[1fr_56px] items-center gap-y-1.5 border-t border-line py-[9px] first:border-t-0 min-[761px]:grid-cols-[195px_1fr_64px] min-[761px]:gap-4"
+          className="grid grid-cols-[1fr_76px] items-center gap-y-1.5 border-t border-line py-[9px] first:border-t-0 min-[761px]:grid-cols-[195px_1fr_86px] min-[761px]:gap-4"
         >
           <span className="min-w-0 text-[15px] leading-[1.45] text-muted max-[760px]:col-span-2">
             <strong className="block font-medium text-ink">{bar.name}</strong>
@@ -293,7 +293,7 @@ function BarChart({ title, sub, bars }: { title: string; sub: string; bars: Bar[
           <span className="text-right font-title text-[15px] tracking-[-0.02em] text-ink">{bar.value}</span>
         </div>
       ))}
-      <p className="mt-2 text-[13px] text-muted">GB/s · gold = the route I kept</p>
+      {foot && <p className="mt-2 text-[13px] text-muted">{foot}</p>}
     </div>
   );
 }
@@ -321,7 +321,7 @@ function SaturationChart() {
       <svg
         viewBox="0 0 720 350"
         role="img"
-        aria-label="Line chart. GPU 2 reads peer memory through two paths. With one independent chain both paths deliver about one million loads per second. As chains multiply, the reference path keeps climbing to about 52 million, while the affected path levels off near 15 million after 16 chains."
+        aria-label="Line chart. Y axis in millions of 4-byte loads per second, X axis in independent read chains. GPU 2 reads peer memory through two paths. With one independent chain both paths deliver about one million loads per second. As chains multiply, the reference path keeps climbing to about 52 million, while the affected path levels off near 15 million after 16 chains."
         className="h-auto w-full"
       >
         {[0, 20, 40, 60].map((v) => (
@@ -340,12 +340,23 @@ function SaturationChart() {
           </g>
         ))}
         <text x={(left + right) / 2} y={bottom + 48} textAnchor="middle" fontSize="13" fill="#a29bc0">
-          Independent chains of reads (each step doubles)
+          Number of independent read chains (each step doubles)
         </text>
-        {/* Reverse direction, drawn first so the two reader-GPU-2 series sit on top. */}
-        <polyline points={points(SAT_REVERSE)} fill="none" stroke="#a29bc0" strokeWidth="2" strokeDasharray="5 5" />
+        <text
+          x={16}
+          y={(top + bottom) / 2}
+          transform={`rotate(-90 16 ${(top + bottom) / 2})`}
+          textAnchor="middle"
+          fontSize="12"
+          fill="#a29bc0"
+        >
+          Millions of 4-byte loads per second
+        </text>
+        {/* Reference and affected first; the reverse direction is drawn last so its
+            dashes stay visible where it overlaps the reference path. */}
         <polyline points={points(SAT_REFERENCE)} fill="none" stroke="#49b1a8" strokeWidth="2.5" />
         <polyline points={points(SAT_AFFECTED)} fill="none" stroke="#c4b0ff" strokeWidth="2.5" />
+        <polyline points={points(SAT_REVERSE)} fill="none" stroke="#d9a94e" strokeWidth="2.5" strokeDasharray="7 5" />
         {SAT_REFERENCE.map((v, i) => (
           <circle key={`r${i}`} cx={x(i)} cy={y(v)} r="3" fill="#49b1a8" />
         ))}
@@ -363,7 +374,7 @@ function SaturationChart() {
           GPU 2 reads GPU 3 memory (affected path)
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="inline-block h-0 w-6 border-t-2 border-dashed border-[#a29bc0]" />
+          <span aria-hidden="true" className="inline-block h-0 w-6 border-t-2 border-dashed border-[#d9a94e]" />
           GPU 3 reads GPU 2 memory (reverse direction)
         </li>
       </ul>
@@ -459,8 +470,8 @@ export default function KariAiPage() {
         </p>
         <p className={PARAGRAPH}>
           The server runs Qwen4-35B-A3B through vLLM, which exposes an OpenAI-compatible API, so any tool that speaks
-          that protocol can use it. The migration is the example I can point to; it isn&apos;t a claim about every edit
-          since, and this site itself is hosted elsewhere.
+          that protocol can use it. The migration is the example I can point to; the site itself runs from a static
+          export on GitHub Pages.
         </p>
         <p className={NOTE}>
           Want the memory side of the story?{" "}
@@ -469,13 +480,6 @@ export default function KariAiPage() {
           </a>{" "}
           in the KVWatch case study.
         </p>
-        <TechnicalNotes summary="Workload note for the technical reader">
-          <p>
-            The 3.4M cumulative usage figure includes repeated inputs, not exclusively generated output. The roughly
-            206 tok/s reading was a momentary observation during the migration, not sustained output. Both describe the
-            agents&apos; session, not a benchmark.
-          </p>
-        </TechnicalNotes>
       </CaseSection>
 
       {/* 02 · Why four cards */}
@@ -563,8 +567,9 @@ export default function KariAiPage() {
             </p>
             <div id="printing" className="scroll-mt-6">
               <p className={PARAGRAPH}>
-                I drew the clamps in CAD around the frame&apos;s rails, printed them in yellow PLA and iterated until
-                the fit was right. The full design notes are in the disclosure below, along with the printer photo.
+                I drew the clamps in Autodesk Fusion around the frame&apos;s rails, printed them in yellow PLA on the
+                Kingston Public Library&apos;s 3D printer and iterated until the fit was right. The full design notes
+                are in the disclosure below, along with the printer photo.
               </p>
             </div>
             <div id="pcie" className="scroll-mt-6">
@@ -672,9 +677,9 @@ export default function KariAiPage() {
             />
           </div>
           <p>
-            <strong>Not a tutorial.</strong> That offset and its values are specific to this board and BIOS version
-            (3801). Copying a UEFI variable write to another machine without verifying the variable store, a backup and
-            a recovery plan can brick the firmware.
+            <strong>This is NOT a tutorial.</strong> That offset and its values are specific to this board and BIOS
+            version (3801). Copying a UEFI variable write to another machine without verifying the variable store, a
+            backup and a recovery plan can brick the firmware.
           </p>
         </TechnicalNotes>
 
@@ -687,9 +692,9 @@ export default function KariAiPage() {
             capture the nut.
           </p>
           <p>
-            Printed on a Prusa i3 MK3S in yellow PLA: 0.3mm layers, 15–25% cubic infill, 2–4 perimeters. Iterations took
-            print time from about 1h43m to about 1h34m. PLA is a support material here, not a load-rated engineering
-            part: sized for strength, with clearances kept around fans and PCBs.
+            Printed on the library&apos;s Prusa i3 MK3S in yellow PLA: 0.3mm layers, 15–25% cubic infill, 2–4
+            perimeters. Iterations took print time from about 1h43m to about 1h34m. PLA is a support material here,
+            not a load-rated engineering part: sized for strength, with clearances kept around fans and PCBs.
           </p>
         </TechnicalNotes>
 
@@ -774,27 +779,37 @@ export default function KariAiPage() {
             title="How quickly could the four cards combine results?"
             sub="NCCL all-reduce, 128 MiB messages, out-of-place, on the Xeon"
             bars={TRANSPORT_BARS}
+            foot="gold = the route I kept"
           />
           <p className={NOTE}>
-            Shared memory delivered about 67% more bus bandwidth in that test. That is a bandwidth figure for this
-            workload, not a promise about tokens per second.
+            Shared memory delivered about 67% (hehe) more bus bandwidth in that test.
           </p>
         </div>
 
         <h3 id="false-fix" className="mt-10 scroll-mt-6 text-[23px] tracking-[-0.03em]">
-          The fix that moved when I changed slots
+          Why wasn&apos;t P2P outperforming shared memory?
         </h3>
         <p className={PARAGRAPH}>
-          Early on, one result looked like a breakthrough. A read that had crawled along at 0.95 GB/s jumped to 3.55
-          GB/s after I changed the software. Then I checked which physical cards I had measured.
+          That result didn&apos;t sit right with me. Direct transfers should win somewhere on a board this size, so I
+          benchmarked more: pull reads and push writes across all twelve directions. One direction was broken. Reads
+          from GPU 3&apos;s memory crawled at 0.95 GB/s no matter which GPU asked, while GPU 3 read its peers at full
+          speed.
         </p>
         <p className={PARAGRAPH}>
-          I had rearranged the cards, and Linux had numbered them differently. The same GPU numbers now described a
-          different path through the motherboard. I had accidentally stopped testing the slow one.
+          My first theory was the card. I rearranged the slots and reran the matrix. The GPU I had condemned read
+          clean, and the slow number moved to whichever card now sat behind the bad route. For a moment the fix
+          looked real. It wasn&apos;t: the slowness followed the slot, not the card.
         </p>
         <p className={PARAGRAPH}>
-          I tracked the physical connection through card swaps. I even replaced the original Core i7 with a C$25 Xeon.
-          The slow read went from 0.952 to 0.953 GB/s. That was a useful C$25 answer.
+          Digging deeper put the blame on the slot. GPU 3&apos;s endpoint, 0000:04:00.0, hangs behind CPU root port
+          0000:00:01.0, and that physical route stayed slow under every card I moved onto it. I burned time on NCCL
+          algorithm and protocol changes, then on IOMMU settings, on, off and passthrough. Nothing moved 0.95 GB/s.
+        </p>
+        <p className={PARAGRAPH}>
+          With the card and the link ruled out by the swaps, the CPU root complex was the last obvious suspect.
+          Haswell-E had never looked happy with this topology, so I bought a used Xeon E5-2680 v4 off Facebook
+          Marketplace for C$25 and reran the slow read on it. 0.952 GB/s became 0.953 GB/s. Basically identical.
+          That was a useful C$25 answer.
         </p>
 
         <div className="mt-7 grid max-w-[880px] grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-[4px] border border-line bg-surface p-6 text-center sm:gap-5">
@@ -828,10 +843,9 @@ export default function KariAiPage() {
           />
         </div>
         <p className={NOTE}>
-          Reads from GPU 3&apos;s memory sat at 0.95 GB/s on both processors, while GPU 3 read its peers at full speed.
-          The slow direction followed a physical route through the motherboard, not the card and not the CPU. The
-          affected path sits behind root port 00:01.0, and GPU numbers refer to each run&apos;s own enumeration, so I
-          tracked the physical topology through every renumbering.
+          GPU numbers refer to each run&apos;s own enumeration, so I tracked the physical topology through every
+          renumbering. The slow direction followed one physical route across both processors, not a card and not a
+          CPU.
         </p>
 
         <h3 className="mt-10 text-[23px] tracking-[-0.03em]">
@@ -927,9 +941,8 @@ export default function KariAiPage() {
           </div>
           <p>
             BAR1 is the window through which a peer GPU accesses another card&apos;s memory. These counters narrow the
-            symptom to request rate. They do not prove a specific hardware queue, a transaction size on the wire or a
-            firmware bug. The issue followed a physical route across two different processors, and I&apos;m leaving the
-            exact mechanism open.
+            symptom to request rate. The issue followed a physical route across two different processors, and
+            I&apos;m leaving the exact mechanism open.
           </p>
         </TechnicalNotes>
 
@@ -943,6 +956,7 @@ export default function KariAiPage() {
             title="Control: the healthy trio"
             sub="Earlier three-GPU campaign on the i7 · 128 MiB · GPUs 0+1+2"
             bars={TP3_BARS}
+            foot="gold = the route I kept"
           />
           <p className={NOTE}>
             Some two-card cases favoured direct transfers, up to +26.1% on one pair. The workload picks the winner.
@@ -961,8 +975,7 @@ export default function KariAiPage() {
             <strong>Collectives:</strong> twelve nccl-tests runs covered three transports across four GPU arrangements,
             from 4 KiB to 128 MiB, correctness-checked with zero errors. The on i7, shared memory beat direct peer
             access 4.02 to 2.50 GB/s at 128 MiB; the Xeon rerun gave 4.17 to 2.50. Requesting the read-disabled setting
-            produced no meaningful improvement. &quot;Zero errors&quot; describes the transport checks, not inference
-            quality.
+            produced no meaningful improvement.
           </p>
           <p>
             <strong>Method:</strong> one intended variable per comparison, power caps and GPU identities recorded, and
@@ -995,38 +1008,43 @@ export default function KariAiPage() {
             a limit in completion handling remains plausible. No exact hardware cause has been established, and no
             published erratum conclusively explains this board. The suspect list is ranked, not guessed: a defective
             card is strongly disfavavored by the swaps, and the splitter, bifurcation setting, lane width, downclocking,
-            power throttling and block counts were each ruled out or shown not to be the sole cause. This is a result
-            for the tested system, and I treat it as one.
+            power throttling and block counts were each ruled out or shown not to be the sole cause.
           </p>
         </TechnicalNotes>
       </CaseSection>
 
       {/* 05 · GPU Unlock */}
-      <CaseSection id="gpu-unlock" eyebrow="05 / GPU Unlock" title="One experiment I kept." titleId="gpu-unlock-title">
+      <CaseSection id="gpu-unlock" eyebrow="05 / GPU Unlock" title="A big performance boost!" titleId="gpu-unlock-title">
         <p className={PARAGRAPH}>
-          I also tested{" "}
+          The P2P experiment ended with me turning the direct route off. But there was another community-made patch
+          that could bring in some bonus performance! So I tried out{" "}
           <a
             href="https://github.com/Zagitta/gpu-unlock"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent underline underline-offset-3"
           >
-            GPU Unlock
+            GPU Unlock 2.0.0
           </a>
-          , a community project that changes how the cards initialize. I measured each GPU separately with the same
-          matrix multiplication test. Adding up the four results gave me 106.48 TFLOPS before and 184.07 after. The
-          same test at full 32-bit precision barely moved, which pointed at the tensor cores rather than the clocks.
+          , which re-inits the cards&apos; firmware before NVIDIA binds to them, and it didn&apos;t touch the P2P patch
+          at all.
         </p>
         <p className={PARAGRAPH}>
-          The +72.9% figure is the change in summed BF16 matrix throughput measured one GPU at a time. BF16 is one of
-          the number formats AI calculations use. This test measures arithmetic throughput; it cannot predict the same
-          increase in model speed, and I don&apos;t claim it does.
+          Measured one GPU at a time with 8192 x 8192 GEMMs, the four summed to 106.48 TFLOPS before and 184.07 after,
+          +72.9% in BF16. BF16 is one of the number formats AI calculations use. The same harness at FP32 moved 36.27
+          to 36.32 TFLOPS, +0.1%, which pointed at the tensor cores rather than the clocks.
+        </p>
+        <p className={PARAGRAPH}>
+          Prefill is matrix math, and the 135K-prompt trials below show why it matters: first token waited 186
+          seconds. That arithmetic headroom is the part of serving I expect to feel first. Decode isn&apos;t: it runs
+          against memory bandwidth, so the tok/s numbers move on other factors.
         </p>
         <div className="mt-7 max-w-[880px]">
           <BarChart
             title="Summed BF16 matrix throughput"
             sub="TFLOPS, sum of individually measured GPUs · same power caps"
             bars={BF16_BARS}
+            foot="gold = GPU Unlock"
           />
         </div>
         <div className="mt-6 max-w-[880px]">
@@ -1066,21 +1084,23 @@ export default function KariAiPage() {
         </div>
         <p className={NOTE}>
           Credit where it&apos;s due: GPU Unlock is a community project, and the gain comes from its firmware-level
-          initialization, not from anything I wrote. It is independent of the P2P driver patch, so I kept the compute
+          init &amp; not from anything I wrote. It&apos;s independent of the P2P driver patch, so I kept the compute
           win without carrying the patched driver&apos;s complexity.
         </p>
         <TechnicalNotes summary="Measurement and validation">
           <p>
-            A custom PyTorch harness ran 8192 x 8192 GEMMs with CUDA events: five repetitions of twenty timed GEMMs
-            after ten warm-ups, median/min/max reporting, finite-value checks and DMON telemetry, with each GPU measured
-            individually while the others sat idle as controls. Extended validation covered roughly 9,400 FP16 GEMMs and
-            94 checks in about 220 seconds with no reported failure. All four GPUs completed firmware init, function-level
-            reset and driver handoff inside their original power caps; peaks ran 50–64°C.
+            A custom PyTorch harness ran 8192 x 8192 GEMMs with CUDA events: ten warm-ups, then five repetitions of
+            twenty timed GEMMs, with median/min/max reporting, finite-value checks and DMON telemetry. Each GPU was
+            measured individually while the others sat idle as controls; the sums are not simultaneous system
+            throughput. Extended validation covered roughly 9,400 FP16 GEMMs and 94 checks in about 220 seconds with
+            no reported failure. All four GPUs completed firmware init, function-level reset and driver handoff inside
+            their original power caps; peaks ran 50–64°C.
           </p>
           <p>
-            A combined run with the P2P modules also loaded reached 194.59 TFLOPS BF16, but the power limits may have
-            reset during the module reload, so that figure stays here in the methodology and off the headline. The
-            controlled, repeatable number is 184.07 TFLOPS, and that is what the daily stack runs on.
+            A combined run with the P2P modules also loaded reached 194.59 TFLOPS BF16. That figure stays in the
+            methodology and off the headline: the power limits appear to have reset during the module reload, and P2P
+            doesn&apos;t add compute anyway. The controlled, repeatable number is 184.07 TFLOPS, and that is what the
+            daily stack runs on.
           </p>
         </TechnicalNotes>
       </CaseSection>
@@ -1106,9 +1126,8 @@ export default function KariAiPage() {
           </p>
           <p>
             The inspected build uses FP8 KV cache, four-way tensor parallelism, eight sequence slots, KVWatch V2 hooks
-            and adaptive drafting configured for up to three tokens. Neither context number is a verified maximum, and
-            neither change was a measured optimization or regression. This is a dated snapshot of the deployment I
-            checked.
+            and adaptive drafting configured for up to three tokens. Neither context number is a verified maximum.
+            This is a dated snapshot of the deployment I checked.
           </p>
           <p>
             For how each request&apos;s memory is accounted for, see the{" "}
@@ -1169,8 +1188,7 @@ export default function KariAiPage() {
         </p>
         <p className={NOTE}>
           With one request at a time, the first token took an average of 13.27 seconds on the first pass and 0.42
-          seconds on the repeat. These are aggregate end-to-end output rates for the stated workload; dividing them by
-          the request count would not give you a per-user decode speed.
+          seconds on the repeat.
         </p>
 
         <h3 className="mt-10 text-[23px] tracking-[-0.03em]">Should the model guess three tokens ahead?</h3>
@@ -1268,8 +1286,8 @@ export default function KariAiPage() {
             context profile and software versions differ:
           </p>
           <div className="mt-4 grid gap-5">
-            <BarChart title="C1: single-request greedy" sub="Output tok/s · community rows labeled as such" bars={C1_BARS} />
-            <BarChart title="C8: eight concurrent requests, greedy" sub="Aggregate output tok/s" bars={C8_BARS} />
+            <BarChart title="C1: single-request greedy" sub="Output tok/s · community rows labeled as such" bars={C1_BARS} foot="gold = my build" />
+            <BarChart title="C8: eight concurrent requests, greedy" sub="Aggregate output tok/s" bars={C8_BARS} foot="gold = my build" />
           </div>
           <p>
             The published four-3060 Ti build failed 1 of 8 requests at C8; that result is from the community{" "}
