@@ -412,6 +412,16 @@ export default function KvWatchPage() {
       {/* 04 · Observability in practice */}
       <CaseSection id="observability" eyebrow="04 / In practice" title="Diagnosing inference behavior" titleId="observability-title">
         <p className={PARAGRAPH}>
+          The subsections below collect the examples where KVWatch proved useful for diagnosing inference behavior:
+          from the TTFT and cache-hit-rate relationship to the VRAM and KV-cache headroom.
+        </p>
+        <h3 className="mt-8 scroll-mt-6 text-[23px] tracking-[-0.03em]">
+          Figuring out why some requests take longer than others
+        </h3>
+        <p className="mt-5 w-fit max-w-[850px] rounded-[3px] border border-[#f59e0b]/60 bg-[#f59e0b]/[0.06] px-4 py-2.5 text-[19px] font-semibold leading-[1.6] text-[#f59e0b]">
+          How does prefix-cache hit rate affect TTFT, and why does that make one request faster than another?
+        </p>
+        <p className={PARAGRAPH}>
           While running benchmarks and standing up local LLM systems, I noticed subsequent prompts finishing faster
           than the first. KVWatch is what let me see how much work the engine had reused, and how prefix caching was
           cutting TTFT and the other latencies with it. The rest of this section walks the remaining questions from
@@ -463,7 +473,7 @@ export default function KvWatchPage() {
         <h3 id="requests" className="mt-10 scroll-mt-6 text-[23px] tracking-[-0.03em]">
           Request lifecycle and scheduling
         </h3>
-        <p className={PARAGRAPH}>
+        <p className="mt-5 w-fit max-w-[850px] rounded-[3px] border border-[#f59e0b]/60 bg-[#f59e0b]/[0.06] px-4 py-2.5 text-[19px] font-semibold leading-[1.6] text-[#f59e0b]">
           What is each request doing, and why might it be waiting?
         </p>
         <figure className="mt-7 min-w-0">
@@ -631,7 +641,7 @@ export default function KvWatchPage() {
         <h3 id="drafting" className="mt-10 scroll-mt-6 text-[23px] tracking-[-0.03em]">
           Speculative decoding and resource efficiency
         </h3>
-        <p className={PARAGRAPH}>
+        <p className="mt-5 w-fit max-w-[850px] rounded-[3px] border border-[#f59e0b]/60 bg-[#f59e0b]/[0.06] px-4 py-2.5 text-[19px] font-semibold leading-[1.6] text-[#f59e0b]">
           Is my speculative decoding configuration actually beneficial?
         </p>
         <p className={PARAGRAPH}>
